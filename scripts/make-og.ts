@@ -2,10 +2,10 @@
 /**
  * The default share card and share video, captured from the real front cover (seo S16).
  *   bun scripts/make-og.ts [baseUrl]     default http://localhost:3000 (run the site first)
- * Writes public/og.jpg (1200x630) and public/og.mp4 (1200x630, ~4s: the stickers slapping onto the cover).
+ * Writes public/og.jpg (1200x630) and public/og.mp4 (1200x630, 2.7s seamless loop of the cover letters twitching).
  * Needs ffmpeg on PATH for the video.
  */
-import { mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -37,50 +37,52 @@ const png = await still.screenshot({ clip: { x: 0, y: 0, ...SIZE } });
 await sharp(png).resize(SIZE.width, SIZE.height).jpeg({ quality: 86, mozjpeg: true }).toFile(join(PUBLIC, "og.jpg"));
 await still.close();
 
-// Video: the style goes in before first paint so the stickers' slap-on is recorded.
+// Video: a seamless loop. Every animation is paused and stepped by hand: the stickers stay landed and only the
+// cover letters twitch. Their boil cycle is 0.9s, so 3 cycles at 30fps (81 frames) end exactly where they began.
+const FPS = 30;
+const CYCLE = 0.9;
+const FRAMES = Math.round(3 * CYCLE * FPS);
 const dir = mkdtempSync(join(tmpdir(), "og-video-"));
-const ctx = await browser.newContext({ viewport: SIZE, colorScheme: "light", recordVideo: { dir, size: SIZE } });
-await ctx.addInitScript((css) => {
-  document.addEventListener("DOMContentLoaded", () => {
-    const s = document.createElement("style");
-    s.textContent = css;
-    document.head.append(s);
-  });
-}, CSS);
-const page = await ctx.newPage();
-const started = Date.now();
-await page.goto(base + "/", { waitUntil: "domcontentloaded" });
-const loadedAt = (Date.now() - started) / 1000;
-await page.waitForTimeout(4500);
-await ctx.close();
+const page = await browser.newPage({ viewport: SIZE, colorScheme: "light", deviceScaleFactor: 1 });
+await open(page);
+await page.waitForTimeout(2500);
+for (let k = 0; k < FRAMES; k++) {
+  // A large base time settles every finite animation (the sticker slap) and keeps the infinite ones in phase.
+  await page.evaluate(
+    (ms) => {
+      for (const a of document.getAnimations()) {
+        // Scroll-driven ones (the desk texture) have no clock; at the top of the page they are already still.
+        if (!(a.timeline instanceof DocumentTimeline)) continue;
+        a.pause();
+        a.currentTime = ms;
+      }
+    },
+    90_000 + (k * 1000) / FPS,
+  );
+  await page.screenshot({ path: join(dir, `f${String(k).padStart(3, "0")}.png`), clip: { x: 0, y: 0, ...SIZE } });
+}
 await browser.close();
 
-const webm = join(
-  dir,
-  readdirSync(dir).find((f) => f.endsWith(".webm"))!,
-);
 const ff = Bun.spawnSync([
   "ffmpeg",
   "-loglevel",
   "error",
   "-y",
-  "-ss",
-  String(loadedAt + 0.25),
+  "-framerate",
+  String(FPS),
   "-i",
-  webm,
-  "-t",
-  "4",
+  join(dir, "f%03d.png"),
   "-an",
   "-c:v",
   "libx264",
   "-pix_fmt",
   "yuv420p",
   "-crf",
-  "26",
+  "24",
   "-movflags",
   "+faststart",
   join(PUBLIC, "og.mp4"),
 ]);
 rmSync(dir, { recursive: true, force: true });
 if (ff.exitCode !== 0) throw new Error(`ffmpeg failed: ${ff.stderr.toString()}`);
-console.log("wrote public/og.jpg and public/og.mp4");
+console.log(`wrote public/og.jpg and public/og.mp4 (${FRAMES} frames, loops seamlessly)`);

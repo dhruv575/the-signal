@@ -10,7 +10,7 @@ export const OG_DEFAULT = {
   height: 630,
   alt: "Signal Society, cut from magazine letters, on a red notebook cover with project stickers",
 };
-/** The same cover as a 4-second loop (stickers slapping on), offered with the default card. scripts/make-og.ts */
+/** The same cover as a seamless 2.7s loop (the cover letters twitching), offered with the default card. scripts/make-og.ts */
 export const OG_VIDEO = { url: "/og.mp4", width: 1200, height: 630, type: "video/mp4" };
 
 /** Trim to `max` characters on a word boundary, with an ellipsis. */
