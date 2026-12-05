@@ -51,7 +51,7 @@ export default async function AboutPage() {
           The team
         </h2>
         <p className="mb-8 text-15 text-muted">
-          <span className="num">{members.length}</span> students across the College, Wharton, Engineering and Nursing.
+          <span className="num">{members.length}</span> students, past and present, across the College, Wharton, Engineering and Nursing.
         </p>
         <MemberGrid members={members} />
       </section>

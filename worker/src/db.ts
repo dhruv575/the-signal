@@ -65,16 +65,17 @@ const strings = (v: unknown): string[] => {
   }
 };
 
-/** Active members, newest class last-name order (index member_list). ~70 rows. */
+/** Every member, current ones first, then by class and name. ~80 rows, so a full scan is cheap. */
 export async function listMembers(db: D1Database): Promise<Member[]> {
   const { results } = await db
     .prepare(
-      "SELECT slug, name, grad_year, signal_class, penn_schools, projects, interests, linkedin, website, instagram, github, position, photo FROM member WHERE active = 1 ORDER BY grad_year IS NULL, grad_year, name LIMIT 300",
+      "SELECT slug, name, active, grad_year, signal_class, penn_schools, projects, interests, linkedin, website, instagram, github, position, photo FROM member ORDER BY active DESC, grad_year IS NULL, grad_year, name LIMIT 300",
     )
     .all<Row>();
   return results.map((r) => ({
     slug: String(r.slug),
     name: String(r.name),
+    active: Number(r.active) === 1,
     gradYear: r.grad_year == null ? null : Number(r.grad_year),
     signalClass: str(r.signal_class),
     pennSchools: strings(r.penn_schools),

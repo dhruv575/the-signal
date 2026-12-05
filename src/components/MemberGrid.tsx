@@ -32,6 +32,7 @@ export function MemberCard({ m }: { m: Member }) {
       <div className="flex min-w-0 flex-col gap-1">
         <p className="text-16 font-semibold">{m.name}</p>
         {m.position ? <p className="text-14 font-medium text-accent">{m.position}</p> : null}
+        {m.active ? null : <p className="text-13 text-muted">Former member</p>}
         <p className="text-13 text-muted">
           {m.gradYear ? <span className="num">Class of {m.gradYear}</span> : null}
           {m.gradYear && m.pennSchools.length > 0 ? <Sep /> : null}

@@ -64,6 +64,8 @@ export type SectionKey = keyof typeof SECTIONS;
 export interface Member {
   slug: string;
   name: string;
+  /** False for former members. */
+  active: boolean;
   gradYear: number | null;
   /** Semester they joined, e.g. "Fall 2024". */
   signalClass: string | null;
