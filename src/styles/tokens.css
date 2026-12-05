@@ -1,0 +1,101 @@
+/*
+ * Design tokens. Components consume these roles, never raw colors (react-design D9).
+ * Light: white paper, near-black ink, hairlines, Signal navy as the one accent.
+ * Dark: warm charcoal, a lifted navy-blue accent.
+ * Theme follows the system; [data-theme] on <html> forces one.
+ */
+
+:root {
+  color-scheme: light;
+  --font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: ui-serif, "Iowan Old Style", "Charter", Georgia, Cambria, serif;
+  --type-scale: 1; /* multiplies every text-N size */
+  --bg: #ffffff;
+  --fg: #141414;
+  --muted: #6b6b6b;
+  --muted-strong: #4a4a4a;
+  --line: #e7e7e7;
+  --line-strong: #d4d4d4;
+  --surface: #f4f4f2;
+  --surface-subtle: #fafaf9;
+  --raised: #ffffff;
+  --brand: #0a2463; /* Signal navy in both themes: the hero block and share cards */
+  --brand-fg: #ffffff;
+  --accent: #0a2463; /* primary actions and links (lifts to a lighter blue in dark) */
+  --accent-fg: #ffffff;
+  --accent-subtle: #e8edf8;
+  --danger: #b91c1c;
+  --scrim: rgb(0 0 0 / 0.4);
+  --image-outline: rgb(0 0 0 / 0.08);
+  --image-fallback: #eceae6;
+  --shadow-dialog: 0 2px 8px rgb(0 0 0 / 8%), 0 24px 64px rgb(0 0 0 / 14%);
+  /* Sticky-note fills for Confessions on Locust; ink stays --note-ink in both themes. */
+  --note-1: #fde68a;
+  --note-2: #fbcfe8;
+  --note-3: #bbf7d0;
+  --note-4: #bfdbfe;
+  --note-5: #fed7aa;
+  --note-ink: #1f1f1f;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 150ms;
+  --dur: 200ms;
+  --dur-slow: 250ms;
+  --press: 0.97;
+
+  --content: 1120px;
+  --reading: 680px;
+  --gutter: 28px;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --header-h: 60px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111113;
+  --fg: #f1f1ee;
+  --muted: #a3a39f;
+  --muted-strong: #c6c6c1;
+  --line: #29292d;
+  --line-strong: #36363b;
+  --surface: #1d1d21;
+  --surface-subtle: #18181b;
+  --raised: #26262b;
+  --accent: #8fb0ff;
+  --accent-fg: #0a1430;
+  --accent-subtle: #17234a;
+  --danger: #f87171;
+  --scrim: rgb(0 0 0 / 0.6);
+  --image-outline: rgb(255 255 255 / 0.08);
+  --image-fallback: #232327;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111113;
+    --fg: #f1f1ee;
+    --muted: #a3a39f;
+    --muted-strong: #c6c6c1;
+    --line: #29292d;
+    --line-strong: #36363b;
+    --surface: #1d1d21;
+    --surface-subtle: #18181b;
+    --raised: #26262b;
+    --accent: #8fb0ff;
+    --accent-fg: #0a1430;
+    --accent-subtle: #17234a;
+    --danger: #f87171;
+    --scrim: rgb(0 0 0 / 0.6);
+    --image-outline: rgb(255 255 255 / 0.08);
+    --image-fallback: #232327;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 20px;
+  }
+}

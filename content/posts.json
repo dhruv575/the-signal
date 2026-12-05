@@ -1,0 +1,12 @@
+[
+  {
+    "slug": "test-blog",
+    "title": "Test Blog",
+    "author": "John Doe",
+    "summary": "",
+    "cover": "posts/test-blog.jpg",
+    "publishedAt": "2025-03-11",
+    "published": false,
+    "bodyFile": "posts/test-blog.md"
+  }
+]

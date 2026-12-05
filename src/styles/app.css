@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Expose tokens to Tailwind utilities: bg-bg, text-muted, border-line, ... */
+@theme inline {
+  --font-sans: var(--font-family);
+  --font-serif: var(--font-serif);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-raised: var(--raised);
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-danger: var(--danger);
+  --color-scrim: var(--scrim);
+  --color-image-outline: var(--image-outline);
+  --color-image-fallback: var(--image-fallback);
+  --color-note-1: var(--note-1);
+  --color-note-2: var(--note-2);
+  --color-note-3: var(--note-3);
+  --color-note-4: var(--note-4);
+  --color-note-5: var(--note-5);
+  --color-note-ink: var(--note-ink);
+  --ease-out: var(--ease);
+
+  /* Type scale in px: text-13, text-15 ... (text-16 is the phone input minimum, mobile-web M3). */
+  --text-12: calc(12px * var(--type-scale));
+  --text-13: calc(13px * var(--type-scale));
+  --text-14: calc(14px * var(--type-scale));
+  --text-15: calc(15px * var(--type-scale));
+  --text-16: calc(16px * var(--type-scale));
+  --text-17: calc(17px * var(--type-scale));
+  --text-18: calc(18px * var(--type-scale));
+  --text-20: calc(20px * var(--type-scale));
+  --text-22: calc(22px * var(--type-scale));
+  --text-24: calc(24px * var(--type-scale));
+  --text-28: calc(28px * var(--type-scale));
+  --text-32: calc(32px * var(--type-scale));
+  --text-40: calc(40px * var(--type-scale));
+  --text-48: calc(48px * var(--type-scale));
+  --text-64: calc(64px * var(--type-scale));
+  /* Negative tracking for headings: tracking-n020 = -0.02em. */
+  --tracking-n010: -0.01em;
+  --tracking-n020: -0.02em;
+  --tracking-n030: -0.03em;
+  --tracking-n040: -0.04em;
+  /* Line heights x100: leading-150 = 1.5. */
+  --leading-105: 1.05;
+  --leading-115: 1.15;
+  --leading-130: 1.3;
+  --leading-140: 1.4;
+  --leading-150: 1.5;
+  --leading-160: 1.6;
+  --leading-170: 1.7;
+  /* Radii: rounded-sm/md/lg are the tokens. */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-lg);
+  --shadow-dialog: var(--shadow-dialog);
+  /* Fixed lanes: tap = the 44px touch target (mobile-web M5). */
+  --spacing-tap: 44px;
+  --spacing-gutter: var(--gutter);
+  --spacing-header: var(--header-h);
+  --container-content: var(--content);
+  --container-reading: var(--reading);
+}
+
+/* Named layout utilities for geometry that depends on safe areas or the viewport.
+   Use these instead of arbitrary calc()/max() classes (shadcn/no-arbitrary-values). */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility pb-safe-* {
+  padding-bottom: max(calc(--value(integer) * 1px), env(safe-area-inset-bottom));
+}
+@utility pl-gutter-safe {
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+}
+@utility pr-gutter-safe {
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+@utility top-header {
+  top: calc(var(--header-h) + env(safe-area-inset-top));
+}
+@utility h-header-safe {
+  height: calc(var(--header-h) + env(safe-area-inset-top));
+}
+@utility max-h-menu {
+  max-height: calc(100dvh - var(--header-h) - env(safe-area-inset-top));
+}
+@utility min-h-below-header {
+  min-height: calc(100svh - var(--header-h));
+}
+@utility transition-ink {
+  transition-property: background-color, border-color, color;
+  transition-timing-function: var(--tw-ease, var(--ease));
+  transition-duration: var(--tw-duration, var(--dur));
+}
+@utility transition-pop {
+  transition-property: opacity, scale, translate;
+  transition-timing-function: var(--tw-ease, var(--ease));
+  transition-duration: var(--tw-duration, var(--dur));
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+  }
+  body {
+    background: var(--bg);
+    /* svh, not dvh: the small viewport never changes as mobile toolbars collapse/expand (mobile-web M20). */
+    min-height: 100svh;
+  }
+  ::selection {
+    background: var(--accent-subtle);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+  /* No double-tap-zoom wait on controls; no text selection on long-press of a control (mobile-web M7). */
+  a,
+  button,
+  input,
+  label,
+  select,
+  textarea,
+  summary,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+  button,
+  [role="button"],
+  [role="tab"],
+  nav a {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  [data-scroll-lock] {
+    overscroll-behavior: contain;
+  }
+}
+
+@layer components {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .shell {
+    width: 100%;
+    max-width: calc(var(--content) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .shell-reading {
+    width: 100%;
+    max-width: calc(var(--reading) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* :active feedback on anything tappable (mobile-web M6). */
+  .press {
+    transition:
+      transform var(--dur-fast) var(--ease),
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease);
+  }
+  .press:active:not(:disabled) {
+    transform: scale(var(--press));
+  }
+  .clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Reading typography for article bodies (Markdown rendered on the server). */
+.prose {
+  font-family: var(--font-serif);
+  font-size: calc(19px * var(--type-scale));
+  line-height: 1.7;
+  color: var(--fg);
+  overflow-wrap: break-word;
+}
+@media (max-width: 767px) {
+  .prose {
+    font-size: calc(18px * var(--type-scale));
+  }
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose h2,
+.prose h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-top: 1.8em;
+}
+.prose h2 {
+  font-size: 1.35em;
+}
+.prose h3 {
+  font-size: 1.15em;
+}
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.6em;
+}
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.prose strong {
+  font-weight: 600;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose li::marker {
+  color: var(--muted);
+}
+.prose blockquote {
+  border-left: 2px solid var(--line-strong);
+  padding-left: 1em;
+  color: var(--muted-strong);
+}
+.prose code {
+  font-size: 0.85em;
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 0.1em 0.3em;
+}
+.prose pre {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1em;
+  overflow-x: auto;
+  font-size: 0.8em;
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2em 0;
+}
+.prose img {
+  border-radius: var(--radius);
+  max-width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* A user's reduced-motion preference beats every component's own transitions (mobile-web M13). */
+  *,
+  *::before,
+  *::after {
+    /* !important: reduced motion overrides component rules */
+    animation-duration: 0.01ms !important;
+    /* !important: reduced motion overrides component rules */
+    animation-iteration-count: 1 !important;
+    /* !important: reduced motion overrides component rules */
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .press:active:not(:disabled) {
+    transform: none;
+  }
+}

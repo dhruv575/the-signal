@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "anti-resume",
+    "title": "Anti-Resume",
+    "subtitle": "Failure at Penn",
+    "description": "The Anti-Resume project's goal is to highlight both failures/accomplishments of Penn alumni that wouldn’t normally show up on a resume, and to promote the message that we are more than our resume/GPA/internship/job. We want to encourage people to learn from their failures and to celebrate the things about themselves that aren’t linked to traditional measures of success.",
+    "href": "/antiresume",
+    "cover": "projects/anti-resume.jpg",
+    "sort": 0,
+    "published": true
+  },
+  {
+    "slug": "confessions-on-locust",
+    "title": "Confessions on Locust",
+    "subtitle": "Confessing on Locust",
+    "description": "Confessions on Locust is a series of exhibits and videos that encourage the Penn community to slow down and reflect on the Penn experience. Look out for our chalk circles or LOVE Statue exhibits!",
+    "href": "/confessions",
+    "cover": "projects/confessions-on-locust.jpg",
+    "sort": 1,
+    "published": true
+  },
+  {
+    "slug": "dear-penn-freshmen",
+    "title": "Dear Penn Freshmen",
+    "subtitle": "Letters of Advice",
+    "description": "\"Dear Penn Freshmen\" is a collection of letters written by Penn upperclassmen addressing their freshman year selves about things they wish they knew in their first year. These notes are filled with advice, anecdotes, and random thoughts in hopes that our experiences will make readers' first year at Penn just a tad bit easier.",
+    "href": "https://dearpennfreshmen.org/",
+    "cover": "projects/dear-penn-freshmen.jpg",
+    "sort": 2,
+    "published": true
+  },
+  {
+    "slug": "penn-through-my-eyes",
+    "title": "Penn Through my Eyes",
+    "subtitle": "Candid Expressions",
+    "description": "If we give you this camera, can you take some photos and pass it on to another Penn student? Our goal is to engage the Penn community in a shared activity: taking snapshots of our lives and passing the camera onwards!",
+    "href": "/throughmyeyes",
+    "cover": "projects/penn-through-my-eyes.jpg",
+    "sort": 3,
+    "published": true
+  },
+  {
+    "slug": "squirrels-without-morality",
+    "title": "Squirrels without Morality",
+    "subtitle": "Penn!! Games!!",
+    "description": "Squirrels without Morality is a fun little Cards against Humanity clone through which Penn students can mess around a little and stay on top of Penn-centric slang. Online version is out and in person decks coming soon!",
+    "href": "https://swithoutm.com/",
+    "cover": "projects/squirrels-without-morality.jpg",
+    "sort": 4,
+    "published": true
+  },
+  {
+    "slug": "pennbti",
+    "title": "PennBTI",
+    "subtitle": "Test & Match",
+    "description": "A reworked version of the Myers-Briggs Type Indicator, PennBTI is a tool that allows Penn students to get their personality type and match with other students who are similar. Students can create and join any room, each of which is another chance to meet someone new!",
+    "href": "https://www.pennbti.com/",
+    "cover": "projects/pennbti.jpg",
+    "sort": 5,
+    "published": true
+  },
+  {
+    "slug": "humans-of-penn",
+    "title": "Humans of Penn",
+    "subtitle": "Highlighting the people",
+    "description": "Humans of Penn is a collection of stories from Penn students, faculty, and staff. It is a project that aims to highlight the diversity of the Penn community and to showcase the unique experiences of Penn students.",
+    "href": "https://issuu.com/thesignalpenn",
+    "cover": "projects/humans-of-penn.jpg",
+    "sort": 6,
+    "published": true
+  },
+  {
+    "slug": "hot-ones",
+    "title": "Hot Ones",
+    "subtitle": "Trying hot wings and telling stories",
+    "description": "Based on the format of the popular YouTube Series with the same name, Hot Ones is a Penn-Centric video project where upperclassmen share their unique experiences and fascinating stories. Faced with 10 spicy hot sauces from the original show, and 10 even spicier questions, we aim to take a look at their pure, unfiltered insights into life at Penn, Pre-Professionalism, and wisdom on how to balance the components of school.",
+    "href": "https://www.youtube.com/watch?v=cTiS04fbnLE",
+    "cover": "projects/hot-ones.jpg",
+    "sort": 7,
+    "published": true
+  },
+  {
+    "slug": "where-we-stand",
+    "title": "Where we Stand",
+    "subtitle": "Do all Penn students think the same?",
+    "description": "This year, we are working to produce videos inspired by the Jubilee Spectrum series with Penn students as participants. Students from a specific community will be asked to express their opinions on a spectrum (from strongly agree to strongly disagree), regarding several stereotypes and beliefs about/within their community. They will then be prompted to discuss their responses. We aim to uncover the diverse beliefs within an individualized group, and to break down stereotypes in the process.",
+    "href": "https://www.youtube.com/watch?v=BFltwYHoUvo",
+    "cover": "projects/where-we-stand.jpg",
+    "sort": 8,
+    "published": true
+  },
+  {
+    "slug": "deconstructing-penn-pathways",
+    "title": "Deconstructing Penn Pathways",
+    "subtitle": "Penn student outcomes 😲😲",
+    "description": "During the spring of 2018, we used student career and internship data provided by Penn Career Services to create a visualization of the different paths that the Class of 2017 pursued over their four years at Penn. In the visualization, bands of varying width represent the number of students that entered a certain field each year. The purpose was to find out what students of each school did at their jobs and summer internships and whether or not preconceptions about the 'most popular industries' were true. The resulting product showed a surprising amount of diversity in the paths chosen by students, with the largest bands in each school being Other, indicating that there are many more students that pursue less mainstream paths than expected. We shared these results with the Penn community in the hopes of providing students with more insight and background while they consider future professional opportunities.",
+    "href": "/deconstructing-penn-pathways",
+    "cover": "projects/deconstructing-penn-pathways.jpg",
+    "sort": 9,
+    "published": false
+  }
+]

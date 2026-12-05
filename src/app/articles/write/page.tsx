@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { PageHeader } from "@/components/PageHeader";
+import { pageMeta } from "@/lib/seo";
+import { buttonClass } from "@/ui/primitives";
+
+export const metadata: Metadata = pageMeta({
+  title: "Write for The Signal",
+  description: "How to submit an article to The Signal: write it in a Google Doc, include your photos, and send it to the team for editing and publishing.",
+  path: "/articles/write",
+});
+
+const STEPS = [
+  {
+    title: "Write it in a Google Doc",
+    body: "Use whatever formatting you like: headings, bold and italics, lists, quotes and links all carry over. Give it a clear title.",
+  },
+  {
+    title: "Put your photos in the doc",
+    body: "Drop images where they belong in the text, and mark the one you want at the top of the article. Use photos you took or have permission to share.",
+  },
+  {
+    title: "Share it with us",
+    body: "Share the doc (comment access is enough) and send us a message with your name as you'd like it to appear. We'll edit with you in the doc.",
+  },
+  {
+    title: "We publish it",
+    body: "Once it's ready, we convert it, host the images and publish it here. You'll get the link to share.",
+  },
+];
+
+export default function WritePage() {
+  return (
+    <>
+      <PageHeader title="Write for The Signal" intro="Have a story about Penn worth telling? Here's how to get it published." />
+      <div className="shell-reading">
+        <ol className="flex flex-col gap-8">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="flex gap-4">
+              <span
+                aria-hidden
+                className="num flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-subtle text-14 font-semibold text-accent"
+              >
+                {i + 1}
+              </span>
+              <div>
+                <h2 className="text-18 font-semibold tracking-n010">{s.title}</h2>
+                <p className="mt-1 text-16 leading-160 text-muted-strong">{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-10">
+          <Link href="https://www.instagram.com/signal.penn/" target="_blank" rel="noopener noreferrer" className={buttonClass("primary")}>
+            Message us on Instagram
+          </Link>
+        </div>
+      </div>
+    </>
+  );
+}

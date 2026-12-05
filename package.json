@@ -1,51 +1,61 @@
 {
-  "name": "signal",
-  "homepage": "https://thesingalteam.github.io/",
-  "version": "0.1.0",
+  "name": "the-signal",
+  "version": "1.0.0",
   "private": true,
-  "dependencies": {
-    "@fortawesome/free-brands-svg-icons": "^6.6.0",
-    "@fortawesome/free-solid-svg-icons": "^6.6.0",
-    "@fortawesome/react-fontawesome": "^0.2.2",
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-icons": "^5.5.0",
-    "react-markdown": "^10.1.0",
-    "react-router-dom": "^6.26.2",
-    "react-scripts": "5.0.1",
-    "styled-components": "^6.1.13",
-    "web-vitals": "^2.1.4"
-  },
+  "description": "The Signal at Penn: Next.js site on Vercel; content in Cloudflare D1, images in R2, served by a small Worker API.",
+  "type": "module",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "dev": "next dev",
+    "dev:api": "cd worker && wrangler dev --port 8787",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit -p tsconfig.json && tsc --noEmit -p worker/tsconfig.json",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "bun test test",
+    "e2e": "playwright test",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun scripts/check-skills.ts && bun run test",
+    "verify": "bun run check && bun run build && bun run e2e",
+    "ui:find": "bun scripts/ui-find.ts",
+    "content:sql": "bun scripts/content-to-sql.ts",
+    "db:migrate": "cd worker && wrangler d1 migrations apply DB --local",
+    "db:seed": "bun run content:sql && cd worker && wrangler d1 execute DB --local --file=seed/content.sql",
+    "setup": "bun install && bun run db:migrate && bun run db:seed",
+    "assets:upload": "bun scripts/upload-assets.ts",
+    "api:deploy": "cd worker && wrangler deploy"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "dependencies": {
+    "geist": "1.9.2",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0"
   },
   "devDependencies": {
-    "gh-pages": "^6.2.0"
-  }
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@shadcn/lint": "0.2.5",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/bun": "^1.4.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "hono": "4.13.23",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "wrangler": "4.171.0"
+  },
+  "engines": {
+    "bun": ">=1.4.5"
+  },
+  "packageManager": "bun@1.4.5",
+  "trustedDependencies": [
+    "sharp",
+    "workerd",
+    "esbuild"
+  ]
 }

@@ -1,70 +1,42 @@
-# Getting Started with Create React App
+# The Signal
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Website for The Signal, a student collective at the University of Pennsylvania: the Anti-Resume, Confessions on Locust, Penn Through My Eyes, articles and the team.
 
-## Available Scripts
+- **Site:** Next.js 16 (App Router, Cache Components) on Vercel: https://www.thesign.al
+- **Content:** Cloudflare D1, served read-only by the `signal-api` Worker: https://signal-api.dhruv575.workers.dev
+- **Images:** Cloudflare R2, served by the same Worker at `/img/<key>`
 
-In the project directory, you can run:
+## Develop
 
-### `npm start`
+Requires [Bun](https://bun.sh) 1.4.5+ and Node 22+.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+bun install
+bun run dev        # http://localhost:3000 (reads the production API; nothing writes to it)
+bun run check      # format, lint, typecheck, skill checks, unit tests
+bun run verify     # check + build + Playwright e2e
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+To work against a local database instead: `bun run setup` (local D1 + seed), `bun run dev:api`, then `SIGNAL_API_URL=http://localhost:8787 bun run dev`.
 
-### `npm test`
+## Update content
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Content lives in `content/*.json` (and `content/posts/*.md`). Edit, then:
 
-### `npm run build`
+```bash
+bun run content:sql
+cd worker && bunx wrangler d1 execute DB --remote --file=seed/content.sql
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The site picks changes up within an hour, or immediately with `POST /api/revalidate` (needs `REVALIDATE_SECRET` set in Vercel).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Environment
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Variable                     | Where  | Default                                   |
+| ---------------------------- | ------ | ----------------------------------------- |
+| `SIGNAL_API_URL`             | server | `https://signal-api.dhruv575.workers.dev` |
+| `NEXT_PUBLIC_SIGNAL_IMG_URL` | public | same Worker                               |
+| `NEXT_PUBLIC_SITE_URL`       | public | `https://www.thesign.al`                  |
+| `REVALIDATE_SECRET`          | server | unset (revalidate endpoint disabled)      |
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Agent and contributor guidance: [AGENTS.md](AGENTS.md).
