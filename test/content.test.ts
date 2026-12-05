@@ -32,6 +32,7 @@ describe("content", () => {
       "github",
       "position",
       "photo",
+      "cutout",
       "active",
     ];
     for (const m of members) {

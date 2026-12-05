@@ -14,6 +14,8 @@ export interface PersonCard {
   department: string | null;
   position: string | null;
   photo: ImageRef | null;
+  /** The photo with its background removed (WebP with alpha), for collages. */
+  cutout: ImageRef | null;
 }
 
 export interface PersonSection {
@@ -79,6 +81,7 @@ export interface Member {
   github: string | null;
   position: string | null;
   photo: ImageRef | null;
+  cutout: ImageRef | null;
 }
 
 export interface Project {

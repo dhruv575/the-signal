@@ -11,6 +11,7 @@ import { absolute, breadcrumbs, clip, jsonLd, pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { Img } from "@/ui/image";
 import { Icon, Sep } from "@/ui/primitives";
+import { Hand, Paper } from "@/ui/zine";
 
 export async function generateStaticParams() {
   const posts = await getPosts();
@@ -56,27 +57,31 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
   const p = await getPost(slug);
   if (!p) notFound();
   return (
-    <article className="shell-reading pt-6 md:pt-10">
-      <Link href="/articles" className="-ml-2 inline-flex min-h-tap items-center gap-1.5 rounded-md px-2 text-15 text-muted hover:text-fg">
+    <article className="shell-reading page-in pt-6 md:pt-10">
+      <Link href="/articles" className="press type inline-flex min-h-tap items-center gap-1.5 bg-paper-ink px-3 text-14 text-paper shadow-paper">
         <Icon name="arrow-left" className="size-4" />
         Articles
       </Link>
-      <header className="mt-4 mb-8">
-        <h1 className="text-32 leading-115 font-semibold tracking-n030 text-balance md:text-40">{p.title}</h1>
-        <p className="mt-3 flex text-15 text-muted">
-          <span>{p.author}</span>
-          <Sep />
-          <time dateTime={p.publishedAt}>{formatDate(p.publishedAt)}</time>
-        </p>
-      </header>
-      {p.cover ? (
-        <div className="relative mb-10 aspect-16/9 overflow-hidden rounded-lg">
-          <Img src={p.cover} alt="" fill sizes="(min-width: 760px) 680px, 100vw" lcp />
+      <Paper seed={`post:${p.slug}`} stock="white" pad="lg" tilt={0.5} className="mt-6">
+        <header className="mb-8">
+          <Hand as="h1" size="xl" bold tone="ink">
+            {p.title}
+          </Hand>
+          <p className="mt-3 flex text-15 text-muted">
+            <span>{p.author}</span>
+            <Sep />
+            <time dateTime={p.publishedAt}>{formatDate(p.publishedAt)}</time>
+          </p>
+        </header>
+        {p.cover ? (
+          <div className="relative mb-10 aspect-16/9 overflow-hidden">
+            <Img src={p.cover} alt="" fill sizes="(min-width: 760px) 680px, 100vw" lcp />
+          </div>
+        ) : null}
+        <div className="prose">
+          <ReactMarkdown components={MARKDOWN}>{p.bodyMd}</ReactMarkdown>
         </div>
-      ) : null}
-      <div className="prose">
-        <ReactMarkdown components={MARKDOWN}>{p.bodyMd}</ReactMarkdown>
-      </div>
+      </Paper>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

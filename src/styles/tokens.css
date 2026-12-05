@@ -1,7 +1,9 @@
 /*
  * Design tokens. Components consume these roles, never raw colors (react-design D9).
- * Light: white paper, near-black ink, hairlines, Signal navy as the one accent.
- * Dark: warm charcoal, a lifted navy-blue accent.
+ *
+ * The site is a zine: a desk with paper on it. The desk (--bg) is crumpled white paper in light mode and a dark
+ * desk at night; the paper objects on it (sheets, kraft, the red cover, sticky notes) keep their physical colors
+ * in both themes, so text on paper uses the --paper-* inks, which never flip.
  * Theme follows the system; [data-theme] on <html> forces one.
  */
 
@@ -9,26 +11,53 @@
   color-scheme: light;
   --font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: ui-serif, "Iowan Old Style", "Charter", Georgia, Cambria, serif;
+  --font-hand-family: var(--font-hand), "Segoe Print", "Bradley Hand", cursive;
+  --font-type-family: var(--font-type), "Courier New", ui-monospace, monospace;
+  --font-cut-heavy-family: var(--font-cut-heavy), "Arial Black", sans-serif;
+  --font-cut-serif-family: var(--font-cut-serif), Georgia, serif;
+  --font-cut-condensed-family: var(--font-cut-condensed), Impact, sans-serif;
+  --font-cut-italic-family: var(--font-cut-italic), Georgia, serif;
   --type-scale: 1; /* multiplies every text-N size */
-  --bg: #ffffff;
-  --fg: #141414;
-  --muted: #6b6b6b;
-  --muted-strong: #4a4a4a;
-  --line: #e7e7e7;
-  --line-strong: #d4d4d4;
-  --surface: #f4f4f2;
-  --surface-subtle: #fafaf9;
-  --raised: #ffffff;
-  --brand: #0a2463; /* Signal navy in both themes: the hero block and share cards */
+
+  /* The desk: what's under the paper. */
+  --bg: #f1f0ec;
+  --fg: #1f1d1c;
+  --muted: #625e5a;
+  --muted-strong: #45413e;
+  --line: #d9d6d0;
+  --line-strong: #bdb8b0;
+  --surface: #e7e5df;
+  --surface-subtle: #f6f5f2;
+  --raised: #fffefb;
+
+  /* Paper stock: identical in both themes. */
+  --paper: #fffefb;
+  --paper-ink: #1f1d1c;
+  --paper-muted: #5c5752;
+  --paper-rule: #b8c7d9; /* notebook lines */
+  --paper-margin: #e7a3a3; /* notebook margin line */
+  --kraft: #c9a27a;
+  --kraft-dark: #a87f55;
+  --kraft-deep: #6b4a2b; /* acorn caps and stems */
+  --cover: #c3272b; /* the Spring 2025 cover red */
+  --cover-deep: #8e1b22;
+  --cover-ink: #fff6ef;
+  --highlight: #f4e04d; /* highlighter on questions */
+  --tape: rgb(243 235 211 / 0.82);
+  --pen: #1f3fa8; /* ballpoint blue: links */
+
+  --brand: #0a2463; /* Signal navy: the logo and share cards */
   --brand-fg: #ffffff;
-  --accent: #0a2463; /* primary actions and links (lifts to a lighter blue in dark) */
+  --accent: #1f3fa8;
   --accent-fg: #ffffff;
-  --accent-subtle: #e8edf8;
+  --accent-subtle: #dfe5f7;
   --danger: #b91c1c;
-  --scrim: rgb(0 0 0 / 0.4);
+  --scrim: rgb(20 18 16 / 0.5);
   --image-outline: rgb(0 0 0 / 0.08);
-  --image-fallback: #eceae6;
+  --image-fallback: #e4e1db;
   --shadow-dialog: 0 2px 8px rgb(0 0 0 / 8%), 0 24px 64px rgb(0 0 0 / 14%);
+  /* Paper lying on paper: the only shadow besides dialogs. A soft contact shadow, not a glow. */
+  --shadow-paper: 0 1px 1px rgb(40 30 20 / 12%), 0 6px 14px -6px rgb(40 30 20 / 28%);
   /* Sticky-note fills for Confessions on Locust; ink stays --note-ink in both themes. */
   --note-1: #fde68a;
   --note-2: #fbcfe8;
@@ -46,56 +75,59 @@
   --content: 1120px;
   --reading: 680px;
   --gutter: 28px;
-  --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 14px;
-  --header-h: 60px;
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-lg: 6px;
+  --header-h: 72px;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #111113;
-  --fg: #f1f1ee;
-  --muted: #a3a39f;
-  --muted-strong: #c6c6c1;
-  --line: #29292d;
-  --line-strong: #36363b;
-  --surface: #1d1d21;
-  --surface-subtle: #18181b;
-  --raised: #26262b;
-  --accent: #8fb0ff;
+  --bg: #1c1a18;
+  --fg: #f2eee8;
+  --muted: #b0aaa2;
+  --muted-strong: #d2ccc4;
+  --line: #36322e;
+  --line-strong: #4a4540;
+  --surface: #26231f;
+  --surface-subtle: #211e1b;
+  --raised: #2c2925;
+  --accent: #9fb4ff;
   --accent-fg: #0a1430;
-  --accent-subtle: #17234a;
+  --accent-subtle: #1f2a4d;
   --danger: #f87171;
   --scrim: rgb(0 0 0 / 0.6);
   --image-outline: rgb(255 255 255 / 0.08);
-  --image-fallback: #232327;
+  --image-fallback: #2e2a26;
+  --shadow-paper: 0 1px 1px rgb(0 0 0 / 40%), 0 10px 22px -8px rgb(0 0 0 / 70%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #111113;
-    --fg: #f1f1ee;
-    --muted: #a3a39f;
-    --muted-strong: #c6c6c1;
-    --line: #29292d;
-    --line-strong: #36363b;
-    --surface: #1d1d21;
-    --surface-subtle: #18181b;
-    --raised: #26262b;
-    --accent: #8fb0ff;
+    --bg: #1c1a18;
+    --fg: #f2eee8;
+    --muted: #b0aaa2;
+    --muted-strong: #d2ccc4;
+    --line: #36322e;
+    --line-strong: #4a4540;
+    --surface: #26231f;
+    --surface-subtle: #211e1b;
+    --raised: #2c2925;
+    --accent: #9fb4ff;
     --accent-fg: #0a1430;
-    --accent-subtle: #17234a;
+    --accent-subtle: #1f2a4d;
     --danger: #f87171;
     --scrim: rgb(0 0 0 / 0.6);
     --image-outline: rgb(255 255 255 / 0.08);
-    --image-fallback: #232327;
+    --image-fallback: #2e2a26;
+    --shadow-paper: 0 1px 1px rgb(0 0 0 / 40%), 0 10px 22px -8px rgb(0 0 0 / 70%);
   }
 }
 
 @media (max-width: 720px) {
   :root {
-    --gutter: 20px;
+    --gutter: 18px;
+    --header-h: 64px;
   }
 }

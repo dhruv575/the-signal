@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
-import { MemberGrid } from "@/components/MemberGrid";
 import { PageHeader } from "@/components/PageHeader";
 import { getMembers } from "@/lib/api";
 import { pageMeta } from "@/lib/seo";
+import { Hand, Paper } from "@/ui/zine";
 
 export const metadata: Metadata = pageMeta({
   title: "About",
@@ -28,6 +29,8 @@ const STORY = [
   },
 ];
 
+const NOTES = ["note-1", "note-2", "note-3", "note-4"] as const;
+
 export default async function AboutPage() {
   const members = await getMembers();
   return (
@@ -37,23 +40,31 @@ export default async function AboutPage() {
         intro="A student-run organization dedicated to making the Penn experience better through creative projects, meaningful connections and honest conversations."
       />
       <section aria-label="Our story" className="shell">
-        <dl className="grid gap-x-10 gap-y-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
-          {STORY.map((s) => (
-            <div key={s.title} className="flex flex-col gap-2">
-              <dt className="text-17 font-semibold tracking-n010">{s.title}</dt>
-              <dd className="text-15 leading-160 text-muted-strong">{s.body}</dd>
-            </div>
+        <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {STORY.map((s, i) => (
+            <Paper as="li" key={s.title} seed={`story:${s.title}`} stock={NOTES[i % NOTES.length]!} pad="md" tilt={3} cutIn className="sm:aspect-square">
+              <div className="flex flex-col gap-2">
+                <Hand as="h2" size="lg" bold>
+                  {s.title}
+                </Hand>
+                <p className="text-15 leading-160">{s.body}</p>
+              </div>
+            </Paper>
           ))}
-        </dl>
+        </ul>
       </section>
-      <section aria-labelledby="team" className="shell mt-20">
-        <h2 id="team" className="mb-2 text-28 font-semibold tracking-n020">
-          The team
-        </h2>
-        <p className="mb-8 text-15 text-muted">
-          <span className="num">{members.length}</span> students, past and present, across the College, Wharton, Engineering and Nursing.
-        </p>
-        <MemberGrid members={members} />
+      <section aria-labelledby="team" className="shell mt-24">
+        <Paper seed="about-team" stock="lined" pad="lined" tape="top" tilt={1.2} cutIn className="max-w-reading">
+          <Hand as="h2" id="team" size="xl" tone="ink">
+            Who makes it
+          </Hand>
+          <p className="mt-4 text-17 leading-170 text-paper-ink">
+            <span className="num">{members.length}</span> students, past and present, across the College, Wharton, Engineering and Nursing.
+          </p>
+          <Link href="/team" className="pen-link mt-3 flex min-h-tap w-fit items-center text-16 font-medium">
+            Meet the team
+          </Link>
+        </Paper>
       </section>
     </>
   );

@@ -2,7 +2,7 @@
 // selects only the columns its shape needs (optimizing-queries Q4, Q6, Q7).
 import type { Confession, Member, Person, PersonCard, PersonKind, PersonSection, Photo, Post, PostCard, Project } from "../../src/lib/types";
 
-const PERSON_CARD = "slug, name, kind, class_year, department, position, photo";
+const PERSON_CARD = "slug, name, kind, class_year, department, position, photo, cutout";
 const POST_CARD = "slug, title, author, summary, cover, published_at";
 
 type Row = Record<string, unknown>;
@@ -17,6 +17,7 @@ function toPersonCard(r: Row): PersonCard {
     department: str(r.department),
     position: str(r.position),
     photo: str(r.photo),
+    cutout: str(r.cutout),
   };
 }
 
@@ -69,7 +70,7 @@ const strings = (v: unknown): string[] => {
 export async function listMembers(db: D1Database): Promise<Member[]> {
   const { results } = await db
     .prepare(
-      "SELECT slug, name, active, grad_year, signal_class, penn_schools, projects, interests, linkedin, website, instagram, github, position, photo FROM member ORDER BY active DESC, grad_year IS NULL, grad_year, name LIMIT 300",
+      "SELECT slug, name, active, grad_year, signal_class, penn_schools, projects, interests, linkedin, website, instagram, github, position, photo, cutout FROM member ORDER BY active DESC, grad_year IS NULL, grad_year, name LIMIT 300",
     )
     .all<Row>();
   return results.map((r) => ({
@@ -87,6 +88,7 @@ export async function listMembers(db: D1Database): Promise<Member[]> {
     github: str(r.github),
     position: str(r.position),
     photo: str(r.photo),
+    cutout: str(r.cutout),
   }));
 }
 

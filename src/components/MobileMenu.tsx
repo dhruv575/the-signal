@@ -1,11 +1,12 @@
 "use client";
-// Phone navigation: a panel that drops below the header. Closes on link tap, Escape, or tapping the scrim.
-// The page behind doesn't scroll while it's open; the panel itself scrolls (mobile-web M9/M10).
+// Phone navigation: a lined index card that drops below the header in two held frames. Closes on link tap,
+// Escape, or tapping the scrim. The page behind doesn't scroll while it's open; the card scrolls (mobile-web M9/M10).
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { PRIMARY_NAV, PROJECT_NAV, SOCIALS } from "@/lib/site";
 import { Button, Icon, cx } from "@/ui/primitives";
+import { Hand } from "@/ui/zine";
 
 import { NavLink } from "./NavLink";
 
@@ -49,24 +50,30 @@ export function MobileMenu() {
         aria-label="Menu"
         data-scroll-lock
         inert={!open}
-        className={cx(
-          "fixed inset-x-0 top-header z-40 max-h-menu overflow-y-auto border-b border-line bg-bg pb-safe-16 transition-pop",
-          open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0",
-        )}
+        className={cx("fixed inset-x-3 top-header z-40 mt-2 max-h-menu overflow-y-auto pb-safe-16", open ? "menu-drop" : "pointer-events-none invisible")}
       >
-        <div className="shell flex flex-col py-3">
-          {PRIMARY_NAV.map((item) => (
-            <NavLink key={item.href} href={item.href} onNavigate={close}>
-              {item.label}
-            </NavLink>
-          ))}
-          <p className="mt-4 px-3 pb-1 text-13 text-muted">Projects on this site</p>
-          {PROJECT_NAV.map((item) => (
-            <NavLink key={item.href} href={item.href} onNavigate={close}>
-              {item.label}
-            </NavLink>
-          ))}
-          <div className="mt-4 flex gap-1 border-t border-line pt-3">
+        <div className="paper paper-lined -rotate-1 px-6 pt-5 pb-6 pl-14">
+          <Hand size="sm" tone="muted">
+            Where to?
+          </Hand>
+          <div className="mt-1 flex flex-col">
+            {PRIMARY_NAV.map((item) => (
+              <NavLink key={item.href} href={item.href} onNavigate={close} variant="line">
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
+          <Hand as="p" size="sm" tone="muted" className="mt-4">
+            Projects on this site
+          </Hand>
+          <div className="flex flex-col">
+            {PROJECT_NAV.map((item) => (
+              <NavLink key={item.href} href={item.href} onNavigate={close} variant="line">
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
+          <div className="mt-3 -ml-3 flex gap-1">
             {SOCIALS.map((s) => (
               <Link
                 key={s.href}
@@ -74,7 +81,7 @@ export function MobileMenu() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="press flex size-tap items-center justify-center rounded-md text-muted-strong hover:bg-surface"
+                className="press flex size-tap items-center justify-center rounded-sm text-paper-ink"
               >
                 <Icon name={s.icon} />
               </Link>

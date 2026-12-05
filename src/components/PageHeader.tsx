@@ -1,11 +1,18 @@
+// The one h1 per page (react-design D16): a title cut from scraps on a torn sheet, with an optional typed intro
+// and a trailing slot. The plain title text is what screen readers and search engines get.
 import type { ReactNode } from "react";
 
-/** The one h1 per page (react-design D16), with an optional intro and a trailing slot. */
+import { Paper, Ransom } from "@/ui/zine";
+
 export function PageHeader({ title, intro, children }: { title: string; intro?: ReactNode; children?: ReactNode }) {
   return (
-    <div className="shell pt-10 pb-8 md:pt-16 md:pb-10">
-      <h1 className="text-32 leading-115 font-semibold tracking-n030 text-balance md:text-48">{title}</h1>
-      {intro ? <div className="mt-4 max-w-reading text-17 leading-160 text-muted-strong md:text-18">{intro}</div> : null}
+    <div className="shell page-in pt-10 pb-10 md:pt-14 md:pb-12">
+      <Ransom as="h1" text={title} size="lg" className="max-w-content" />
+      {intro ? (
+        <Paper seed={`intro:${title}`} stock="white" pad="md" tilt={0.8} torn={["bottom"]} wrapClassName="mt-6 max-w-reading">
+          <div className="text-17 leading-160 text-paper-ink md:text-18">{intro}</div>
+        </Paper>
+      ) : null}
       {children ? <div className="mt-6">{children}</div> : null}
     </div>
   );

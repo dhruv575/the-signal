@@ -11,6 +11,7 @@ const P = (slug: string, kind: PersonCard["kind"], classYear: string | null): Pe
   department: null,
   position: null,
   photo: null,
+  cutout: null,
 });
 const people = [P("a", "student", "2024"), P("b", "student", "2023"), P("c", "professor", null), P("d", "alumni", "2023")];
 

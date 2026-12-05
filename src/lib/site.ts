@@ -24,6 +24,7 @@ export const PROJECT_NAV: NavItem[] = [
 export const PRIMARY_NAV: NavItem[] = [
   { label: "Projects", href: "/projects" },
   { label: "Articles", href: "/articles" },
+  { label: "Team", href: "/team" },
   { label: "About", href: "/about" },
 ];
 

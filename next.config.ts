@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     // Every image is served from R2 through the Worker (scripts/upload-assets.ts, scripts/mirror-images.ts).
     remotePatterns: [new URL(`${API}/img/**`), new URL("http://localhost:8787/img/**")],
     minimumCacheTTL: 2678400,
+    // Local previews read images from `bun run dev:api` on localhost; production never points here.
+    dangerouslyAllowLocalIP: API.startsWith("http://localhost"),
   },
   async redirects() {
     return [{ source: "/blog-instructions", destination: "/articles/write", permanent: true }];

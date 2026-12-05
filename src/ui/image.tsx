@@ -16,6 +16,8 @@ type ImgProps = Box & {
   fallback?: string;
   /** Only the LCP image: preloaded and eager (R11). */
   lcp?: boolean;
+  /** A transparent person cutout: no fill behind it, contained and standing on the bottom edge. */
+  cutout?: boolean;
   /** Layout, radius and object-fit only (ui U4). */
   className?: string;
 };
@@ -28,7 +30,7 @@ export function initials(name: string): string {
   return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? (parts.at(-1)?.[0] ?? "") : "")).toUpperCase() || "S";
 }
 
-export function Img({ src, alt, fallback, lcp, className, ...box }: ImgProps) {
+export function Img({ src, alt, fallback, lcp, cutout, className, ...box }: ImgProps) {
   const url = imageUrl(src);
   const fit = className?.includes("object-") ? "" : "object-cover";
   if (!url) {
@@ -57,7 +59,7 @@ export function Img({ src, alt, fallback, lcp, className, ...box }: ImgProps) {
       loading={lcp ? "eager" : "lazy"}
       fetchPriority={lcp ? "high" : undefined}
       unoptimized={url.endsWith(".svg")}
-      className={cx("bg-image-fallback", fit, className)}
+      className={cx(cutout ? "object-contain object-bottom" : `bg-image-fallback ${fit}`, className)}
     />
   );
 }

@@ -40,6 +40,7 @@ interface PersonIn {
   position: string | null;
   shortBio: string;
   photo: string | null;
+  cutout: string | null;
   linkedin: string | null;
   website: string | null;
   publicEmail: string | null;
@@ -97,6 +98,7 @@ sql.push(
       position: p.position,
       short_bio: p.shortBio,
       photo: p.photo,
+      cutout: p.cutout,
       linkedin: p.linkedin,
       website: p.website,
       public_email: p.publicEmail,
@@ -163,6 +165,7 @@ interface MemberIn {
   github: string | null;
   position: string | null;
   photo: string | null;
+  cutout: string | null;
   active: boolean;
 }
 sql.push(
@@ -182,6 +185,7 @@ sql.push(
       github: m.github,
       position: m.position,
       photo: m.photo,
+      cutout: m.cutout,
       active: m.active,
     })),
   ),

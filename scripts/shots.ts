@@ -15,8 +15,10 @@ const ROUTES = [
   "/projects",
   "/antiresume",
   "/antiresume/britta-glennon",
+  "/antiresume/zoe-patterson",
   "/confessions",
   "/throughmyeyes",
+  "/team",
   "/about",
   "/articles",
   "/articles/write",
@@ -37,10 +39,23 @@ for (const s of SIZES) {
     isMobile: s.mobile,
     hasTouch: s.mobile,
     deviceScaleFactor: s.mobile ? 2 : 1,
+    // Scroll-driven entrances would leave below-the-fold pieces mid-animation in a still; show them settled.
+    reducedMotion: "reduce",
   });
   const page = await ctx.newPage();
   for (const r of ROUTES) {
     await page.goto(base + r, { waitUntil: "networkidle" });
+    if (full) {
+      // Walk the page so lazy images load before the capture.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 500) {
+          scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 80));
+        }
+        scrollTo(0, 0);
+      });
+      await page.waitForLoadState("networkidle");
+    }
     const slug = r === "/" ? "home" : r.slice(1).replaceAll("/", "_");
     await page.screenshot({ path: join(out, `${slug}-${s.name}.png`), fullPage: full });
   }

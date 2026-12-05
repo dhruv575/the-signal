@@ -29,6 +29,20 @@
   --color-note-4: var(--note-4);
   --color-note-5: var(--note-5);
   --color-note-ink: var(--note-ink);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-muted: var(--paper-muted);
+  --color-paper-rule: var(--paper-rule);
+  --color-kraft: var(--kraft);
+  --color-cover: var(--cover);
+  --color-cover-deep: var(--cover-deep);
+  --color-cover-ink: var(--cover-ink);
+  --color-highlight: var(--highlight);
+  --color-pen: var(--pen);
+  --font-hand: var(--font-hand-family);
+  --font-display: var(--font-cut-heavy-family);
+  --font-type: var(--font-type-family);
+  --shadow-paper: var(--shadow-paper);
   --ease-out: var(--ease);
 
   /* Type scale in px: text-13, text-15 ... (text-16 is the phone input minimum, mobile-web M3). */
@@ -46,7 +60,11 @@
   --text-32: calc(32px * var(--type-scale));
   --text-40: calc(40px * var(--type-scale));
   --text-48: calc(48px * var(--type-scale));
+  --text-56: calc(56px * var(--type-scale));
   --text-64: calc(64px * var(--type-scale));
+  --text-80: calc(80px * var(--type-scale));
+  --text-96: calc(96px * var(--type-scale));
+  --text-128: calc(128px * var(--type-scale));
   /* Negative tracking for headings: tracking-n020 = -0.02em. */
   --tracking-n010: -0.01em;
   --tracking-n020: -0.02em;
@@ -320,5 +338,561 @@
   }
   .press:active:not(:disabled) {
     transform: none;
+  }
+}
+
+/*
+ * The zine. Everything here is a physical thing on a desk: paper stock, tape, torn edges, cut-out letters,
+ * highlighter. Seeded per-element values (tilt, tear, letter scraps) come from src/ui/zine.tsx as custom
+ * properties, so server and client render identically.
+ *
+ * Motion is stop-motion, like a scrapbook video: things jump between a few held frames instead of easing.
+ * It runs on scroll timelines where supported and is off entirely under reduced motion.
+ */
+
+:root {
+  /* Crumpled paper: turbulence lit from the top left. Shared by the desk and every sheet on it. */
+  --crumple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.009' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='5'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  /* ---------- The desk ---------- */
+  .desk {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  /* Crumpled paper: turbulence lit from the top left. */
+  .desk::before {
+    content: "";
+    position: absolute;
+    inset: -40% -20%;
+    background-image: var(--crumple);
+    background-size: 900px 900px;
+    mix-blend-mode: multiply;
+    opacity: 0.75;
+  }
+  /* Paper grain, over everything on the desk. */
+  .desk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.17 0 0 0 0 0.12 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    opacity: 0.35;
+  }
+  :root[data-theme="dark"] .desk::before {
+    mix-blend-mode: soft-light;
+    opacity: 0.5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .desk::before {
+      mix-blend-mode: soft-light;
+      opacity: 0.5;
+    }
+  }
+
+  /* ---------- Paper stock ---------- */
+  /* Paper is paper in both themes: anything on it that reads theme roles gets the light-paper values.
+     .on-paper does the same for content that sits over a sheet without being inside it (the header). */
+  .paper,
+  .on-paper {
+    --fg: var(--paper-ink);
+    --muted: var(--paper-muted);
+    --muted-strong: #45413e;
+    --line: #d9d6d0;
+    --line-strong: #bdb8b0;
+    --surface: #ece9e3;
+    --surface-subtle: #f6f5f2;
+    --accent: var(--pen);
+    --accent-fg: #ffffff;
+    --accent-subtle: #dfe5f7;
+    --image-fallback: #e4e1db;
+    --image-outline: rgb(0 0 0 / 0.08);
+  }
+  .paper {
+    position: relative;
+    background-color: var(--paper);
+    color: var(--paper-ink);
+    box-shadow: var(--shadow-paper);
+  }
+
+  /* Every sheet is a little crumpled too: the same creases, multiplied over its stock. */
+  .paper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--crumple);
+    background-size: 700px 700px;
+    mix-blend-mode: multiply;
+    opacity: 0.28;
+    pointer-events: none;
+  }
+
+  /* Seeded geometry from zine.tsx. */
+  .tilt {
+    rotate: var(--tilt, 0deg);
+  }
+  .torn {
+    clip-path: var(--torn);
+  }
+  /* A clipped child loses its own shadow; the wrapper casts one that follows the torn shape. */
+  .lift {
+    filter: drop-shadow(0 1px 1px rgb(40 30 20 / 0.14)) drop-shadow(0 6px 8px rgb(40 30 20 / 0.16));
+  }
+
+  /* ---------- Tape ---------- */
+  .tape {
+    position: absolute;
+    z-index: 2;
+    width: 5.5rem;
+    height: 1.6rem;
+    background: var(--tape);
+    box-shadow: 0 1px 2px rgb(40 30 20 / 0.12);
+    clip-path: polygon(
+      0 8%,
+      6% 0,
+      12% 10%,
+      18% 2%,
+      26% 9%,
+      34% 0,
+      42% 8%,
+      50% 1%,
+      58% 9%,
+      66% 0,
+      74% 8%,
+      82% 1%,
+      90% 9%,
+      96% 2%,
+      100% 10%,
+      100% 92%,
+      94% 100%,
+      86% 91%,
+      78% 99%,
+      70% 90%,
+      62% 100%,
+      54% 92%,
+      46% 99%,
+      38% 90%,
+      30% 100%,
+      22% 91%,
+      14% 99%,
+      6% 90%,
+      0 98%
+    );
+    pointer-events: none;
+  }
+
+  /* ---------- Ink ---------- */
+  .hand {
+    font-family: var(--font-hand-family);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .type {
+    font-family: var(--font-type-family);
+    letter-spacing: 0;
+  }
+  /* Highlighter stroke behind a line of text, slightly off the baseline like a real marker. */
+  .highlight {
+    background-image: linear-gradient(176deg, transparent 0.35em, var(--highlight) 0.35em, var(--highlight) calc(100% - 0.1em), transparent calc(100% - 0.1em));
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-inline: 0.25em;
+    margin-inline: -0.25em;
+  }
+
+  /* ---------- Ransom letters ---------- */
+  .ransom {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.12em;
+    column-gap: 0.04em;
+    line-height: 1;
+  }
+  .ransom-word:last-child {
+    margin-right: 0;
+  }
+  .cut {
+    display: inline-block;
+    padding: var(--cut-pt, 0.08em) var(--cut-px, 0.12em) var(--cut-pb, 0.1em);
+    line-height: 1;
+    font-family: var(--cut-font);
+    font-size: calc(1em * var(--cut-s, 1));
+    background: var(--cut-bg);
+    color: var(--cut-fg);
+    rotate: var(--cut-r, 0deg);
+    translate: 0 var(--cut-y, 0);
+    clip-path: var(--cut-clip);
+  }
+  /* A letter cut out on its own: ink with a white die-cut edge. */
+  .cut-bare {
+    text-shadow:
+      0.04em 0 0 var(--paper),
+      -0.04em 0 0 var(--paper),
+      0 0.04em 0 var(--paper),
+      0 -0.04em 0 var(--paper),
+      0.03em 0.03em 0 var(--paper),
+      -0.03em -0.03em 0 var(--paper);
+  }
+
+  /* ---------- Stop-motion ---------- */
+  @keyframes cut-in {
+    0% {
+      opacity: 0;
+      translate: var(--in-x, -18px) var(--in-y, 26px);
+      rotate: calc(var(--tilt, 0deg) - 8deg);
+    }
+    34% {
+      opacity: 1;
+      translate: calc(var(--in-x, -18px) * 0.35) calc(var(--in-y, 26px) * 0.3);
+      rotate: calc(var(--tilt, 0deg) + 4deg);
+    }
+    67% {
+      opacity: 1;
+      translate: 2px -2px;
+      rotate: calc(var(--tilt, 0deg) - 1.5deg);
+    }
+    100% {
+      opacity: 1;
+      translate: 0 0;
+      rotate: var(--tilt, 0deg);
+    }
+  }
+  @keyframes boil {
+    0%,
+    100% {
+      rotate: var(--cut-r, 0deg);
+      translate: 0 var(--cut-y, 0);
+    }
+    33% {
+      rotate: calc(var(--cut-r, 0deg) + 1.8deg);
+      translate: 0 calc(var(--cut-y, 0px) - 1px);
+    }
+    66% {
+      rotate: calc(var(--cut-r, 0deg) - 1.4deg);
+      translate: 1px var(--cut-y, 0);
+    }
+  }
+  @keyframes desk-drift {
+    from {
+      translate: 0 0;
+      filter: none;
+    }
+    to {
+      translate: -260px -420px;
+      filter: brightness(0.95) hue-rotate(-8deg) saturate(1.15);
+    }
+  }
+  @keyframes page-in {
+    0% {
+      opacity: 0;
+      translate: 0 14px;
+    }
+    50% {
+      opacity: 1;
+      translate: 0 4px;
+    }
+    100% {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Letters on the cover twitch between three held frames. */
+    .boil .cut {
+      animation: boil 0.9s steps(1, end) infinite;
+      animation-delay: var(--cut-d, 0s);
+    }
+    /* First paint: the page drops onto the desk in two frames. */
+    .page-in {
+      animation: page-in 0.24s steps(1, end) both;
+    }
+    @supports (animation-timeline: view()) {
+      /* Pieces cut into place as they scroll in: three held frames, no easing. */
+      .cut-in {
+        animation: cut-in linear both;
+        animation-timing-function: steps(1, end);
+        animation-timeline: view();
+        animation-range: entry 0% entry 85%;
+      }
+    }
+    @supports (animation-timeline: scroll()) {
+      /* The crumpled desk shifts in jumps as you scroll, and its tone drifts a little. */
+      .desk::before {
+        animation: desk-drift linear both;
+        animation-timing-function: steps(9, end);
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+}
+
+/* The phone menu card drops in two held frames. */
+@keyframes menu-drop {
+  0% {
+    opacity: 0;
+    translate: 0 -18px;
+    rotate: -3deg;
+  }
+  50% {
+    opacity: 1;
+    translate: 0 -5px;
+    rotate: 1deg;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-drop {
+      animation: menu-drop 0.2s steps(1, end) both;
+    }
+  }
+}
+
+/* Zine stock and marks as utilities (the class names components use). */
+/* Notebook paper, like the zine's interview pages. */
+@utility paper-lined {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent 2.75rem, var(--paper-margin) 2.75rem, var(--paper-margin) calc(2.75rem + 1px), transparent calc(2.75rem + 1px)),
+    repeating-linear-gradient(180deg, transparent 0, transparent 1.75rem, var(--paper-rule) 1.75rem, var(--paper-rule) calc(1.75rem + 1px));
+  background-position: 0 0.4rem;
+}
+
+@utility paper-lined-plain {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(180deg, transparent 0, transparent 1.75rem, var(--paper-rule) 1.75rem, var(--paper-rule) calc(1.75rem + 1px));
+  background-position: 0 0.4rem;
+}
+
+@utility paper-grid {
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--paper-rule) 1px, transparent 1px), linear-gradient(90deg, var(--paper-rule) 1px, transparent 1px);
+  background-size: 1.25rem 1.25rem;
+}
+
+/* Kraft: brown paper with fibers. */
+@utility paper-kraft {
+  background-color: var(--kraft);
+  color: var(--paper-ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 0 0.13 0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
+}
+
+/* The red notebook cover from Humans of Penn, Spring 2025: leather grain. */
+@utility paper-cover {
+  --fg: var(--cover-ink);
+  --muted: var(--cover-ink);
+  --muted-strong: var(--cover-ink);
+  background-color: var(--cover);
+  color: var(--cover-ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' seed='3'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='235' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
+  background-blend-mode: multiply;
+}
+
+/* The elastic strap on the cover. */
+@utility cover-strap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  background: var(--cover-deep);
+  box-shadow:
+    inset 3px 0 0 rgb(255 255 255 / 0.08),
+    inset -3px 0 0 rgb(0 0 0 / 0.18);
+}
+
+@utility paper-white {
+  background-color: var(--paper);
+}
+
+@utility paper-highlight {
+  background-color: var(--highlight);
+  color: var(--paper-ink);
+}
+
+@utility paper-ink {
+  background-color: var(--paper-ink);
+  color: var(--paper);
+}
+
+@utility paper-note-1 {
+  background-color: var(--note-1);
+  color: var(--note-ink);
+}
+
+@utility paper-note-2 {
+  background-color: var(--note-2);
+  color: var(--note-ink);
+}
+
+@utility paper-note-3 {
+  background-color: var(--note-3);
+  color: var(--note-ink);
+}
+
+@utility paper-note-4 {
+  background-color: var(--note-4);
+  color: var(--note-ink);
+}
+
+@utility tape-top {
+  top: -0.7rem;
+  left: 50%;
+  translate: -50% 0;
+  rotate: var(--tape-r, -3deg);
+}
+
+@utility tape-corner-l {
+  top: -0.35rem;
+  left: -1.6rem;
+  rotate: -38deg;
+}
+
+@utility tape-corner-r {
+  top: -0.35rem;
+  right: -1.6rem;
+  rotate: 38deg;
+}
+
+@utility hand-bold {
+  font-family: var(--font-hand-family);
+  font-weight: 700;
+}
+
+/* Ballpoint underline for links in running text. */
+@utility pen-link {
+  color: var(--accent); /* ballpoint blue on paper (.paper maps --accent to --pen) */
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+@utility ransom-word {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  column-gap: 0.03em;
+  margin-right: 0.3em;
+  /* clip-path eats box shadows, so the word casts one shadow for all its scraps. */
+  filter: drop-shadow(0 1px 1px rgb(30 20 10 / 0.35)) drop-shadow(0 4px 5px rgb(30 20 10 / 0.18));
+}
+
+@utility cut-plain {
+  background: none;
+  box-shadow: none;
+  padding-inline: 0.02em;
+}
+
+@utility menu-drop {
+  visibility: visible;
+}
+
+/* Animated under prefers-reduced-motion: no-preference (see below). */
+@utility cut-in {
+  --zine-motion: cut-in;
+}
+
+/* Animated under prefers-reduced-motion: no-preference (see below). */
+@utility page-in {
+  --zine-motion: page-in;
+}
+
+/* Collage: overlapping cutouts; the name sits on the person's feet. */
+@utility collage {
+  padding-inline: 1.5rem;
+  padding-bottom: 0.75rem;
+  overflow-x: clip;
+  overflow-clip-margin: 0;
+}
+@utility collage-item {
+  position: relative;
+  z-index: var(--z, 1);
+  margin-inline: -0.9rem;
+  filter: drop-shadow(0 6px 6px rgb(40 30 20 / 0.28));
+  &:hover {
+    z-index: 3;
+  }
+}
+@utility collage-name {
+  position: relative;
+  z-index: 1;
+  margin-top: -0.6rem;
+  white-space: nowrap;
+}
+
+/* ---------- Stickers ---------- */
+/* A die-cut edge: the white border follows the drawing's outline, then a contact shadow. */
+@utility sticker {
+  rotate: var(--tilt, 0deg);
+  filter: drop-shadow(3px 0 0 var(--paper)) drop-shadow(-3px 0 0 var(--paper)) drop-shadow(0 3px 0 var(--paper)) drop-shadow(0 -3px 0 var(--paper))
+    drop-shadow(0 3px 3px rgb(30 20 10 / 0.35));
+}
+@utility sticker-pile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  @media (width >= 48rem) {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+}
+@utility sticker-spot {
+  position: relative;
+  @media (width >= 48rem) {
+    position: absolute;
+    top: var(--top);
+    left: var(--left);
+  }
+}
+@keyframes sticker-in {
+  0% {
+    opacity: 0;
+    scale: 1.35;
+    rotate: calc(var(--tilt, 0deg) + 14deg);
+  }
+  50% {
+    opacity: 1;
+    scale: 1.08;
+    rotate: calc(var(--tilt, 0deg) - 5deg);
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: var(--tilt, 0deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sticker-spot .sticker {
+    animation: sticker-in 0.24s steps(1, end) both;
+    animation-delay: var(--d, 0s);
+  }
+  @media (hover: hover) {
+    .sticker-spot .sticker:hover {
+      rotate: calc(var(--tilt, 0deg) * -0.5);
+    }
+  }
+}
+
+/* The bottom collage: no names, people packed shoulder to shoulder. */
+@utility collage-tight {
+  & > li {
+    margin-inline: -1.75rem;
+  }
+  @media (width >= 48rem) {
+    & > li {
+      margin-inline: -2.5rem;
+    }
   }
 }

@@ -55,7 +55,7 @@ export function PhotoRolls({ photos }: { photos: Photo[] }) {
           tabIndex={0}
           role="region"
           aria-label={`Camera ${roll} photos`}
-          className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-lg bg-surface"
+          className="paper paper-kraft no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
         >
           {frames.map((p, i) => (
             <figure
@@ -112,7 +112,7 @@ export function PhotoRolls({ photos }: { photos: Photo[] }) {
                 aria-label={`Show frame ${p.frame}`}
                 aria-current={i === index ? "true" : undefined}
                 className={cx(
-                  "press relative block aspect-square w-full overflow-hidden rounded-sm outline-2 -outline-offset-2",
+                  "press relative block aspect-square w-full overflow-hidden border-3 border-paper shadow-paper outline-2 -outline-offset-2",
                   i === index ? "outline-fg" : "outline-transparent",
                 )}
               >

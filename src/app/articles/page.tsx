@@ -7,6 +7,7 @@ import { getPosts } from "@/lib/api";
 import { pageMeta } from "@/lib/seo";
 import { EmptyAction } from "@/ui/feedback";
 import { buttonClass } from "@/ui/primitives";
+import { Paper } from "@/ui/zine";
 
 export async function generateMetadata(): Promise<Metadata> {
   const posts = await getPosts();
@@ -30,13 +31,15 @@ export default async function ArticlesPage() {
       </PageHeader>
       <div className="shell-reading">
         {posts.length > 0 ? (
-          <ul className="divide-y divide-line border-y border-line">
-            {posts.map((p) => (
-              <li key={p.slug}>
-                <PostRow p={p} />
-              </li>
-            ))}
-          </ul>
+          <Paper seed="articles" stock="lined-plain" pad="md" tilt={0.6} tape="top">
+            <ul className="divide-y divide-line">
+              {posts.map((p) => (
+                <li key={p.slug}>
+                  <PostRow p={p} />
+                </li>
+              ))}
+            </ul>
+          </Paper>
         ) : (
           <EmptyAction
             title="The first articles are on their way"

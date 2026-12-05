@@ -13,6 +13,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -29,6 +30,7 @@
     "github": null,
     "position": null,
     "photo": "team/andrew-lu.jpg",
+    "cutout": "cutouts/team/andrew-lu.webp",
     "active": true
   },
   {
@@ -45,6 +47,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -59,8 +62,9 @@
     "website": null,
     "instagram": "angelawu8",
     "github": null,
-    "position": "Project Lead",
+    "position": "Member",
     "photo": "team/angela-wu.jpg",
+    "cutout": "cutouts/team/angela-wu.webp",
     "active": true
   },
   {
@@ -77,6 +81,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -93,6 +98,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -109,6 +115,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -125,6 +132,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -141,6 +149,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -170,6 +179,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -186,6 +196,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -202,6 +213,7 @@
     "github": null,
     "position": "Co-director",
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -218,6 +230,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -234,6 +247,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -250,6 +264,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -266,6 +281,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -282,6 +298,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -298,6 +315,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -314,6 +332,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -330,6 +349,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -346,6 +366,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -362,6 +383,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -378,6 +400,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -394,6 +417,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -410,6 +434,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -426,6 +451,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -442,6 +468,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -458,6 +485,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -474,6 +502,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -490,6 +519,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -506,6 +536,7 @@
     "github": null,
     "position": "Co-director",
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -528,6 +559,7 @@
     "github": null,
     "position": null,
     "photo": "team/erina-chowdhury.jpg",
+    "cutout": "cutouts/team/erina-chowdhury.webp",
     "active": true
   },
   {
@@ -544,6 +576,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -560,6 +593,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -576,6 +610,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -592,6 +627,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -608,6 +644,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -624,6 +661,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -640,6 +678,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -656,6 +695,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -672,6 +712,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -688,6 +729,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -704,6 +746,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -720,6 +763,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -736,6 +780,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -752,6 +797,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -768,6 +814,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -784,6 +831,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -800,6 +848,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -816,6 +865,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -832,6 +882,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -848,6 +899,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -864,6 +916,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -880,6 +933,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -896,6 +950,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -912,6 +967,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -928,6 +984,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -944,6 +1001,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -960,6 +1018,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -976,6 +1035,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -992,6 +1052,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -1008,6 +1069,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -1024,6 +1086,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -1040,6 +1103,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -1056,6 +1120,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -1072,6 +1137,7 @@
     "github": null,
     "position": null,
     "photo": "team/karina-gupta.jpg",
+    "cutout": "cutouts/team/karina-gupta.webp",
     "active": true
   },
   {
@@ -1088,6 +1154,7 @@
     "github": null,
     "position": null,
     "photo": null,
+    "cutout": null,
     "active": true
   },
   {
@@ -1104,6 +1171,7 @@
     "github": null,
     "position": "Alumni",
     "photo": "team/henry-putney.jpg",
+    "cutout": "cutouts/team/henry-putney.webp",
     "active": false
   },
   {
@@ -1120,6 +1188,7 @@
     "github": null,
     "position": "Alumni",
     "photo": "team/joey-huang.jpg",
+    "cutout": "cutouts/team/joey-huang.webp",
     "active": false
   },
   {
@@ -1136,6 +1205,7 @@
     "github": null,
     "position": "Alumni",
     "photo": "team/chris-shen.jpg",
+    "cutout": "cutouts/team/chris-shen.webp",
     "active": false
   },
   {
@@ -1152,6 +1222,7 @@
     "github": null,
     "position": "Alumni",
     "photo": "team/kateryna-suprun.jpg",
+    "cutout": "cutouts/team/kateryna-suprun.webp",
     "active": false
   },
   {
@@ -1168,6 +1239,7 @@
     "github": null,
     "position": "Alumni",
     "photo": "team/enne-kim.jpg",
+    "cutout": "cutouts/team/enne-kim.webp",
     "active": false
   },
   {
@@ -1184,6 +1256,7 @@
     "github": null,
     "position": "Alumni",
     "photo": "team/emily-xi.jpg",
+    "cutout": "cutouts/team/emily-xi.webp",
     "active": false
   },
   {
@@ -1200,6 +1273,7 @@
     "github": null,
     "position": "Alumni",
     "photo": "team/annabel-sumardi.jpg",
+    "cutout": "cutouts/team/annabel-sumardi.webp",
     "active": false
   },
   {
@@ -1216,6 +1290,7 @@
     "github": null,
     "position": null,
     "photo": "team/tanay-tandon.jpg",
+    "cutout": "cutouts/team/tanay-tandon.webp",
     "active": true
   },
   {
@@ -1232,6 +1307,7 @@
     "github": null,
     "position": "Alumni",
     "photo": "team/catherine-chow.jpg",
+    "cutout": "cutouts/team/catherine-chow.webp",
     "active": false
   },
   {
@@ -1248,6 +1324,7 @@
     "github": null,
     "position": "Alumni",
     "photo": "team/alison-yau.jpg",
+    "cutout": "cutouts/team/alison-yau.webp",
     "active": false
   },
   {
@@ -1264,6 +1341,7 @@
     "github": null,
     "position": "Alumni",
     "photo": "team/hana-le.jpg",
+    "cutout": "cutouts/team/hana-le.webp",
     "active": false
   },
   {
@@ -1280,6 +1358,7 @@
     "github": null,
     "position": "Alumni",
     "photo": "team/austin-zhuang.jpg",
+    "cutout": "cutouts/team/austin-zhuang.webp",
     "active": false
   },
   {
@@ -1296,6 +1375,7 @@
     "github": null,
     "position": "Alumni",
     "photo": "team/samita-gupta.jpg",
+    "cutout": "cutouts/team/samita-gupta.webp",
     "active": false
   },
   {
@@ -1312,6 +1392,7 @@
     "github": null,
     "position": "Alumni",
     "photo": "team/amanda-cui.jpg",
+    "cutout": "cutouts/team/amanda-cui.webp",
     "active": false
   }
 ]
