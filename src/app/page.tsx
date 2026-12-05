@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Collage } from "@/components/Collage";
 import { ProjectGrid } from "@/components/ProjectCard";
 import { CoverStickers } from "@/components/Stickers";
 import { getProjects } from "@/lib/api";
-import { arrange, getCutouts } from "@/lib/cutouts";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { Hand, Paper, Ransom } from "@/ui/zine";
@@ -16,8 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [projects, cutouts] = await Promise.all([getProjects(), getCutouts()]);
-  const humans = arrange(cutouts, "home").slice(0, 18);
+  const projects = await getProjects();
   return (
     <>
       {/* The front cover: red leather, the strap, the name cut from magazines, project stickers all over it. */}
@@ -40,7 +37,7 @@ export default async function Home() {
       </section>
 
       <section aria-labelledby="mission" className="shell mt-16 md:mt-24">
-        <Paper seed="mission" stock="lined" pad="lined" tape="corners" tilt={1} cutIn className="max-w-reading">
+        <Paper seed="mission" stock="lined" pad="lined" tape="corners" tilt={1} className="max-w-reading">
           <Hand as="h2" id="mission" size="xl" tone="ink">
             We make things that help Penn students live deliberately.
           </Hand>
@@ -63,20 +60,6 @@ export default async function Home() {
         </div>
         <ProjectGrid projects={projects.slice(0, 6)} />
       </section>
-
-      {humans.length > 0 ? (
-        <section aria-labelledby="humans" className="mt-24 md:mt-32">
-          <Paper seed="humans" stock="kraft" tilt={0} pad="band" torn={["top", "bottom"]}>
-            <div className="shell flex flex-wrap items-end justify-between gap-4">
-              <Ransom as="h2" id="humans" text="From the humans," size="md" palette="quiet" />
-              <Link href="/team" className="press type flex min-h-tap items-center bg-paper-ink px-3 text-15 text-paper shadow-paper">
-                Meet the team
-              </Link>
-            </div>
-            <Collage people={humans} phoneMax={6} names={false} className="mt-10" />
-          </Paper>
-        </section>
-      ) : null}
     </>
   );
 }

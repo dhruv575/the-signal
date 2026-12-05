@@ -32,7 +32,7 @@ export default async function ConfessionsPage() {
         <Ransom as="h2" id="exhibits" text="From the exhibits" size="md" className="mb-10" />
         <div className="grid gap-10 sm:grid-cols-2">
           {[SITE_IMAGES.confessions1, SITE_IMAGES.confessions2].map((src, i) => (
-            <Paper key={src} seed={`exhibit:${src}`} stock="white" pad="sm" tape="corners" tilt={2.5} cutIn>
+            <Paper key={src} seed={`exhibit:${src}`} stock="white" pad="sm" tape="corners" tilt={2.5}>
               <span className="relative block aspect-4/3 overflow-hidden">
                 <Img src={src} alt={`Confessions on Locust exhibit, photo ${i + 1}`} fill sizes="(min-width: 640px) 50vw, 100vw" />
               </span>
@@ -47,7 +47,7 @@ export default async function ConfessionsPage() {
         </p>
         <ul className="columns-2 gap-5 md:columns-3 lg:columns-4">
           {confessions.map((c, i) => (
-            <Paper as="li" key={c.id} seed={`note:${c.id}`} stock={NOTES[i % NOTES.length]!} pad="sm" tilt={3} cutIn className="mb-5 break-inside-avoid">
+            <Paper as="li" key={c.id} seed={`note:${c.id}`} stock={NOTES[i % NOTES.length]!} pad="sm" tilt={3} className="mb-5 break-inside-avoid">
               <Hand size="md">{c.body}</Hand>
             </Paper>
           ))}

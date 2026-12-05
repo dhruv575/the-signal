@@ -31,7 +31,7 @@ export default async function ThroughMyEyesPage() {
         <PhotoRolls photos={photos} />
       </div>
       <div className="shell-reading mt-24">
-        <Paper as="section" seed="about-ptme" stock="lined" pad="lined" tape="top" tilt={1.2} cutIn aria-labelledby="about-ptme">
+        <Paper as="section" seed="about-ptme" stock="lined" pad="lined" tape="top" tilt={1.2} aria-labelledby="about-ptme">
           <div className="flex flex-col gap-4 text-17 leading-170">
             <Hand as="h2" id="about-ptme" size="xl" tone="ink">
               About the project

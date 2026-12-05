@@ -13,7 +13,7 @@ export function personLine(p: Pick<Card, "kind" | "classYear" | "department" | "
 
 export function PersonCard({ p }: { p: Card }) {
   return (
-    <Paper seed={p.slug} stock="white" pad="sm" tilt={2.6} cutIn className="h-full">
+    <Paper seed={p.slug} stock="white" pad="sm" tilt={2.6} className="h-full">
       <Link href={`/antiresume/${p.slug}`} className="press group flex flex-col gap-2 focus-visible:outline-offset-4">
         <div className="relative aspect-4/5 overflow-hidden">
           <Img src={p.photo} alt="" fallback={p.name} fill sizes="(min-width: 1024px) 200px, (min-width: 640px) 30vw, 45vw" />

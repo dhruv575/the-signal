@@ -4,7 +4,14 @@ import type { Metadata } from "next";
 
 import { SITE } from "./site";
 
-export const OG_DEFAULT = { url: "/og.jpg", width: 1200, height: 630, alt: "The Signal at Penn" };
+export const OG_DEFAULT = {
+  url: "/og.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Signal Society, cut from magazine letters, on a red notebook cover with project stickers",
+};
+/** The same cover as a 4-second loop (stickers slapping on), offered with the default card. scripts/make-og.ts */
+export const OG_VIDEO = { url: "/og.mp4", width: 1200, height: 630, type: "video/mp4" };
 
 /** Trim to `max` characters on a word boundary, with an ellipsis. */
 export function clip(text: string, max = 160): string {
@@ -44,6 +51,8 @@ export function pageMeta({ title, description, path, image, type = "website", no
       title,
       description: desc,
       images: [img],
+      // Pages with their own picture (profiles, photo rolls) share that; everything else also offers the cover video.
+      ...(image ? {} : { videos: [{ ...OG_VIDEO, url: absolute(OG_VIDEO.url), secureUrl: absolute(OG_VIDEO.url) }] }),
       ...(publishedTime && type === "article" ? { publishedTime } : {}),
     },
     twitter: { card: "summary_large_image", title, description: desc, images: [img.url] },

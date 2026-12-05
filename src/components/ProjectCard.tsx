@@ -11,7 +11,7 @@ import { Hand, Paper } from "@/ui/zine";
 export function ProjectCard({ p, lcp, showDescription }: { p: Project; lcp?: boolean; showDescription?: boolean }) {
   const ext = isExternal(p.href);
   return (
-    <Paper seed={p.slug} stock="white" pad="sm" tape="top" tilt={2.4} cutIn className="h-full">
+    <Paper seed={p.slug} stock="white" pad="sm" tape="top" tilt={2.4} className="h-full">
       <Link
         href={p.href}
         {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}

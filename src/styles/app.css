@@ -540,28 +540,6 @@
   }
 
   /* ---------- Stop-motion ---------- */
-  @keyframes cut-in {
-    0% {
-      opacity: 0;
-      translate: var(--in-x, -18px) var(--in-y, 26px);
-      rotate: calc(var(--tilt, 0deg) - 8deg);
-    }
-    34% {
-      opacity: 1;
-      translate: calc(var(--in-x, -18px) * 0.35) calc(var(--in-y, 26px) * 0.3);
-      rotate: calc(var(--tilt, 0deg) + 4deg);
-    }
-    67% {
-      opacity: 1;
-      translate: 2px -2px;
-      rotate: calc(var(--tilt, 0deg) - 1.5deg);
-    }
-    100% {
-      opacity: 1;
-      translate: 0 0;
-      rotate: var(--tilt, 0deg);
-    }
-  }
   @keyframes boil {
     0%,
     100% {
@@ -611,15 +589,6 @@
     /* First paint: the page drops onto the desk in two frames. */
     .page-in {
       animation: page-in 0.24s steps(1, end) both;
-    }
-    @supports (animation-timeline: view()) {
-      /* Pieces cut into place as they scroll in: three held frames, no easing. */
-      .cut-in {
-        animation: cut-in linear both;
-        animation-timing-function: steps(1, end);
-        animation-timeline: view();
-        animation-range: entry 0% entry 85%;
-      }
     }
     @supports (animation-timeline: scroll()) {
       /* The crumpled desk shifts in jumps as you scroll, and its tone drifts a little. */
@@ -797,36 +766,9 @@
 }
 
 /* Animated under prefers-reduced-motion: no-preference (see below). */
-@utility cut-in {
-  --zine-motion: cut-in;
-}
-
 /* Animated under prefers-reduced-motion: no-preference (see below). */
 @utility page-in {
   --zine-motion: page-in;
-}
-
-/* Collage: overlapping cutouts; the name sits on the person's feet. */
-@utility collage {
-  padding-inline: 1.5rem;
-  padding-bottom: 0.75rem;
-  overflow-x: clip;
-  overflow-clip-margin: 0;
-}
-@utility collage-item {
-  position: relative;
-  z-index: var(--z, 1);
-  margin-inline: -0.9rem;
-  filter: drop-shadow(0 6px 6px rgb(40 30 20 / 0.28));
-  &:hover {
-    z-index: 3;
-  }
-}
-@utility collage-name {
-  position: relative;
-  z-index: 1;
-  margin-top: -0.6rem;
-  white-space: nowrap;
 }
 
 /* ---------- Stickers ---------- */
@@ -881,18 +823,6 @@
   @media (hover: hover) {
     .sticker-spot .sticker:hover {
       rotate: calc(var(--tilt, 0deg) * -0.5);
-    }
-  }
-}
-
-/* The bottom collage: no names, people packed shoulder to shoulder. */
-@utility collage-tight {
-  & > li {
-    margin-inline: -1.75rem;
-  }
-  @media (width >= 48rem) {
-    & > li {
-      margin-inline: -2.5rem;
     }
   }
 }

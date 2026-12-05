@@ -21,7 +21,7 @@ export function MemberCard({ m }: { m: Member }) {
   const links = profileLinks(m);
   const role = m.position && m.position !== "Member" ? m.position : null;
   return (
-    <Paper as="li" seed={`card:${m.slug}`} stock="lined-plain" pad="md" tilt={1.8} cutIn className="h-full">
+    <Paper as="li" seed={`card:${m.slug}`} stock="lined-plain" pad="md" tilt={1.8} className="h-full">
       <div className="flex h-full flex-col gap-3">
         <div className="flex items-start gap-4">
           <Paper seed={`snap:${m.slug}`} stock="white" pad="sm" tape="top" tilt={4} className="shrink-0">
@@ -38,10 +38,18 @@ export function MemberCard({ m }: { m: Member }) {
                 <Highlight>{role}</Highlight>
               </span>
             ) : null}
-            {m.gradYear ? <Label seed={m.slug}>Class of {m.gradYear}</Label> : null}
+            {m.gradYear || m.pennSchools.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5">
+                {m.gradYear ? <Label seed={m.slug}>Class of {m.gradYear}</Label> : null}
+                {m.pennSchools.map((school) => (
+                  <Label key={school} seed={`${m.slug}:${school}`}>
+                    {school}
+                  </Label>
+                ))}
+              </div>
+            ) : null}
           </div>
         </div>
-        {m.pennSchools.length > 0 ? <p className="text-14 leading-150 text-paper-muted">{m.pennSchools.join(", ")}</p> : null}
         {m.projects.length > 0 ? (
           <p className="text-14 leading-150 text-paper-ink">
             <span className="font-medium">Works on</span> {m.projects.join(", ")}

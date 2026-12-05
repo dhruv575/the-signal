@@ -102,8 +102,6 @@ interface PaperProps {
   tape?: "top" | "corners" | "none";
   /** Torn edges. Torn paper casts its shadow through a wrapper (.lift). */
   torn?: readonly Edge[];
-  /** Cut into place as it scrolls into view (stop-motion). */
-  cutIn?: boolean;
   className?: string;
   /** Classes for the outer wrapper when torn (layout only). */
   wrapClassName?: string;
@@ -122,7 +120,6 @@ export function Paper({
   tilt = 1.6,
   tape = "none",
   torn,
-  cutIn,
   className,
   wrapClassName,
   children,
@@ -132,8 +129,6 @@ export function Paper({
   const vars = {
     "--tilt": `${tilt ? tiltFor(seed, tilt) : 0}deg`,
     "--tape-r": `${fix(range(r, -5, 5))}deg`,
-    "--in-x": `${fix(range(r, -28, 28))}px`,
-    "--in-y": `${fix(range(r, 18, 40))}px`,
     "--torn": torn ? tornClip(seed, torn) : "none",
   } as CSSProperties;
   const tapeEl =
@@ -148,14 +143,14 @@ export function Paper({
   if (torn) {
     // The tilt and entrance move the wrapper so the drop shadow follows; the paper itself is clipped.
     return (
-      <As className={cx("lift tilt", !POSITIONED.test(wrapClassName ?? "") && "relative", cutIn && "cut-in", wrapClassName)} style={vars} {...rest}>
+      <As className={cx("lift tilt", !POSITIONED.test(wrapClassName ?? "") && "relative", wrapClassName)} style={vars} {...rest}>
         <div className={cx(STOCK[stock], PAD[pad], "torn shadow-none", className)}>{children}</div>
         {tapeEl}
       </As>
     );
   }
   return (
-    <As className={cx(STOCK[stock], PAD[pad], "tilt", cutIn && "cut-in", className)} style={vars} {...rest}>
+    <As className={cx(STOCK[stock], PAD[pad], "tilt", className)} style={vars} {...rest}>
       {tapeEl}
       {children}
     </As>

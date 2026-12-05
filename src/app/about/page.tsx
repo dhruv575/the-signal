@@ -42,7 +42,7 @@ export default async function AboutPage() {
       <section aria-label="Our story" className="shell">
         <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {STORY.map((s, i) => (
-            <Paper as="li" key={s.title} seed={`story:${s.title}`} stock={NOTES[i % NOTES.length]!} pad="md" tilt={3} cutIn className="sm:aspect-square">
+            <Paper as="li" key={s.title} seed={`story:${s.title}`} stock={NOTES[i % NOTES.length]!} pad="md" tilt={3} className="sm:aspect-square">
               <div className="flex flex-col gap-2">
                 <Hand as="h2" size="lg" bold>
                   {s.title}
@@ -54,7 +54,7 @@ export default async function AboutPage() {
         </ul>
       </section>
       <section aria-labelledby="team" className="shell mt-24">
-        <Paper seed="about-team" stock="lined" pad="lined" tape="top" tilt={1.2} cutIn className="max-w-reading">
+        <Paper seed="about-team" stock="lined" pad="lined" tape="top" tilt={1.2} className="max-w-reading">
           <Hand as="h2" id="team" size="xl" tone="ink">
             Who makes it
           </Hand>

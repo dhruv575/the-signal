@@ -98,7 +98,6 @@ export default async function PersonPage({ params }: PageProps<"/antiresume/[slu
               stock="lined"
               pad="lined"
               tilt={1.2}
-              cutIn
               aria-labelledby={`s-${s.key}`}
               className="mb-8 break-inside-avoid"
             >
