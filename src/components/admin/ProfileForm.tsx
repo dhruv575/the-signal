@@ -366,11 +366,11 @@ export function PasswordForm({ pennEmail }: { pennEmail: string }) {
       <Field id="current" label="Current password" error={err("current")}>
         {(p) => <TextInput {...p} name="current" type="password" autoComplete="current-password" required />}
       </Field>
-      <Field id="new-password" label="New password" hint="At least 10 characters." error={err("password")}>
-        {(p) => <TextInput {...p} name="password" type="password" autoComplete="new-password" minLength={10} required />}
+      <Field id="new-password" label="New password" hint="At least 7 characters." error={err("password")}>
+        {(p) => <TextInput {...p} name="password" type="password" autoComplete="new-password" minLength={7} required />}
       </Field>
       <Field id="confirm" label="Type it again" error={err("confirm")}>
-        {(p) => <TextInput {...p} name="confirm" type="password" autoComplete="new-password" minLength={10} required />}
+        {(p) => <TextInput {...p} name="confirm" type="password" autoComplete="new-password" minLength={7} required />}
       </Field>
       <div className="flex flex-wrap items-center gap-4">
         <Button type="submit" variant="secondary" disabled={pending}>

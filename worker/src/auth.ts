@@ -45,7 +45,7 @@ export async function tokenHash(token: string): Promise<string> {
 
 /** Rules for a new password: long enough, and not the shared default. */
 export function passwordProblem(password: string, defaultPassword?: string): string | null {
-  if (password.length < 10) return "Use at least 10 characters.";
+  if (password.length < 7) return "Use at least 7 characters.";
   if (password.length > 200) return "Use at most 200 characters.";
   if (defaultPassword && password === defaultPassword) return "Choose a password other than the default one.";
   return null;

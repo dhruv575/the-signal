@@ -43,11 +43,11 @@ export function SetupForm({ pennEmail }: { pennEmail: string }) {
   return (
     <form action={action} className="flex flex-col gap-5">
       <UsernameHint value={pennEmail} />
-      <Field id="password" label="New password" hint="At least 10 characters. Not the one you just used." error={err("password")}>
-        {(p) => <TextInput {...p} name="password" type="password" autoComplete="new-password" minLength={10} required />}
+      <Field id="password" label="New password" hint="At least 7 characters. Not the one you just used." error={err("password")}>
+        {(p) => <TextInput {...p} name="password" type="password" autoComplete="new-password" minLength={7} required />}
       </Field>
       <Field id="confirm" label="Type it again" error={err("confirm")}>
-        {(p) => <TextInput {...p} name="confirm" type="password" autoComplete="new-password" minLength={10} required />}
+        {(p) => <TextInput {...p} name="confirm" type="password" autoComplete="new-password" minLength={7} required />}
       </Field>
       <Field
         id="personalEmail"
