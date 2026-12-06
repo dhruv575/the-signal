@@ -6,9 +6,10 @@ import type { ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 
 import { embedSrc } from "@/lib/embeds";
+import { IMG_ORIGIN } from "@/lib/image";
 import type { DocNode } from "@/lib/types";
 import { Img } from "@/ui/image";
-import { buttonClass } from "@/ui/primitives";
+import { buttonClass, cx } from "@/ui/primitives";
 
 /** A link target that is safe to render, or null. */
 export function safeHref(href: unknown): string | null {
@@ -36,7 +37,36 @@ function MarkdownLink({ href, children }: { href?: string; children?: ReactNode 
   const safe = safeHref(href);
   return safe ? <SmartLink href={safe}>{children}</SmartLink> : <>{children}</>;
 }
-const MARKDOWN: Components = { a: MarkdownLink };
+/** Markdown images: `![caption](src "1600x640")`; the title, when it is WxH, reserves the image's box. */
+function MarkdownImage({ src, alt, title }: { src?: string | Blob; alt?: string; title?: string }) {
+  if (typeof src !== "string") return null;
+  // next/image only loads our own image host; anything else stays a plain link.
+  if (!src.startsWith(`${IMG_ORIGIN}/img/`)) {
+    const href = safeHref(src);
+    return href ? <SmartLink href={href}>{alt || "Image"}</SmartLink> : null;
+  }
+  const [, w, h] = /^(\d+)x(\d+)$/.exec(title ?? "") ?? [];
+  return (
+    <figure className="post-figure" data-width="normal">
+      <Img
+        src={src}
+        alt={alt ?? ""}
+        width={Number(w) || 1600}
+        height={Number(h) || 1000}
+        sizes={FIGURE_SIZES.normal}
+        className="h-auto w-full object-contain"
+      />
+      {alt ? <figcaption>{alt}</figcaption> : null}
+    </figure>
+  );
+}
+/** A paragraph that is only an image becomes the figure itself (a <figure> can't sit inside a <p>). */
+function MarkdownParagraph({ node, children }: { node?: { children?: { type: string; tagName?: string }[] }; children?: ReactNode }) {
+  const kids = (node?.children ?? []).filter((c) => !(c.type === "text"));
+  if (kids.length > 0 && kids.every((c) => c.tagName === "img")) return <>{children}</>;
+  return <p>{children}</p>;
+}
+const MARKDOWN: Components = { a: MarkdownLink, img: MarkdownImage, p: MarkdownParagraph };
 
 interface Ctx {
   /** Footnote texts in document order; a ref's number is its index + 1. */
@@ -235,10 +265,10 @@ function Footnotes({ notes }: { notes: string[] }) {
 }
 
 /** An article body: the editor document if there is one, else the Markdown of an older post. */
-export function PostBody({ doc, markdown }: { doc: DocNode | null; markdown?: string | null }) {
+export function PostBody({ doc, markdown, className }: { doc: DocNode | null; markdown?: string | null; className?: string }) {
   if (!doc) {
     return (
-      <div className="prose">
+      <div className={cx("prose post-body", className)}>
         <ReactMarkdown components={MARKDOWN}>{markdown ?? ""}</ReactMarkdown>
       </div>
     );
@@ -246,7 +276,7 @@ export function PostBody({ doc, markdown }: { doc: DocNode | null; markdown?: st
   const ctx: Ctx = { notes: [] };
   const body = children(doc.content, ctx, "b");
   return (
-    <div className="prose post-body">
+    <div className={cx("prose post-body", className)}>
       {body}
       <Footnotes notes={ctx.notes} />
     </div>

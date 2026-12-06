@@ -89,6 +89,10 @@ const PAD = {
   lined: "pt-7 pr-6 pb-7 pl-14 md:pr-10 md:pl-16",
   // Full-bleed bands that hold a .shell: vertical room only.
   band: "pt-14 pb-10",
+  // An article's cover page: a full-width band whose torn bottom tucks under the article sheet.
+  spread: "px-(--gutter) pt-10 pb-16 md:pt-14 md:pb-24",
+  // A print's white border around a photo.
+  print: "p-2 md:p-3",
 } as const;
 
 interface PaperProps {
