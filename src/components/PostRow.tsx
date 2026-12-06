@@ -4,8 +4,15 @@ import type { PostCard } from "@/lib/types";
 import { Img } from "@/ui/image";
 import { Sep } from "@/ui/primitives";
 
+/** "March 11, 2025". A bare date is taken as written; a full time is shown in Philadelphia's time zone. */
 export function formatDate(iso: string): string {
-  return new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const full = iso.length > 10;
+  return new Date(full ? iso : `${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: full ? "America/New_York" : "UTC",
+  });
 }
 
 /** An article in a list: full-width row, cover on the right, byline that never wraps the date (R13). */

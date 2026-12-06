@@ -56,7 +56,20 @@ describe("content", () => {
     for (const r of refs) expect(r).not.toMatch(/^https?:/);
   });
 
-  test("project links are internal paths or https URLs", () => {
-    for (const p of projects) expect(p.href).toMatch(/^(\/[a-z0-9-]+|https:\/\/)/);
+  test("project links are internal paths or https URLs; only unlisted projects may have none yet", () => {
+    for (const p of projects) {
+      if (p.published || p.href) expect(p.href).toMatch(/^(\/[a-z0-9-]+|https:\/\/)/);
+    }
+  });
+
+  test("member projects are slugs of known projects, and every project has a badge", () => {
+    const known = new Set(projects.map((p) => p.slug));
+    for (const m of members) for (const p of m.projects) expect(known.has(p)).toBe(true);
+    for (const p of projects) expect(typeof p.badge).toBe("string");
+  });
+
+  test("member logins and emails never live in the public content files (they are in content/private, gitignored)", () => {
+    const text = JSON.stringify([members, projects]);
+    expect(text).not.toMatch(/@([a-z]+\.)?upenn\.edu/i);
   });
 });

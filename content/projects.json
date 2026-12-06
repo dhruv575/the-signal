@@ -7,7 +7,8 @@
     "href": "/antiresume",
     "cover": "projects/anti-resume.jpg",
     "sort": 0,
-    "published": true
+    "published": true,
+    "badge": "resume"
   },
   {
     "slug": "confessions-on-locust",
@@ -17,7 +18,8 @@
     "href": "/confessions",
     "cover": "projects/confessions-on-locust.jpg",
     "sort": 1,
-    "published": true
+    "published": true,
+    "badge": "love"
   },
   {
     "slug": "dear-penn-freshmen",
@@ -27,7 +29,8 @@
     "href": "https://dearpennfreshmen.org/",
     "cover": "projects/dear-penn-freshmen.jpg",
     "sort": 2,
-    "published": true
+    "published": true,
+    "badge": "letter"
   },
   {
     "slug": "penn-through-my-eyes",
@@ -37,7 +40,8 @@
     "href": "/throughmyeyes",
     "cover": "projects/penn-through-my-eyes.jpg",
     "sort": 3,
-    "published": true
+    "published": true,
+    "badge": "camera"
   },
   {
     "slug": "squirrels-without-morality",
@@ -47,7 +51,8 @@
     "href": "https://swithoutm.com/",
     "cover": "projects/squirrels-without-morality.jpg",
     "sort": 4,
-    "published": true
+    "published": true,
+    "badge": "acorn"
   },
   {
     "slug": "pennbti",
@@ -57,7 +62,8 @@
     "href": "https://www.pennbti.com/",
     "cover": "projects/pennbti.jpg",
     "sort": 5,
-    "published": true
+    "published": true,
+    "badge": "bti"
   },
   {
     "slug": "humans-of-penn",
@@ -67,7 +73,8 @@
     "href": "https://issuu.com/thesignalpenn",
     "cover": "projects/humans-of-penn.jpg",
     "sort": 6,
-    "published": true
+    "published": true,
+    "badge": "hello"
   },
   {
     "slug": "hot-ones",
@@ -77,7 +84,8 @@
     "href": "https://www.youtube.com/watch?v=cTiS04fbnLE",
     "cover": "projects/hot-ones.jpg",
     "sort": 7,
-    "published": true
+    "published": true,
+    "badge": "pepper"
   },
   {
     "slug": "where-we-stand",
@@ -87,7 +95,8 @@
     "href": "https://www.youtube.com/watch?v=BFltwYHoUvo",
     "cover": "projects/where-we-stand.jpg",
     "sort": 8,
-    "published": true
+    "published": true,
+    "badge": "pin"
   },
   {
     "slug": "deconstructing-penn-pathways",
@@ -97,6 +106,106 @@
     "href": "/deconstructing-penn-pathways",
     "cover": "projects/deconstructing-penn-pathways.jpg",
     "sort": 9,
-    "published": false
+    "published": false,
+    "badge": "signpost"
+  },
+  {
+    "slug": "art-fair",
+    "title": "Art Fair",
+    "subtitle": "Student art, on the walk",
+    "description": "",
+    "href": "",
+    "cover": null,
+    "sort": 10,
+    "published": false,
+    "badge": "palette"
+  },
+  {
+    "slug": "vanity-fair",
+    "title": "Vanity Fair",
+    "subtitle": "",
+    "description": "",
+    "href": "",
+    "cover": null,
+    "sort": 11,
+    "published": false,
+    "badge": "mirror"
+  },
+  {
+    "slug": "f-at-p",
+    "title": "F@P",
+    "subtitle": "",
+    "description": "",
+    "href": "",
+    "cover": null,
+    "sort": 12,
+    "published": false,
+    "badge": "fap"
+  },
+  {
+    "slug": "timeline",
+    "title": "Timeline",
+    "subtitle": "",
+    "description": "",
+    "href": "",
+    "cover": null,
+    "sort": 13,
+    "published": false,
+    "badge": "timeline"
+  },
+  {
+    "slug": "signals-of-gratitude",
+    "title": "Signals of Gratitude",
+    "subtitle": "",
+    "description": "",
+    "href": "",
+    "cover": null,
+    "sort": 14,
+    "published": false,
+    "badge": "thanks"
+  },
+  {
+    "slug": "penn-picnic",
+    "title": "Penn Picnic",
+    "subtitle": "",
+    "description": "",
+    "href": "",
+    "cover": null,
+    "sort": 15,
+    "published": false,
+    "badge": "picnic"
+  },
+  {
+    "slug": "circle-collective",
+    "title": "Circle Collective",
+    "subtitle": "",
+    "description": "",
+    "href": "",
+    "cover": null,
+    "sort": 16,
+    "published": false,
+    "badge": "circles"
+  },
+  {
+    "slug": "existential-bread",
+    "title": "Existential Bread",
+    "subtitle": "",
+    "description": "",
+    "href": "",
+    "cover": null,
+    "sort": 17,
+    "published": false,
+    "badge": "bread"
+  },
+  {
+    "slug": "hometowns",
+    "title": "Hometowns",
+    "subtitle": "",
+    "description": "",
+    "href": "",
+    "cover": null,
+    "sort": 18,
+    "published": false,
+    "badge": "house"
   }
 ]

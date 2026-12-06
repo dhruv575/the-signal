@@ -20,17 +20,23 @@
     "ui:find": "bun scripts/ui-find.ts",
     "content:sql": "bun scripts/content-to-sql.ts",
     "db:migrate": "cd worker && wrangler d1 migrations apply DB --local",
-    "db:seed": "bun run content:sql && cd worker && wrangler d1 execute DB --local --file=seed/content.sql",
+    "db:seed": "bun run content:sql && cd worker && wrangler d1 execute DB --local --file=seed/content.sql && wrangler d1 execute DB --local --file=seed/bootstrap.sql",
     "setup": "bun install && bun run db:migrate && bun run db:seed",
     "assets:upload": "bun scripts/upload-assets.ts",
     "api:deploy": "cd worker && wrangler deploy"
   },
   "dependencies": {
+    "@floating-ui/dom": "1.8.0",
+    "@tiptap/extensions": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/react": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
     "geist": "1.9.2",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-markdown": "10.1.0"
+    "react-markdown": "10.1.0",
+    "server-only": "0.0.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

@@ -36,6 +36,7 @@ export function SiteFooter() {
         <div className="flex flex-wrap gap-x-12 gap-y-8 md:mr-24">
           <FooterColumn title="The zine" items={PRIMARY_NAV} />
           <FooterColumn title="Projects" items={PROJECT_NAV} />
+          <FooterColumn title="Members" items={[{ label: "Sign in", href: "/admin" }]} />
           <div className="flex flex-col gap-2">
             <Hand as="p" size="md" tone="cover">
               Elsewhere

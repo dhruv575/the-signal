@@ -26,3 +26,6 @@ worker/seed/
 .DS_Store
 npm-debug.log*
 .vercel
+
+# private content: member emails and login seeds (never commit)
+content/private/

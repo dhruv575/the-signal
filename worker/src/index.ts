@@ -1,11 +1,13 @@
-// signal-api: read-only content API for the Next site (Vercel) plus R2 image serving.
-// GET /api/*  JSON from D1, publicly cacheable (no private data is ever selected).
-// GET /img/*  objects from R2, immutable (keys are content-addressed by path; replace = new key).
+// signal-api: content API for the Next site (Vercel) plus R2 image serving.
+// GET /api/*    JSON from D1, publicly cacheable (no private data is ever selected).
+// GET /img/*    objects from R2, immutable (keys are content-addressed by path; replace = new key).
+// /admin/*      the signed-in API behind thesign.al/admin (admin.ts): sessions, profiles, projects, posts. Never cached.
 import { Hono } from "hono";
 
+import admin, { type AdminEnv } from "./admin";
 import { getPerson, getPost, listConfessions, listPeople, listPhotos, listPosts, listProjects, listSlugs, listMembers } from "./db";
 
-type Env = { Bindings: { DB: D1Database; BUCKET: R2Bucket } };
+type Env = AdminEnv;
 
 const app = new Hono<Env>();
 
@@ -34,6 +36,8 @@ app.get("/api/posts/:slug", async (c) => {
 });
 app.get("/api/slugs", async (c) => json(await listSlugs(c.env.DB)));
 app.get("/api/photos", async (c) => json({ items: await listPhotos(c.env.DB) }));
+
+app.route("/admin", admin);
 
 app.get("/img/*", async (c) => {
   const key = decodeURIComponent(c.req.path.slice("/img/".length));

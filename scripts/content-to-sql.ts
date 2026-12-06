@@ -1,15 +1,21 @@
 #!/usr/bin/env bun
 /**
- * content/*.json -> worker/seed/content.sql: a full, idempotent reload of every content table.
+ * content/*.json -> two SQL files in worker/seed/ (gitignored):
  *
- *   bun scripts/content-to-sql.ts
- *   cd worker && wrangler d1 execute DB --local --file=seed/content.sql      (or --remote)
+ *   content.sql    full reload of the read-only content: Anti-Resume people, confessions, photos.
+ *   bootstrap.sql  insert-only seed of what /admin edits: members, projects, member projects, posts, logins.
+ *                  INSERT OR IGNORE everywhere, so re-running never overwrites an edit made in /admin.
  *
- * content/ is the source of truth until there is an editor; edit the JSON, regenerate, re-run.
- * Local site images (site/*) are referenced by R2 key; uploads happen in scripts/upload-assets.ts.
+ *   DEFAULT_PASSWORD=... bun scripts/content-to-sql.ts
+ *   cd worker && wrangler d1 execute DB --local --file=seed/content.sql && wrangler d1 execute DB --local --file=seed/bootstrap.sql
+ *
+ * Logins come from content/private/users.json (gitignored), each with DEFAULT_PASSWORD hashed and must_reset = 1.
+ * Without DEFAULT_PASSWORD no logins are written. Images are R2 keys; uploads happen in scripts/upload-assets.ts.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+
+import { hashPassword } from "../worker/src/auth";
 
 const ROOT = join(import.meta.dir, "..");
 const read = <T>(f: string): T => JSON.parse(readFileSync(join(ROOT, "content", f), "utf8")) as T;
@@ -21,10 +27,10 @@ function lit(v: unknown): string {
   if (typeof v === "number") return String(v);
   return `'${String(v).replaceAll("'", "''")}'`;
 }
-function insert(table: string, rows: object[]): string[] {
+function insert(table: string, rows: object[], verb = "INSERT"): string[] {
   return rows.map(
     (r) =>
-      `INSERT INTO ${table} (${Object.keys(r).join(", ")}) VALUES (${Object.values(r as Record<string, unknown>)
+      `${verb} INTO ${table} (${Object.keys(r).join(", ")}) VALUES (${Object.values(r as Record<string, unknown>)
         .map(lit)
         .join(", ")});`,
   );
@@ -56,6 +62,7 @@ interface ProjectIn {
   cover: string | null;
   sort: number;
   published: boolean;
+  badge: string | null;
 }
 interface PostIn {
   slug: string;
@@ -76,14 +83,8 @@ interface PhotoIn {
   height: number;
 }
 
-const sql: string[] = [
-  "DELETE FROM person;",
-  "DELETE FROM project;",
-  "DELETE FROM confession;",
-  "DELETE FROM post;",
-  "DELETE FROM photo;",
-  "DELETE FROM member;",
-];
+const sql: string[] = ["DELETE FROM person;", "DELETE FROM confession;", "DELETE FROM photo;"];
+const boot: string[] = [];
 
 sql.push(
   ...insert(
@@ -107,10 +108,11 @@ sql.push(
     })),
   ),
 );
-sql.push(
+const projects = read<ProjectIn[]>("projects.json");
+boot.push(
   ...insert(
     "project",
-    read<ProjectIn[]>("projects.json").map((p) => ({
+    projects.map((p) => ({
       slug: p.slug,
       title: p.title,
       subtitle: p.subtitle,
@@ -119,8 +121,12 @@ sql.push(
       cover: p.cover,
       sort: p.sort,
       published: p.published,
+      badge: p.badge,
     })),
+    "INSERT OR IGNORE",
   ),
+  // Projects that existed before badges: give them one, without overriding a badge chosen in /admin.
+  ...projects.filter((p) => p.badge).map((p) => `UPDATE project SET badge = ${lit(p.badge)} WHERE slug = ${lit(p.slug)} AND badge IS NULL;`),
 );
 sql.push(
   ...insert(
@@ -128,7 +134,7 @@ sql.push(
     read<string[]>("confessions.json").map((body) => ({ body })),
   ),
 );
-sql.push(
+boot.push(
   ...insert(
     "post",
     read<PostIn[]>("posts.json").map((p) => ({
@@ -140,7 +146,9 @@ sql.push(
       published_at: p.publishedAt,
       published: p.published,
       body_md: readFileSync(join(ROOT, "content", p.bodyFile), "utf8"),
+      created_at: p.publishedAt,
     })),
+    "INSERT OR IGNORE",
   ),
 );
 let photos: PhotoIn[] = [];
@@ -168,10 +176,11 @@ interface MemberIn {
   cutout: string | null;
   active: boolean;
 }
-sql.push(
+const members = read<MemberIn[]>("members.json");
+boot.push(
   ...insert(
     "member",
-    read<MemberIn[]>("members.json").map((m) => ({
+    members.map((m) => ({
       slug: m.slug,
       name: m.name,
       grad_year: m.gradYear,
@@ -188,9 +197,48 @@ sql.push(
       cutout: m.cutout,
       active: m.active,
     })),
+    "INSERT OR IGNORE",
   ),
 );
 
+// Member projects, only into an empty table: once anyone has edited tags in /admin, the seed leaves them alone.
+// (SQLite evaluates the NOT EXISTS before inserting, so the whole set goes in at once.)
+const pairs = members.flatMap((m) => m.projects.map((p) => [m.slug, p]));
+boot.push(
+  `INSERT INTO member_project (member_id, project_id) SELECT m.id, p.id FROM json_each(${lit(JSON.stringify(pairs))}) j ` +
+    "JOIN member m ON m.slug = j.value ->> 0 JOIN project p ON p.slug = j.value ->> 1 WHERE NOT EXISTS (SELECT 1 FROM member_project);",
+);
+
+// Logins (private file, never committed): the shared default password, to be replaced at first sign-in.
+interface UserIn {
+  member: string;
+  pennEmail: string;
+  role: "member" | "director";
+}
+/** DEFAULT_PASSWORD from the environment, else from worker/.dev.vars (gitignored; the local Worker reads it too). */
+function readDefaultPassword(): string | undefined {
+  if (process.env.DEFAULT_PASSWORD) return process.env.DEFAULT_PASSWORD;
+  const vars = join(ROOT, "worker", ".dev.vars");
+  if (!existsSync(vars)) return undefined;
+  return /^DEFAULT_PASSWORD\s*=\s*"?([^"\r\n]*)"?/m.exec(readFileSync(vars, "utf8"))?.[1];
+}
+const usersFile = join(ROOT, "content", "private", "users.json");
+const defaultPassword = readDefaultPassword();
+let logins = 0;
+if (!existsSync(usersFile)) console.warn("content/private/users.json missing: no logins written");
+else if (!defaultPassword) console.warn("DEFAULT_PASSWORD not set: no logins written");
+else {
+  const users = JSON.parse(readFileSync(usersFile, "utf8")) as UserIn[];
+  for (const u of users) {
+    const hash = await hashPassword(defaultPassword);
+    boot.push(
+      `INSERT OR IGNORE INTO users (member_id, penn_email, password_hash, role) SELECT id, ${lit(u.pennEmail)}, ${lit(hash)}, ${lit(u.role)} FROM member WHERE slug = ${lit(u.member)};`,
+    );
+  }
+  logins = users.length;
+}
+
 mkdirSync(join(ROOT, "worker", "seed"), { recursive: true });
 writeFileSync(join(ROOT, "worker", "seed", "content.sql"), sql.join("\n") + "\n");
-console.log(`wrote worker/seed/content.sql (${sql.length} statements)`);
+writeFileSync(join(ROOT, "worker", "seed", "bootstrap.sql"), boot.join("\n") + "\n");
+console.log(`wrote worker/seed/content.sql (${sql.length} statements) and bootstrap.sql (${boot.length}, ${logins} logins)`);

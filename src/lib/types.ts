@@ -62,7 +62,20 @@ export const SECTIONS = {
 } as const;
 export type SectionKey = keyof typeof SECTIONS;
 
-/** A current member of The Signal (from the members directory; contact details are never stored). */
+/** Penn's four undergraduate schools, in display order. */
+export const SCHOOLS = ["College", "Wharton", "Engineering", "Nursing"] as const;
+export type School = (typeof SCHOOLS)[number];
+
+/** A project as a sticker on a member card: where it links (none yet: "") and which sticker it wears. */
+export interface ProjectBadge {
+  slug: string;
+  title: string;
+  href: string;
+  /** Key of BADGES in src/components/Stickers.tsx; null shows the title as a label. */
+  badge: string | null;
+}
+
+/** A member of The Signal, current or alumni. Emails live only in the users table and are never in this shape. */
 export interface Member {
   slug: string;
   name: string;
@@ -72,7 +85,7 @@ export interface Member {
   /** Semester they joined, e.g. "Fall 2024". */
   signalClass: string | null;
   pennSchools: string[];
-  projects: string[];
+  projects: ProjectBadge[];
   interests: string[];
   linkedin: string | null;
   website: string | null;
@@ -89,8 +102,10 @@ export interface Project {
   title: string;
   subtitle: string;
   description: string;
+  /** Internal path ("/antiresume"), external URL, or "" when it has no page yet. */
   href: string;
   cover: ImageRef | null;
+  badge: string | null;
 }
 
 export interface Confession {
@@ -101,14 +116,30 @@ export interface Confession {
 export interface PostCard {
   slug: string;
   title: string;
+  subtitle: string;
+  /** Display byline ("Ava Chen and Bill Chen"). */
   author: string;
   summary: string;
   cover: ImageRef | null;
   publishedAt: string;
 }
 
+/** A node of an article written in the /admin editor (ProseMirror JSON, rendered by components/PostBody). */
+export interface DocNode {
+  type: string;
+  attrs?: Record<string, unknown>;
+  content?: DocNode[];
+  text?: string;
+  marks?: { type: string; attrs?: Record<string, unknown> }[];
+}
+
 export interface Post extends PostCard {
+  /** Editor document; null for older posts written in Markdown (bodyMd). */
+  doc: DocNode | null;
   bodyMd: string;
+  authors: { slug: string; name: string }[];
+  seoTitle: string | null;
+  seoDescription: string | null;
   updatedAt: string;
 }
 
@@ -124,3 +155,102 @@ export interface Photo {
 export interface ApiList<T> {
   items: T[];
 }
+
+// ---- /admin (signed-in members). Never sent to the public API. ----
+
+export type Role = "member" | "director";
+
+/** The signed-in user. */
+export interface Viewer {
+  userId: number;
+  memberSlug: string;
+  name: string;
+  photo: ImageRef | null;
+  role: Role;
+  /** True until the default password is replaced (first sign-in). */
+  mustReset: boolean;
+  pennEmail: string;
+  personalEmail: string | null;
+}
+
+/** A member as /admin edits them: the public profile plus login details (directors see everyone's). */
+export interface AdminMember extends Member {
+  pennEmail: string | null;
+  personalEmail: string | null;
+  role: Role | null;
+  /** Signed in at least once and set their own password. */
+  claimed: boolean;
+}
+
+/** What a member can change about themselves. */
+export interface ProfileInput {
+  name: string;
+  gradYear: number | null;
+  pennSchools: School[];
+  interests: string[];
+  /** Project slugs. */
+  projects: string[];
+  linkedin: string | null;
+  website: string | null;
+  instagram: string | null;
+  github: string | null;
+  personalEmail: string | null;
+}
+
+/** What a director can also change, or set when adding someone. */
+export interface DirectorMemberInput extends ProfileInput {
+  position: string;
+  active: boolean;
+  pennEmail: string | null;
+  role: Role;
+}
+
+/** A project as /admin edits it (published = listed on /projects). */
+export interface AdminProject extends Project {
+  sort: number;
+  published: boolean;
+  members: number;
+}
+export type ProjectInput = Omit<AdminProject, "members">;
+
+export type PostStatus = "draft" | "scheduled" | "published";
+
+/** Everything the editor saves; autosaved to the post's draft until published. */
+export interface PostDraft {
+  title: string;
+  subtitle: string;
+  slug: string;
+  summary: string;
+  cover: ImageRef | null;
+  doc: DocNode;
+  seoTitle: string;
+  seoDescription: string;
+  /** Member slugs, in byline order. */
+  authors: string[];
+}
+
+export interface AdminPostCard {
+  id: number;
+  title: string;
+  slug: string;
+  status: PostStatus;
+  /** Unpublished edits on a live or scheduled post. */
+  changed: boolean;
+  author: string;
+  publishedAt: string | null;
+  updatedAt: string;
+  /** The signed-in member is a byline or created it (can edit). */
+  mine: boolean;
+}
+
+export interface AdminPost extends AdminPostCard {
+  /** The working copy: the draft if there is one, else the live version. */
+  draft: PostDraft;
+  /** Markdown body of an older post that has no editor document yet; the editor converts it on open. */
+  legacyMd: string | null;
+}
+
+export const POST_LIMITS = { title: 160, subtitle: 240, summary: 300, seoTitle: 70, seoDescription: 160, slug: 80 } as const;
+
+/** What every /admin server action returns: data, or a message written for the person (and the field it is about). */
+export type ActionResult<T = Record<string, never>> = { ok: true; data: T } | { ok: false; message: string; field?: string };

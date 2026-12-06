@@ -11,10 +11,13 @@ The Signal is a student collective at Penn. This site shows its projects: the An
 | Site    | Next.js 16 App Router (`src/`), deployed to **Vercel** from GitHub (www.thesign.al) |
 | Content | Cloudflare **D1** `signal-db`, read through the **signal-api** Worker (`worker/`)   |
 | Images  | Cloudflare **R2** `signal-assets`, served by the same Worker at `/img/<key>`        |
+| Admin   | `/admin` (Next, signed in) -> server actions -> Worker `/admin/*` (sessions, edits) |
 | Styling | Tailwind v4 with design tokens (`src/styles/tokens.css`), Geist                     |
 | Tooling | Bun (installs, scripts, `bun test`), oxlint + oxfmt, Playwright                     |
 
-Pages prerender to static HTML from cached reads (`'use cache'`, hourly). Nothing on the site writes to D1; content changes go through `content/*.json` and the scripts below.
+Pages prerender to static HTML from cached reads (`'use cache'`, hourly). Members sign in at **/admin** to edit their profile and write articles; co-directors also manage people, projects and publishing. Those edits go through server actions to the Worker's `/admin/*` API (`worker/src/admin.ts`), which writes D1, and refresh the affected cache tags.
+
+**Source of truth.** D1 owns `member`, `project`, `member_project`, `post`, `post_author` and `users` (edited in /admin). `content/members.json`, `projects.json` and `posts.json` only bootstrap an empty database (`bootstrap.sql`, insert-only). The read-only content (Anti-Resume people, confessions, photos) still comes from `content/*.json` (`content.sql`, full reload).
 
 ## Your role
 
@@ -48,7 +51,8 @@ Repo skills live in `.agents/skills/<name>/SKILL.md`. Load the ones the work nee
 ```bash
 bun install                 # dependencies
 bun run dev                 # http://localhost:3000, reading the production API (read-only)
-bun run dev:api             # optional: local Worker on :8787 with local D1; then SIGNAL_API_URL=http://localhost:8787 bun run dev
+bun run dev:api             # local Worker on :8787 with local D1; then SIGNAL_API_URL=http://localhost:8787 bun run dev
+                            # (needed to try /admin locally: signing in against production is real)
 bun run check               # fast gate after every change
 bun run verify              # everything; required before handing over
 bun run ui:find <term>      # find the owner of a UI pattern
@@ -58,9 +62,11 @@ bun scripts/shots.ts <url>  # screenshots of every route into docs/design/
 Content and Cloudflare (only when asked; these change production data):
 
 ```bash
-bun run content:sql                                   # content/*.json -> worker/seed/content.sql
-bun run db:seed                                       # load it into the local D1
-cd worker && bunx wrangler d1 execute DB --remote --file=seed/content.sql   # load it into production D1
+bun run content:sql                                   # content/*.json -> worker/seed/content.sql + bootstrap.sql
+bun run db:seed                                       # load both into the local D1 (logins use DEFAULT_PASSWORD from worker/.dev.vars)
+cd worker && bunx wrangler d1 execute DB --remote --file=seed/content.sql   # reload read-only content in production
+cd worker && bunx wrangler d1 execute DB --remote --file=seed/bootstrap.sql # insert-only: never overwrites /admin edits
+cd worker && bunx wrangler secret put DEFAULT_PASSWORD                        # shared first-login password (new people, resets)
 bun scripts/upload-assets.ts --from <dir> --remote    # photos/site images -> R2
 bun scripts/mirror-images.ts --remote                 # external image URLs in content -> R2
 bun run api:deploy                                    # deploy the Worker
@@ -71,13 +77,15 @@ curl -X POST https://www.thesign.al/api/revalidate -H "authorization: Bearer $RE
 
 ```
 src/app/         routes (page.tsx per route), layout, metadata files (sitemap, robots, manifest, icons), api/revalidate
-src/components/  site components that know the content (PersonCard, ProjectCard, SiteHeader, ...)
-src/ui/          domain-free primitives (Button, Icon, Img, FilterChips, EmptyAction)
-src/lib/         api.ts (cached reads), types.ts (shared with the Worker), seo.ts, site.ts, image.ts, brand.ts
+src/app/admin/   signed-in pages and actions.ts (every /admin change goes through these server actions)
+src/components/  site components that know the content (PersonCard, ProjectCard, SiteHeader, ...); admin/ for /admin
+src/ui/          domain-free primitives (Button, Icon, Img, FilterChips, EmptyAction, form controls)
+src/lib/         api.ts (cached reads), admin.ts (signed-in calls, server-only), types.ts (shared with the Worker), seo.ts, site.ts, image.ts
 src/styles/      tokens.css (design tokens), app.css (Tailwind theme, utilities, prose)
 src/proxy.ts     real 404s for unknown slugs
-worker/          signal-api: Hono routes (src/index.ts), every SQL query (src/db.ts), migrations/
-content/         source of truth for D1 content (JSON + post Markdown); missing-images.json lists lost photos
+worker/          signal-api: public routes (src/index.ts), /admin routes (src/admin.ts), passwords and sessions (src/auth.ts),
+                 every SQL query (src/db.ts), migrations/
+content/         read-only content and the bootstrap for D1 (JSON + post Markdown); private/ is gitignored (member logins)
 scripts/         seed, asset upload/mirror, icons, screenshots, ui-find, check-skills
 lint/            oxlint plugin enforcing the skills
 e2e/ test/       Playwright specs and bun unit tests
@@ -92,8 +100,10 @@ e2e/ test/       Playwright specs and bun unit tests
 
 ## Security basics
 
-- No secrets in git. `REVALIDATE_SECRET` lives in Vercel env; Cloudflare access is the user's own `wrangler login`. Never ask for tokens or passwords.
-- SQL always binds values. The API is read-only and selects no private fields (submission emails are not stored).
+- No secrets in git. `REVALIDATE_SECRET` lives in Vercel env; `DEFAULT_PASSWORD` is a Worker secret (and `worker/.dev.vars` locally); Cloudflare access is the user's own `wrangler login`. Never ask for tokens or passwords.
+- Member emails live only in D1 `users` and the gitignored `content/private/`; never in `content/*.json`, the public API, pages or logs. The repo is public.
+- Passwords are PBKDF2 hashes (`worker/src/auth.ts`); sessions are a random token in an httpOnly cookie scoped to `/admin`, stored hashed. Every `/admin` route checks the session and the role (member: own profile and own drafts; director: everything).
+- SQL always binds values. The public `/api/*` selects no private fields (submission emails are not stored).
 - Never run `--remote`, `wrangler deploy` or push to `main` unless the user asked.
 
 <!-- BEGIN:nextjs-agent-rules -->

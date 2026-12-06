@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
 import { THEME_COLOR } from "@/lib/brand";
 import { OG_DEFAULT, jsonLd } from "@/lib/seo";
 import { SITE, SOCIALS } from "@/lib/site";
@@ -43,18 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={fontVariables}>
       <body className="flex min-h-svh flex-col">
-        <div aria-hidden className="desk" />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-highlight focus:px-4 focus:py-3 focus:text-paper-ink"
-        >
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main" className="flex-1 overflow-x-clip">
-          {children}
-        </main>
-        <SiteFooter />
+        {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ORG) }} />
       </body>
     </html>

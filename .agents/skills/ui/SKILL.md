@@ -15,22 +15,26 @@ Run `bun run ui:find "<term>"` with two or three phrasings (`--all` for the whol
 
 `src/ui/` holds **primitives**: domain-free building blocks. `src/components/` holds **site components** that know the content. Routes in `src/app/` compose them and own data reads.
 
-| Need                                | Use                                                                   | Not                                  |
-| ----------------------------------- | --------------------------------------------------------------------- | ------------------------------------ |
-| Button / link styled as a button    | `Button`, or `buttonClass(variant, size)` on `Link` (`ui/primitives`) | ad-hoc `rounded border px-3` classes |
-| Icon                                | `Icon name=…` (add a path to `PATHS`)                                 | inline `<svg>` in a page             |
-| Inline metadata separator           | `Sep`                                                                 | `·` or `•`                           |
-| Any image                           | `Img` (`ui/image`: next/image, reserved box, initials fallback)       | `<img>`, `next/image` directly       |
-| Single-choice filter row            | `FilterChips` (`ui/chips`)                                            | a hand-rolled radiogroup             |
-| Empty state                         | `EmptyAction` (`ui/feedback`)                                         | dashed "nothing here" boxes          |
-| Static skeleton lane / loading area | `SkeletonBlock`, `LoadingRegion` (`ui/feedback`)                      | `animate-pulse`, "Loading…" text     |
-| Page title + intro                  | `PageHeader`                                                          | a second h1 style                    |
-| Project tile / grid                 | `ProjectCard`, `ProjectGrid`                                          | per-page cards                       |
-| Anti-Resume person tile / grid      | `PersonCard`, `PersonGrid`, `personLine()`                            | per-page markup                      |
-| Filterable people grid              | `PeopleBrowser`                                                       | —                                    |
-| Team member grid                    | `TeamGrid`                                                            | —                                    |
-| Article in a list                   | `PostRow`, `formatDate()`                                             | —                                    |
-| Site chrome                         | `SiteHeader`, `NavLink`, `MobileMenu`, `SiteFooter`                   | page-level navs                      |
+| Need                                | Use                                                                                                                                                              | Not                                   |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Button / link styled as a button    | `Button`, or `buttonClass(variant, size)` on `Link` (`ui/primitives`)                                                                                            | ad-hoc `rounded border px-3` classes  |
+| Icon                                | `Icon name=…` (add a path to `PATHS`)                                                                                                                            | inline `<svg>` in a page              |
+| Inline metadata separator           | `Sep`                                                                                                                                                            | `·` or `•`                            |
+| Any image                           | `Img` (`ui/image`: next/image, reserved box, initials fallback)                                                                                                  | `<img>`, `next/image` directly        |
+| Single-choice filter row            | `FilterChips` (`ui/chips`)                                                                                                                                       | a hand-rolled radiogroup              |
+| Empty state                         | `EmptyAction` (`ui/feedback`)                                                                                                                                    | dashed "nothing here" boxes           |
+| Static skeleton lane / loading area | `SkeletonBlock`, `LoadingRegion` (`ui/feedback`)                                                                                                                 | `animate-pulse`, "Loading…" text      |
+| Page title + intro                  | `PageHeader`                                                                                                                                                     | a second h1 style                     |
+| Project tile / grid                 | `ProjectCard`, `ProjectGrid`                                                                                                                                     | per-page cards                        |
+| Anti-Resume person tile / grid      | `PersonCard`, `PersonGrid`, `personLine()`                                                                                                                       | per-page markup                       |
+| Filterable people grid              | `PeopleBrowser`                                                                                                                                                  | —                                     |
+| Team member grid                    | `TeamGrid`                                                                                                                                                       | —                                     |
+| Article in a list                   | `PostRow`, `formatDate()`                                                                                                                                        | —                                     |
+| Site chrome                         | `SiteHeader`, `NavLink`, `MobileMenu`, `SiteFooter`                                                                                                              | page-level navs                       |
+| Form field, input, select, chips    | `Field`, `TextInput`, `TextArea`, `Select`, `ChipGroup`/`ToggleChip`, `FormMessage` (`ui/form`)                                                                  | hand-styled `<input>`                 |
+| Project sticker / member badges     | `BadgeArt`, `BADGES` (`Stickers`), `ProjectBadges`                                                                                                               | per-card drawings                     |
+| An article (site and preview)       | `ArticleView`, `PostBody` (editor document or Markdown)                                                                                                          | a second article layout               |
+| Admin chrome / profile editor       | `AdminShell` (+ `AdminHeading`, `AdminCard`, `ADMIN_LIST`), `ProfileForm`, `ProjectForm`, `PostEditor` (`components/admin`); plain palette in `styles/admin.css` | zine pieces (Paper, Ransom) in /admin |
 
 Keep this table current: a new shared component adds a row in the same change.
 

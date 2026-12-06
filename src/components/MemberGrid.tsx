@@ -1,5 +1,5 @@
 // Members as index cards pinned to the desk: a taped snapshot (or the filler mark), the name in handwriting, the
-// role highlighted, the class on a label-maker strip, then schools, projects, interests and public profile links.
+// role highlighted, the class and schools on label-maker strips, then project stickers, interests and public profile links.
 import Link from "next/link";
 
 import { SITE_IMAGES } from "@/lib/image";
@@ -7,6 +7,8 @@ import type { Member } from "@/lib/types";
 import { Img } from "@/ui/image";
 import { Icon, type IconName } from "@/ui/primitives";
 import { Hand, Highlight, Label, Paper } from "@/ui/zine";
+
+import { ProjectBadges } from "./ProjectBadges";
 
 function profileLinks(m: Member): { href: string; label: string; icon: IconName }[] {
   return [
@@ -50,11 +52,7 @@ export function MemberCard({ m }: { m: Member }) {
             ) : null}
           </div>
         </div>
-        {m.projects.length > 0 ? (
-          <p className="text-14 leading-150 text-paper-ink">
-            <span className="font-medium">Works on</span> {m.projects.join(", ")}
-          </p>
-        ) : null}
+        <ProjectBadges projects={m.projects} name={m.name} />
         {m.interests.length > 0 ? (
           <p className="clamp-2">
             <Hand size="sm" tone="pen">

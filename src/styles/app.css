@@ -1,11 +1,16 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./article.css";
+@import "./editor.css";
+@import "./admin.css";
 
 /* Expose tokens to Tailwind utilities: bg-bg, text-muted, border-line, ... */
 @theme inline {
   --font-sans: var(--font-family);
   --font-serif: var(--font-serif);
   --color-bg: var(--bg);
+  --color-link: var(--link, var(--pen));
+  --color-success: var(--success, var(--fg));
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-muted-strong: var(--muted-strong);
@@ -399,6 +404,7 @@
      .on-paper does the same for content that sits over a sheet without being inside it (the header). */
   .paper,
   .on-paper {
+    --bg: var(--paper);
     --fg: var(--paper-ink);
     --muted: var(--paper-muted);
     --muted-strong: #45413e;
@@ -409,6 +415,7 @@
     --accent: var(--pen);
     --accent-fg: #ffffff;
     --accent-subtle: #dfe5f7;
+    --danger: #b91c1c;
     --image-fallback: #e4e1db;
     --image-outline: rgb(0 0 0 / 0.08);
   }

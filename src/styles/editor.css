@@ -1,0 +1,255 @@
+/* The /admin article editor (components/admin/editor). Blocks borrow the published look from article.css;
+   this file adds the writing chrome: the sticky bar, block controls, menus, popovers and dialogs. */
+.editor-bar {
+  position: sticky;
+  top: calc(var(--header-h) + env(safe-area-inset-top));
+  z-index: 30;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+/* The writing surface. */
+.editor-body {
+  outline: none;
+  min-height: 40svh;
+  counter-reset: footnote;
+  caret-color: var(--accent);
+}
+.editor-body > * + * {
+  margin-top: 1.1em;
+}
+.editor-body p.is-empty::before,
+.editor-body h2.is-empty::before,
+.editor-body h3.is-empty::before,
+.editor-body h4.is-empty::before,
+.editor-body .post-pullquote p.is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--muted);
+}
+.editor-body a {
+  cursor: text;
+}
+.editor-body ::selection {
+  background: var(--accent-subtle);
+}
+
+/* Blocks: a quiet outline when selected; controls appear when selected or focused (never on hover only). */
+.editor-block {
+  position: relative;
+  border-radius: var(--radius-sm);
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+  transition: outline-color var(--dur-fast) var(--ease);
+}
+.editor-block[data-selected],
+.editor-block.ProseMirror-selectednode {
+  outline-color: var(--accent);
+}
+.editor-block .editor-controls {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  font-family: var(--font-sans);
+  font-size: calc(15px * var(--type-scale));
+}
+.editor-block[data-selected] .editor-controls,
+.editor-block.ProseMirror-selectednode .editor-controls,
+.editor-block:focus-within .editor-controls {
+  display: flex;
+}
+.editor-block figcaption {
+  margin-top: 0.4em;
+}
+
+.editor-uploading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  height: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: calc(14px * var(--type-scale));
+}
+
+.editor-gallery-controls {
+  position: absolute;
+  inset: auto 4px 4px 4px;
+  display: none;
+  justify-content: flex-end;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+.editor-block[data-selected] .editor-gallery-controls,
+.editor-block.ProseMirror-selectednode .editor-gallery-controls,
+.editor-block:focus-within .editor-gallery-controls {
+  display: flex;
+}
+
+.editor-embed-form {
+  padding: 16px;
+  background: var(--surface-subtle);
+}
+/* Over the embed while editing: a click selects the block instead of playing it. */
+.editor-embed-shield {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+/* Footnotes: numbered in order by a counter, edited in a popover. */
+.editor-fn {
+  position: relative;
+}
+.editor-fn-ref {
+  position: relative;
+  top: -0.5em;
+  margin-inline: 0.1em;
+  padding: 0.1em 0.3em;
+  border-radius: var(--radius-sm);
+  background: var(--accent-subtle);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 0.65em;
+  line-height: 1;
+  cursor: pointer;
+}
+.editor-fn-ref::before {
+  counter-increment: footnote;
+  content: counter(footnote);
+}
+.editor-fn-ref:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.editor-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(320px, calc(100vw - 16px));
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--raised);
+  box-shadow: var(--shadow-dialog);
+  font-family: var(--font-sans);
+  color: var(--fg);
+}
+/* After a click: fixed to the viewport under its number, so it never runs off a phone screen. */
+.editor-popover[data-placed] {
+  position: fixed;
+  top: var(--pop-top);
+  left: var(--pop-left);
+  translate: none;
+}
+
+/* Menus: the formatting toolbar, the "/" block list and the "+" beside empty lines. */
+.editor-toolbar,
+.editor-menu {
+  z-index: 40;
+  border-radius: var(--radius);
+  background: var(--raised);
+  box-shadow: var(--shadow-dialog);
+  font-family: var(--font-sans);
+  color: var(--fg);
+  animation: editor-pop var(--dur) var(--ease);
+}
+.editor-toolbar {
+  max-width: calc(100vw - 16px);
+}
+.editor-menu {
+  position: fixed;
+  top: var(--menu-top);
+  left: var(--menu-left);
+  width: min(300px, calc(100vw - 16px));
+  max-height: min(320px, 50svh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+.editor-menu-above {
+  translate: 0 -100%;
+}
+.editor-menu-item {
+  width: 100%;
+  justify-content: flex-start;
+  border-radius: var(--radius-sm);
+  padding-block: 6px;
+  white-space: normal;
+  text-align: left;
+}
+.editor-inserter {
+  z-index: 20;
+}
+@keyframes editor-pop {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+/* Cover: controls over the image. */
+.editor-cover-controls {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+/* Dialogs: a side sheet (bottom sheet on phones) for settings, a centered card for publishing. */
+.editor-dialog {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--shadow-dialog);
+}
+.editor-dialog::backdrop {
+  background: var(--scrim);
+}
+.editor-dialog[open] {
+  animation: editor-pop var(--dur) var(--ease);
+}
+.editor-dialog-side {
+  inset: auto 0 0 0;
+  width: 100%;
+  max-height: 88dvh;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+@media (min-width: 768px) {
+  .editor-dialog-side {
+    inset: 0 0 0 auto;
+    width: 440px;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+}
+.editor-dialog-center {
+  inset: 0;
+  margin: auto;
+  width: min(480px, calc(100vw - 24px));
+  height: fit-content;
+  max-height: 88dvh;
+  border-radius: var(--radius-lg);
+}
+html:has(.editor-dialog[open]) {
+  overflow: hidden;
+}

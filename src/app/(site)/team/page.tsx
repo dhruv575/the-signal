@@ -16,7 +16,8 @@ export default async function TeamPage() {
   const members = await getMembers();
   const leads = members.filter((m) => m.position && !["Member", "Alumni"].includes(m.position));
   const current = members.filter((m) => !leads.includes(m) && m.position !== "Alumni");
-  const alumni = members.filter((m) => m.position === "Alumni");
+  // Most recent classes first: the people current members are likeliest to know.
+  const alumni = members.filter((m) => m.position === "Alumni").sort((a, b) => (b.gradYear ?? 0) - (a.gradYear ?? 0) || a.name.localeCompare(b.name));
   const groups = [
     { id: "leads", title: "Running the show", people: leads },
     { id: "members", title: "Members", people: current },
