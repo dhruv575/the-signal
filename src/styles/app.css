@@ -45,6 +45,8 @@
   --color-cover: var(--cover);
   --color-cover-deep: var(--cover-deep);
   --color-cover-ink: var(--cover-ink);
+  --color-band: var(--band);
+  --color-band-deep: var(--band-deep);
   --color-highlight: var(--highlight);
   --color-pen: var(--pen);
   --font-hand: var(--font-hand-family);
@@ -666,12 +668,12 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 0 0.13 0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
 }
 
-/* The red notebook cover from Humans of Penn, Spring 2025: leather grain. */
+/* The notebook cover in the logo navy (the Spring 2025 cover was red): leather grain. */
 @utility paper-cover {
   --fg: var(--cover-ink);
   --muted: var(--cover-ink);
   --muted-strong: var(--cover-ink);
-  background-color: var(--cover);
+  background-color: var(--band);
   color: var(--cover-ink);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' seed='3'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='235' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
   background-blend-mode: multiply;
@@ -683,7 +685,7 @@
   top: 0;
   bottom: 0;
   width: 22px;
-  background: var(--cover-deep);
+  background: var(--band-deep);
   box-shadow:
     inset 3px 0 0 rgb(255 255 255 / 0.08),
     inset -3px 0 0 rgb(0 0 0 / 0.18);

@@ -1,4 +1,4 @@
-// An article as readers see it, as a zine spread: a cover-red title page (cut-out title, typed subtitle, handwritten
+// An article as readers see it, as a zine spread: a navy cover title page (cut-out title, typed subtitle, handwritten
 // byline), then the article on white paper with the cover taped on, then the body
 // (an editor document, or Markdown for older posts). The public article page and the /admin preview share it,
 // so a preview is exactly what will be published.
@@ -45,7 +45,7 @@ export function ArticleView({ seed, title, subtitle, byline, publishedAt, cover,
             </Link>
           )}
         </div>
-        {/* The cover page: the title cut out of magazines on the cover red, the subtitle typed on a strip. */}
+        {/* The cover page: the title cut out of magazines on the navy cover, the subtitle typed on a strip. */}
         <Paper seed={seed} stock="cover" tilt={0} torn={["bottom"]} pad="spread" wrapClassName="mt-6">
           <header className="mx-auto flex max-w-(--reading) flex-col items-center gap-5 text-center">
             <Ransom as="h1" text={title || "Untitled"} size="lg" className="justify-center" />
@@ -54,7 +54,7 @@ export function ArticleView({ seed, title, subtitle, byline, publishedAt, cover,
                 <p className="type text-15 leading-140 md:text-17">{subtitle}</p>
               </Paper>
             ) : null}
-            <Hand as="p" size="lg" bold tone="cover">
+            <Hand as="p" size="lg" bold tone="yellow">
               by {byline}
               {publishedAt ? (
                 <>

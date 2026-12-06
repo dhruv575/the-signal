@@ -181,7 +181,7 @@ const SCRAPS = [
   ["var(--kraft)", "var(--paper-ink)"],
   ["var(--note-2)", "var(--cover-deep)"],
   ["var(--note-4)", "var(--brand)"],
-  ["var(--brand)", "var(--paper)"],
+  ["var(--cover-deep)", "var(--cover-ink)"], // not navy: it would vanish on the navy covers
   ["var(--note-3)", "var(--paper-ink)"],
 ] as const;
 const QUIET = [
@@ -282,6 +282,8 @@ const HAND_TONE = {
   pen: "text-pen",
   cover: "text-cover-ink",
   red: "text-cover",
+  // The logo yellow, for writing on the navy covers.
+  yellow: "text-highlight",
 } as const;
 
 /** Handwriting: names, captions, sign-offs. */

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { COVER_RED, THEME_COLOR } from "@/lib/brand";
+import { BRAND_NAVY, THEME_COLOR } from "@/lib/brand";
 import { SITE } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     display: "standalone",
     background_color: THEME_COLOR.light,
-    theme_color: COVER_RED,
+    theme_color: BRAND_NAVY,
     icons: [
       { src: "/icon.png", sizes: "512x512", type: "image/png" },
       { src: "/apple-icon.png", sizes: "180x180", type: "image/png" },

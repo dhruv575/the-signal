@@ -17,12 +17,12 @@ export default async function Home() {
   const projects = await getProjects();
   return (
     <>
-      {/* The front cover: red leather, the strap, the name cut from magazines, project stickers all over it. */}
+      {/* The front cover: navy leather, the strap, the name cut from magazines, project stickers all over it. */}
       <section aria-labelledby="hero-title" className="-mt-2">
         <Paper seed="front-cover" stock="cover" tilt={0} torn={["bottom"]} className="overflow-hidden">
           <span aria-hidden className="cover-strap right-6 md:right-16" />
           <div data-desk-bounds className="shell page-in relative flex flex-col items-center pt-14 pb-16 text-center md:min-h-144 md:justify-center md:py-20">
-            <Hand size="md" tone="cover">
+            <Hand size="md" tone="yellow">
               a student collective at Penn
             </Hand>
             <Ransom as="h1" id="hero-title" text="Signal Society" size="hero" boil className="relative z-1 mt-4 max-w-3xl justify-center" />

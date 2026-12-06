@@ -1,4 +1,4 @@
-// The back cover of the zine: red leather, the elastic strap, and the "if lost, please return to" card from
+// The back cover of the zine: navy leather, the elastic strap, and the "if lost, please return to" card from
 // Humans of Penn. Site links are label-maker strips stuck to the cover.
 import Image from "next/image";
 import Link from "next/link";
@@ -38,7 +38,7 @@ export function SiteFooter() {
           <FooterColumn title="Projects" items={PROJECT_NAV} />
           <FooterColumn title="Members" items={[{ label: "Sign in", href: "/admin" }]} />
           <div className="flex flex-col gap-2">
-            <Hand as="p" size="md" tone="cover">
+            <Hand as="p" size="md" tone="yellow">
               Elsewhere
             </Hand>
             <div className="-ml-3 flex gap-1">
@@ -49,7 +49,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="press flex size-tap items-center justify-center rounded-sm text-cover-ink hover:bg-cover-deep"
+                  className="press flex size-tap items-center justify-center rounded-sm text-cover-ink hover:bg-band-deep"
                 >
                   <Icon name={s.icon} />
                 </Link>
@@ -66,7 +66,7 @@ export function SiteFooter() {
 function FooterColumn({ title, items }: { title: string; items: { label: string; href: string }[] }) {
   return (
     <div className="flex flex-col items-start gap-2">
-      <Hand as="p" size="md" tone="cover">
+      <Hand as="p" size="md" tone="yellow">
         {title}
       </Hand>
       {items.map((i) => (
@@ -74,7 +74,7 @@ function FooterColumn({ title, items }: { title: string; items: { label: string;
           key={i.href}
           href={i.href}
           style={{ "--tilt": `${tiltFor(`footer${i.href}`, 1.8)}deg` } as CSSProperties}
-          className="press type tilt flex min-h-tap items-center bg-paper-ink px-2.5 text-14 text-paper shadow-paper hover:bg-cover-deep md:min-h-9"
+          className="press type tilt flex min-h-tap items-center bg-paper-ink px-2.5 text-14 text-paper shadow-paper hover:bg-band-deep md:min-h-9"
         >
           {i.label}
         </Link>

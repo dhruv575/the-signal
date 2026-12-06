@@ -1,5 +1,5 @@
-// Members as index cards pinned to the desk: a taped snapshot (or the filler mark), the name in handwriting, the
-// role highlighted, the class and schools on label-maker strips, then project stickers, interests and public profile links.
+// Members as cards pinned to the desk: a taped snapshot (or the filler mark) beside the name in handwriting, the role
+// highlighted, the class and schools on label-maker strips and the public profile links; then project stickers and interests.
 import Link from "next/link";
 
 import { SITE_IMAGES } from "@/lib/image";
@@ -23,12 +23,12 @@ export function MemberCard({ m }: { m: Member }) {
   const links = profileLinks(m);
   const role = m.position && m.position !== "Member" ? m.position : null;
   return (
-    <Paper as="li" seed={`card:${m.slug}`} stock="lined-plain" pad="md" tilt={1.8} className="h-full">
-      <div className="flex h-full flex-col gap-3">
+    <Paper as="li" seed={`card:${m.slug}`} stock="white" pad="md" tilt={1.8} className="mb-8 break-inside-avoid">
+      <div className="flex flex-col gap-3">
         <div className="flex items-start gap-4">
           <Paper seed={`snap:${m.slug}`} stock="white" pad="sm" tape="top" tilt={4} className="shrink-0">
-            <span className="relative block size-20 overflow-hidden md:size-24">
-              <Img src={m.photo ?? SITE_IMAGES.memberDefault} alt={m.photo ? m.name : ""} fallback={m.name} fill sizes="96px" />
+            <span className="relative block size-24 overflow-hidden md:size-28">
+              <Img src={m.photo ?? SITE_IMAGES.memberDefault} alt={m.photo ? m.name : ""} fallback={m.name} fill sizes="112px" />
             </span>
           </Paper>
           <div className="flex min-w-0 flex-col items-start gap-1.5 pt-1">
@@ -50,6 +50,23 @@ export function MemberCard({ m }: { m: Member }) {
                 ))}
               </div>
             ) : null}
+            {links.length > 0 ? (
+              <ul className="-mt-1 -ml-2.5 flex" aria-label={`${m.name}'s profiles`}>
+                {links.map((l) => (
+                  <li key={l.icon}>
+                    <Link
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={l.label}
+                      className="press flex size-tap items-center justify-center rounded-sm text-paper-ink hover:text-pen"
+                    >
+                      <Icon name={l.icon} className="size-4" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         </div>
         <ProjectBadges projects={m.projects} name={m.name} />
@@ -60,23 +77,6 @@ export function MemberCard({ m }: { m: Member }) {
             </Hand>
           </p>
         ) : null}
-        {links.length > 0 ? (
-          <ul className="-ml-2.5 mt-auto flex" aria-label={`${m.name}'s profiles`}>
-            {links.map((l) => (
-              <li key={l.icon}>
-                <Link
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={l.label}
-                  className="press flex size-tap items-center justify-center rounded-sm text-paper-ink hover:text-pen"
-                >
-                  <Icon name={l.icon} className="size-4" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
       </div>
     </Paper>
   );
@@ -84,7 +84,8 @@ export function MemberCard({ m }: { m: Member }) {
 
 export function MemberGrid({ members }: { members: Member[] }) {
   return (
-    <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+    // Masonry: three columns, no rows; each card is as tall as what it holds (CSS columns fill top to bottom).
+    <ul className="gap-6 sm:columns-2 lg:columns-3">
       {members.map((m) => (
         <MemberCard key={m.slug} m={m} />
       ))}

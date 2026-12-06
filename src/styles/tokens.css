@@ -42,6 +42,9 @@
   --cover: #c3272b; /* the Spring 2025 cover red */
   --cover-deep: #8e1b22;
   --cover-ink: #fff6ef;
+  /* The big covers (home, article title pages, footer) are the logo navy; red stays for stamps, quotes and stickers. */
+  --band: var(--brand);
+  --band-deep: #061640;
   --highlight: #f4e04d; /* highlighter on questions */
   --tape: rgb(243 235 211 / 0.82);
   --pen: #1f3fa8; /* ballpoint blue: links */
