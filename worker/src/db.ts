@@ -23,6 +23,7 @@ import type {
   ProfileInput,
   Project,
   ProjectBadge,
+  ProjectMedia,
   ProjectInput,
   Role,
   Viewer,
@@ -143,7 +144,7 @@ export async function listMembers(db: D1Database): Promise<Member[]> {
 
 export async function listProjects(db: D1Database): Promise<Project[]> {
   const { results } = await db
-    .prepare("SELECT slug, title, subtitle, description, href, cover, badge FROM project WHERE published = 1 ORDER BY sort LIMIT 100")
+    .prepare("SELECT slug, title, subtitle, description, href, cover, badge, period, media FROM project WHERE published = 1 ORDER BY sort LIMIT 100")
     .all<Row>();
   return results.map(toProject);
 }
@@ -157,7 +158,20 @@ function toProject(r: Row): Project {
     href: String(r.href ?? ""),
     cover: str(r.cover),
     badge: str(r.badge),
+    period: String(r.period ?? ""),
+    media: projectMedia(r.media),
   };
+}
+
+const MEDIA_KINDS = new Set(["youtube", "video", "photo", "instagram"]);
+/** The stored media list, keeping only well-formed entries (a bad row never breaks a page). */
+function projectMedia(v: unknown): ProjectMedia[] {
+  try {
+    const a = JSON.parse(String(v ?? "[]")) as unknown;
+    return Array.isArray(a) ? (a.filter((m) => m && typeof m === "object" && MEDIA_KINDS.has((m as { kind?: string }).kind ?? "")) as ProjectMedia[]) : [];
+  } catch {
+    return [];
+  }
 }
 
 /** Seeded confessions, then approved submissions (ids offset so the two never collide as React keys). */
@@ -306,12 +320,15 @@ export async function listPhotos(db: D1Database): Promise<Photo[]> {
 }
 
 /** Every published slug, for the Next proxy's 404 check (seo S8). ~250 short strings. */
-export async function listSlugs(db: D1Database): Promise<{ people: string[]; posts: string[] }> {
-  const [people, posts] = await db.batch<{ slug: string }>([
+export async function listSlugs(db: D1Database): Promise<{ people: string[]; posts: string[]; projects: string[] }> {
+  const [people, posts, projects] = await db.batch<{ slug: string }>([
     db.prepare("SELECT slug FROM person WHERE published = 1 LIMIT 5000"),
     db.prepare(`SELECT slug FROM post WHERE ${POST_LIVE} LIMIT 5000`).bind(nowIso()),
+    // Projects with a page here (/projects/<slug>).
+    db.prepare("SELECT slug FROM project WHERE published = 1 AND href = '/projects/' || slug LIMIT 200"),
   ]);
-  return { people: (people?.results ?? []).map((r) => r.slug), posts: (posts?.results ?? []).map((r) => r.slug) };
+  const slugs = (r: typeof people) => (r?.results ?? []).map((x) => x.slug);
+  return { people: slugs(people), posts: slugs(posts), projects: slugs(projects) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -544,7 +561,7 @@ export async function setMemberPhoto(db: D1Database, memberId: number, key: stri
 export async function listAdminProjects(db: D1Database): Promise<AdminProject[]> {
   const { results } = await db
     .prepare(
-      `SELECT p.slug, p.title, p.subtitle, p.description, p.href, p.cover, p.badge, p.sort, p.published,
+      `SELECT p.slug, p.title, p.subtitle, p.description, p.href, p.cover, p.badge, p.period, p.media, p.sort, p.published,
        (SELECT count(*) FROM member_project mp WHERE mp.project_id = p.id) AS members
        FROM project p ORDER BY p.published DESC, p.sort LIMIT 200`,
     )
@@ -555,11 +572,12 @@ export async function listAdminProjects(db: D1Database): Promise<AdminProject[]>
 export async function upsertProject(db: D1Database, p: ProjectInput): Promise<void> {
   await db
     .prepare(
-      `INSERT INTO project (slug, title, subtitle, description, href, cover, badge, sort, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO project (slug, title, subtitle, description, href, cover, badge, period, sort, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (slug) DO UPDATE SET title = excluded.title, subtitle = excluded.subtitle, description = excluded.description,
-       href = excluded.href, cover = excluded.cover, badge = excluded.badge, sort = excluded.sort, published = excluded.published`,
+       href = excluded.href, cover = excluded.cover, badge = excluded.badge, period = excluded.period, sort = excluded.sort,
+       published = excluded.published`,
     )
-    .bind(p.slug, p.title, p.subtitle, p.description, p.href, p.cover, p.badge, p.sort, p.published ? 1 : 0)
+    .bind(p.slug, p.title, p.subtitle, p.description, p.href, p.cover, p.badge, p.period, p.sort, p.published ? 1 : 0)
     .run();
 }
 

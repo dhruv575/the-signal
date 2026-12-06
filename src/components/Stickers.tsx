@@ -339,6 +339,74 @@ function Star({ className }: { className: string }) {
   );
 }
 
+/** Penn in Passing: a cassette tape (interviews caught in passing), the label handwritten. */
+function Cassette({ className }: { className: string }) {
+  return (
+    <Art viewBox="0 0 140 92" className={className}>
+      <rect x="4" y="4" width="132" height="84" rx="8" fill="var(--kraft-dark)" stroke={INK} strokeWidth="3" />
+      <rect x="16" y="14" width="108" height="40" rx="3" fill={PAPER} stroke={INK} strokeWidth="2.5" />
+      <text x="70" y="31" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="15" fill={INK}>
+        penn in passing
+      </text>
+      <rect x="40" y="36" width="60" height="14" rx="7" fill={INK} />
+      <circle cx="50" cy="43" r="5" fill={PAPER} />
+      <circle cx="90" cy="43" r="5" fill={PAPER} />
+      <path d="M34 88l8-20h56l8 20" fill={GOLD} stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+      <circle cx="56" cy="78" r="3" fill={INK} />
+      <circle cx="84" cy="78" r="3" fill={INK} />
+    </Art>
+  );
+}
+
+/** Random People Dinners: a plate with a fork and knife, place-card style. */
+function Dinner({ className }: { className: string }) {
+  return (
+    <Art viewBox="0 0 132 104" className={className}>
+      <path d="M14 14v30c0 6 4 9 8 9v42" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+      <path d="M8 14v22M20 14v22" stroke={INK} strokeWidth="3" strokeLinecap="round" />
+      <circle cx="66" cy="50" r="40" fill={PAPER} stroke={INK} strokeWidth="3" />
+      <circle cx="66" cy="50" r="28" fill="none" stroke={RED} strokeWidth="2.5" strokeDasharray="4 5" />
+      <text x="66" y="56" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="17" fill={INK}>
+        hi, stranger
+      </text>
+      <path d="M118 12c-8 6-10 22-6 34h6v49" fill="var(--kraft-deep)" stroke={INK} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+    </Art>
+  );
+}
+
+/** Philly Walking Project: a Philly street-sign blade on its post. */
+function Walk({ className }: { className: string }) {
+  return (
+    <Art viewBox="0 0 136 100" className={className}>
+      <rect x="62" y="40" width="10" height="58" fill="var(--paper-muted)" stroke={INK} strokeWidth="2.5" />
+      <rect x="4" y="8" width="128" height="34" rx="4" fill="var(--brand)" stroke={INK} strokeWidth="3" />
+      <rect x="9" y="13" width="118" height="24" rx="2" fill="none" stroke={PAPER} strokeWidth="1.5" />
+      <text x="68" y="31" textAnchor="middle" fontFamily="var(--font-cut-heavy-family)" fontSize="15" fill={PAPER}>
+        WALK PHILLY
+      </text>
+      <path d="M86 64l18-4 10 8-4 12-26 2z" fill={GOLD} stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M90 76h22" stroke={INK} strokeWidth="2" />
+    </Art>
+  );
+}
+
+/** Signal Photobook: a little bound book with a photo on the cover. */
+function Photobook({ className }: { className: string }) {
+  return (
+    <Art viewBox="0 0 112 116" className={className}>
+      <rect x="10" y="4" width="98" height="108" rx="4" fill={RED} stroke={INK} strokeWidth="3" />
+      <rect x="4" y="4" width="14" height="108" rx="3" fill="var(--cover-deep)" stroke={INK} strokeWidth="3" />
+      <rect x="32" y="18" width="62" height="52" fill={PAPER} stroke={INK} strokeWidth="2.5" />
+      <rect x="38" y="24" width="50" height="34" fill="var(--note-4)" />
+      <circle cx="52" cy="36" r="6" fill={GOLD} />
+      <path d="M38 58l16-14 10 8 10-10 14 16z" fill="var(--note-3)" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
+      <text x="63" y="94" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="17" fill={PAPER}>
+        our penn
+      </text>
+    </Art>
+  );
+}
+
 function Logo({ className }: { className: string }) {
   return <Image src="/brand/logo.png" alt="" width={96} height={96} className={cx("rounded-full", className)} />;
 }
@@ -364,6 +432,10 @@ export const BADGES: Record<string, { label: string; art: (className: string) =>
   circles: { label: "Overlapping circles", art: (c) => <Circles className={c} /> },
   bread: { label: "Loaf of bread", art: (c) => <Bread className={c} /> },
   house: { label: "Little house", art: (c) => <House className={c} /> },
+  cassette: { label: "Cassette tape (Penn in Passing)", art: (c) => <Cassette className={c} /> },
+  dinner: { label: "Dinner plate", art: (c) => <Dinner className={c} /> },
+  walk: { label: "Philly street sign", art: (c) => <Walk className={c} /> },
+  photobook: { label: "Photobook", art: (c) => <Photobook className={c} /> },
 };
 
 /** For the /admin badge picker. */
@@ -407,6 +479,10 @@ const STICKERS: CoverSticker[] = [
   { key: "bti", project: "pennbti", art: badge("bti"), size: "w-18 md:w-22", top: "74%", left: "21%" },
   { key: "star", art: (c) => <Star className={c} />, size: "w-18 md:w-22", top: "34%", left: "87%" },
   { key: "hello", project: "humans-of-penn", art: badge("hello"), size: "w-22 md:w-26", top: "38%", left: "1%" },
+  { key: "pepper", project: "hot-ones", art: badge("pepper"), size: "w-18 md:w-22", top: "3%", left: "30%" },
+  { key: "thanks", project: "signals-of-gratitude", art: badge("thanks"), size: "w-18 md:w-22", top: "5%", left: "87%" },
+  { key: "pin", project: "where-we-stand", art: badge("pin"), size: "w-12 md:w-15", top: "80%", left: "31%" },
+  { key: "cassette", project: "penn-in-passing", art: badge("cassette"), size: "w-20 md:w-24", top: "85%", left: "3%" },
 ];
 
 export function CoverStickers({ projects }: { projects: Pick<Project, "slug" | "title" | "href">[] }) {

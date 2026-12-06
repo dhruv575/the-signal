@@ -56,3 +56,21 @@ test("the photo viewer advances and switches cameras", async ({ page }) => {
   await page.getByRole("button", { name: /^Camera 3/ }).click();
   await expect(page.getByText(/^Frame 1 of 27$/)).toBeVisible();
 });
+
+test("a project page shows its title and plays its video only on request", async ({ page }) => {
+  await page.goto("/projects");
+  const link = page.locator("main a[href^='/projects/']").first();
+  test.skip((await link.count()) === 0, "no project has a page on this site yet (href /projects/<slug>)");
+  const href = (await link.getAttribute("href"))!;
+  const youtube: string[] = [];
+  page.on("request", (r) => {
+    if (/youtube(-nocookie)?\.com/.test(r.url())) youtube.push(r.url());
+  });
+  await page.goto(href);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  const play = page.getByRole("button", { name: /^Play / }).first();
+  if ((await play.count()) === 0) return;
+  expect(youtube, "nothing from YouTube loads before play").toEqual([]);
+  await play.click();
+  await expect(page.locator("iframe[src*='youtube-nocookie.com/embed/']").first()).toBeVisible();
+});

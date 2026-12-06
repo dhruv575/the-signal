@@ -95,20 +95,38 @@ app.get("/api/photos", async (c) => json({ items: await listPhotos(c.env.DB) }))
 
 app.route("/admin", admin);
 
-app.get("/img/*", async (c) => {
-  const key = decodeURIComponent(c.req.path.slice("/img/".length));
-  if (!key || key.includes("..")) return c.notFound();
-  const cache = caches.default;
-  const hit = await cache.match(c.req.raw);
-  if (hit) return hit;
-  const obj = await c.env.BUCKET.get(key);
-  if (!obj) return new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=60" } });
+function objectHeaders(obj: R2Object): Headers {
   const headers = new Headers();
   obj.writeHttpMetadata(headers);
   headers.set("etag", obj.httpEtag);
   headers.set("cache-control", "public, max-age=31536000, immutable");
   headers.set("access-control-allow-origin", "*");
-  const res = new Response(obj.body, { headers });
+  headers.set("accept-ranges", "bytes");
+  return headers;
+}
+
+app.get("/img/*", async (c) => {
+  const key = decodeURIComponent(c.req.path.slice("/img/".length));
+  if (!key || key.includes("..")) return c.notFound();
+  // Videos are read in byte ranges (Safari won't play one otherwise): answer those straight from R2, uncached.
+  const range = c.req.header("range");
+  if (range) {
+    const obj = await c.env.BUCKET.get(key, { range: c.req.raw.headers });
+    if (!obj) return new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=60" } });
+    const headers = objectHeaders(obj);
+    const r = obj.range as { offset?: number; length?: number; suffix?: number } | undefined;
+    const length = r?.length ?? (r?.suffix !== undefined ? r.suffix : obj.size - (r?.offset ?? 0));
+    const offset = r?.offset ?? (r?.suffix !== undefined ? obj.size - r.suffix : 0);
+    headers.set("content-range", `bytes ${offset}-${offset + length - 1}/${obj.size}`);
+    headers.set("content-length", String(length));
+    return new Response(obj.body, { status: 206, headers });
+  }
+  const cache = caches.default;
+  const hit = await cache.match(c.req.raw);
+  if (hit) return hit;
+  const obj = await c.env.BUCKET.get(key);
+  if (!obj) return new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=60" } });
+  const res = new Response(obj.body, { headers: objectHeaders(obj) });
   c.executionCtx.waitUntil(cache.put(c.req.raw, res.clone()));
   return res;
 });

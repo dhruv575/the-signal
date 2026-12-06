@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
 
+import { BadgeArt } from "@/components/Stickers";
 import { isExternal } from "@/lib/site";
 import { PAPER_IN, projectSheet } from "@/lib/transitions";
 import type { Project } from "@/lib/types";
@@ -15,7 +16,14 @@ export function ProjectCard({ p, lcp, showDescription }: { p: Project; lcp?: boo
   const body = (
     <>
       <div className="relative aspect-4/3 overflow-hidden">
-        <Img src={p.cover} alt="" fallback={p.title} fill sizes="(min-width: 1024px) 340px, (min-width: 640px) 48vw, 92vw" lcp={lcp} />
+        {p.cover ? (
+          <Img src={p.cover} alt="" fallback={p.title} fill sizes="(min-width: 1024px) 340px, (min-width: 640px) 48vw, 92vw" lcp={lcp} />
+        ) : (
+          // No photo yet: the project's sticker, stuck on a sheet of kraft paper.
+          <div aria-hidden className="flex size-full items-center justify-center bg-kraft">
+            <BadgeArt badge={p.badge} title={p.title} className="h-24 w-auto -rotate-3" />
+          </div>
+        )}
       </div>
       <div className="flex items-start justify-between gap-3 px-1 pb-1">
         <div className="min-w-0">

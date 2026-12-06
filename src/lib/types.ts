@@ -106,7 +106,21 @@ export interface Project {
   href: string;
   cover: ImageRef | null;
   badge: string | null;
+  /** When it ran, e.g. "Fall 2026" or "2018 to 2020"; "" when unknown. */
+  period: string;
+  /** What its page on this site (/projects/<slug>) shows. */
+  media: ProjectMedia[];
 }
+
+/** One thing on a project's page. Image refs are R2 keys. */
+export type ProjectMedia =
+  | { kind: "youtube"; id: string; title: string }
+  | { kind: "video"; src: ImageRef; poster: ImageRef | null; title: string }
+  | { kind: "photo"; src: ImageRef; alt: string; width: number; height: number }
+  | { kind: "instagram"; url: string; caption: string; image: ImageRef | null };
+
+/** A project with a page here links to it as /projects/<slug>. */
+export const projectPath = (slug: string) => `/projects/${slug}`;
 
 export interface Confession {
   id: number;
@@ -225,7 +239,8 @@ export interface AdminProject extends Project {
   published: boolean;
   members: number;
 }
-export type ProjectInput = Omit<AdminProject, "members">;
+/** What /admin saves. Media is edited outside /admin (worker/seed), so a save never touches it. */
+export type ProjectInput = Omit<AdminProject, "members" | "media">;
 
 export type PostStatus = "draft" | "scheduled" | "published";
 

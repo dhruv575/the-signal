@@ -2,7 +2,18 @@
 // so pages prerender as static HTML and refresh hourly (or on revalidateTag). Never call from client code.
 import { cacheLife, cacheTag } from "next/cache";
 
-import type { ApiList, Confession, Person, PersonCard, Photo, Post, PostCard, Project, Member } from "./types";
+import {
+  type ApiList,
+  type Confession,
+  type Person,
+  type PersonCard,
+  type Photo,
+  type Post,
+  type PostCard,
+  type Project,
+  type Member,
+  projectPath,
+} from "./types";
 
 const API = (process.env.SIGNAL_API_URL ?? "https://signal-api.dhruv575.workers.dev").replace(/\/$/, "");
 
@@ -43,6 +54,11 @@ export async function getProjects(): Promise<Project[]> {
   cacheLife("hours");
   cacheTag("projects");
   return list<Project>("/api/projects");
+}
+
+/** A project with a page on this site (href /projects/<slug>), or null. */
+export async function getProjectPage(slug: string): Promise<Project | null> {
+  return (await getProjects()).find((p) => p.slug === slug && p.href === projectPath(p.slug)) ?? null;
 }
 
 export async function getConfessions(): Promise<Confession[]> {

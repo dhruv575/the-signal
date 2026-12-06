@@ -23,7 +23,7 @@ const slugify = (s: string) =>
 export function ProjectForm({ project, nextSort }: { project: AdminProject | null; nextSort: number }) {
   const router = useRouter();
   const [p, setP] = useState<ProjectInput>(
-    () => project ?? { slug: "", title: "", subtitle: "", description: "", href: "", cover: null, badge: null, sort: nextSort, published: false },
+    () => project ?? { slug: "", title: "", subtitle: "", description: "", href: "", cover: null, badge: null, period: "", sort: nextSort, published: false },
   );
   const [slugEdited, setSlugEdited] = useState(Boolean(project));
   const [saving, startSave] = useTransition();
@@ -70,13 +70,16 @@ export function ProjectForm({ project, nextSort }: { project: AdminProject | nul
           <Field id="subtitle" label="One line" hint="Shown under the name on its card.">
             {(a) => <TextInput {...a} value={p.subtitle} onChange={(e) => set("subtitle", e.target.value)} />}
           </Field>
+          <Field id="period" label="When" hint='When it ran, like "Fall 2026" or "2018 to 2020".'>
+            {(a) => <TextInput {...a} value={p.period} onChange={(e) => set("period", e.target.value)} />}
+          </Field>
           <Field id="description" label="About it">
             {(a) => <TextArea {...a} value={p.description} onChange={(e) => set("description", e.target.value)} rows={4} />}
           </Field>
           <Field
             id="href"
             label="Link"
-            hint="A page on this site (/confessions) or anywhere else (https://…). Leave empty if it has none yet."
+            hint="A page on this site (/confessions, or /projects/its-short-name for a project page with its videos and photos) or anywhere else (https://…). Leave empty if it has none yet."
             error={err("href")}
           >
             {(a) => (

@@ -26,7 +26,7 @@ test.describe("seo", () => {
   });
 
   test("S8 unknown entities and paths are real 404s with noindex", async ({ request, page }) => {
-    for (const path of ["/antiresume/not-a-person", "/articles/not-an-article", "/no-such-page"]) {
+    for (const path of ["/antiresume/not-a-person", "/articles/not-an-article", "/projects/not-a-project", "/no-such-page"]) {
       const res = await request.get(path);
       expect(res.status(), path).toBe(404);
     }

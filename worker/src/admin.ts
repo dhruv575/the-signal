@@ -147,6 +147,7 @@ function projectInput(slugParam: string, b: Record<string, unknown>): ProjectInp
     href,
     cover: imageKey(b.cover, "cover"),
     badge: optional(b.badge, "badge", 40),
+    period: text(b.period, "period", 40),
     sort: Number.isInteger(b.sort) ? Number(b.sort) : 100,
     published: b.published === true,
   };
