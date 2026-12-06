@@ -6,7 +6,7 @@ import { useRef, useState, useTransition, type FormEvent } from "react";
 
 import { saveProject, uploadImage } from "@/app/admin/actions";
 import { BADGE_OPTIONS, BadgeArt } from "@/components/Stickers";
-import { imageForm } from "@/lib/resize-image";
+import { IMAGE_ACCEPT, imageForm } from "@/lib/resize-image";
 import type { AdminProject, ProjectInput } from "@/lib/types";
 import { ChipGroup, Field, FormMessage, HiddenFileInput, TextArea, TextInput, ToggleChip } from "@/ui/form";
 import { Img } from "@/ui/image";
@@ -176,7 +176,7 @@ function CoverPicker({ cover, title, onChange }: { cover: string | null; title: 
           <Img src={cover} alt={title} fill sizes="384px" />
         </span>
       ) : null}
-      <HiddenFileInput ref={input} accept="image/*" onFile={pick} />
+      <HiddenFileInput ref={input} accept={IMAGE_ACCEPT} onFile={pick} />
       <div className="flex flex-wrap gap-3">
         <Button variant="secondary" onClick={() => input.current?.click()} disabled={busy}>
           {busy ? "Uploading…" : cover ? "Change photo" : "Add a photo"}

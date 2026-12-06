@@ -3,7 +3,7 @@
 import type { Editor } from "@tiptap/core";
 
 import { uploadImage } from "@/app/admin/actions";
-import { imageForm } from "@/lib/resize-image";
+import { imageForm, isImageFile } from "@/lib/resize-image";
 
 import type { GalleryImage, Uploader } from "./extensions";
 
@@ -43,7 +43,7 @@ function patchUpload(editor: Editor, uploadId: string, patch: (attrs: Record<str
 
 /** Insert images at the selection (or `pos`) and upload them; failures remove their placeholder and are reported. */
 export function insertImages(editor: Editor, files: File[], upload: Uploader, onError: (message: string) => void, pos?: number) {
-  const images = files.filter((f) => f.type.startsWith("image/"));
+  const images = files.filter(isImageFile);
   if (images.length === 0) return;
   const ids = images.map(newId);
   const node =

@@ -6,7 +6,7 @@ import { useActionState, useId, useRef, useState, useTransition, type FormEvent,
 
 import { addMember, changePassword, resetMemberPassword, saveProfile, uploadMemberPhoto, type FormState } from "@/app/admin/actions";
 import { SITE_IMAGES } from "@/lib/image";
-import { imageForm } from "@/lib/resize-image";
+import { IMAGE_ACCEPT, imageForm } from "@/lib/resize-image";
 import { SCHOOLS, type AdminMember, type AdminProject, type DirectorMemberInput, type ProfileInput, type School } from "@/lib/types";
 import { ChipGroup, Field, FormMessage, HiddenFileInput, RemovableTag, Select, TextInput, ToggleChip, UsernameHint } from "@/ui/form";
 import { Img } from "@/ui/image";
@@ -320,7 +320,8 @@ function PhotoPicker({ member }: { member: AdminMember }) {
   function pick(file: File | undefined) {
     if (!file) return;
     setError(null);
-    setPreview(URL.createObjectURL(file));
+    // Chrome can't show HEIC directly; those upload without the instant preview.
+    if (!/\.(heic|heif)$/i.test(file.name) && !/hei[cf]/.test(file.type)) setPreview(URL.createObjectURL(file));
     startUpload(async () => {
       try {
         const r = await uploadMemberPhoto(member.slug, await imageForm(file));
@@ -345,7 +346,7 @@ function PhotoPicker({ member }: { member: AdminMember }) {
         )}
       </span>
       <div className="flex flex-col items-start gap-2">
-        <HiddenFileInput ref={input} accept="image/*" onFile={pick} />
+        <HiddenFileInput ref={input} accept={IMAGE_ACCEPT} onFile={pick} />
         <Button variant="secondary" size="sm" onClick={() => input.current?.click()} disabled={busy}>
           {busy ? "Uploading…" : photo ? "Change photo" : "Add a photo"}
         </Button>

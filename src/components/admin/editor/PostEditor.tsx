@@ -1,6 +1,4 @@
 "use client";
-// The article editor: a clean page (like Substack's) with the title, subtitle, bylines and cover above a rich text body.
-// Every change autosaves to the post's draft (never the live article); co-directors publish from the top bar.
 import type { Editor } from "@tiptap/core";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import Link from "next/link";
@@ -9,6 +7,9 @@ import { useCallback, useEffect, useRef, useState, type ChangeEvent, type DragEv
 import { deletePost, discardDraft, publishPost, saveDraft, unpublishPost } from "@/app/admin/actions";
 import { docText, readingMinutes, wordCount } from "@/lib/doc-text";
 import { parseEmbed } from "@/lib/embeds";
+// The article editor: a clean page (like Substack's) with the title, subtitle, bylines and cover above a rich text body.
+// Every change autosaves to the post's draft (never the live article); co-directors publish from the top bar.
+import { IMAGE_ACCEPT, isImageFile } from "@/lib/resize-image";
 import type { AdminPost, DocNode, PostDraft, PostStatus } from "@/lib/types";
 import { Img } from "@/ui/image";
 import { buttonClass, cx, Sep } from "@/ui/primitives";
@@ -151,7 +152,7 @@ export function PostEditor({ post, members, canPublish }: Props) {
         return slashRef.current.onKey(event);
       },
       handlePaste: (view, event) => {
-        const files = [...(event.clipboardData?.files ?? [])].filter((f) => f.type.startsWith("image/"));
+        const files = [...(event.clipboardData?.files ?? [])].filter(isImageFile);
         if (files.length > 0 && editorRef.current) {
           insertImages(editorRef.current, files, uploadPostImage, notify);
           return true;
@@ -170,7 +171,7 @@ export function PostEditor({ post, members, canPublish }: Props) {
       },
       handleDrop: (view, event, _slice, moved) => {
         if (moved) return false;
-        const files = [...(event.dataTransfer?.files ?? [])].filter((f) => f.type.startsWith("image/"));
+        const files = [...(event.dataTransfer?.files ?? [])].filter(isImageFile);
         if (files.length === 0 || !editorRef.current) return false;
         event.preventDefault();
         const at = view.posAtCoords({ left: event.clientX, top: event.clientY })?.pos;
@@ -256,7 +257,7 @@ export function PostEditor({ post, members, canPublish }: Props) {
   const coverPicker = useRef<HTMLInputElement>(null);
   const [coverBusy, setCoverBusy] = useState(false);
   const setCoverFile = (file: File | undefined) => {
-    if (!file || !file.type.startsWith("image/")) return;
+    if (!file || !isImageFile(file)) return;
     setCoverBusy(true);
     uploadPostImage(file).then(
       (r) => {
@@ -418,7 +419,7 @@ export function PostEditor({ post, members, canPublish }: Props) {
                   {coverBusy ? "Uploading cover…" : "Add a cover image"}
                 </button>
               )}
-              <input ref={coverPicker} type="file" accept="image/*" hidden onChange={(e) => setCoverFile(e.target.files?.[0])} />
+              <input ref={coverPicker} type="file" accept={IMAGE_ACCEPT} hidden onChange={(e) => setCoverFile(e.target.files?.[0])} />
             </div>
             <WritingArea
               variant="title"
@@ -462,7 +463,7 @@ export function PostEditor({ post, members, canPublish }: Props) {
             </>
           ) : null}
           <EditorContent editor={editor} />
-          <input ref={picker} type="file" accept="image/*" multiple hidden onChange={onPickImages} />
+          <input ref={picker} type="file" accept={IMAGE_ACCEPT} multiple hidden onChange={onPickImages} />
         </div>
         <p className="num mt-10 border-t border-line pt-4 text-13 text-muted">
           {counts.words} {counts.words === 1 ? "word" : "words"}

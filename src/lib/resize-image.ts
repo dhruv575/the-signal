@@ -3,6 +3,25 @@
 
 const MAX_UPLOAD = 4 * 1024 * 1024;
 
+/** What file pickers accept: any image, plus HEIC/HEIF, which some systems don't label as images. */
+export const IMAGE_ACCEPT = "image/*,.heic,.heif";
+
+const HEIC = /\.(heic|heif)$/i;
+const isHeicFile = (f: File) => /image\/hei[cf]/.test(f.type) || HEIC.test(f.name);
+
+/** An image we can upload: any image/* type, or a HEIC/HEIF file (often typeless on Windows and Android). */
+export function isImageFile(f: File): boolean {
+  return f.type.startsWith("image/") || isHeicFile(f);
+}
+
+/** Decode to a bitmap. Safari reads HEIC itself; elsewhere a HEIC decoder (3 MB) loads only when one arrives. */
+async function decode(file: File): Promise<ImageBitmap | null> {
+  const native = await createImageBitmap(file).catch(() => null);
+  if (native || !isHeicFile(file)) return native;
+  const { heicTo } = await import("heic-to/next");
+  return heicTo({ blob: file, type: "bitmap" }).catch(() => null);
+}
+
 /** Longest side `max` px, re-encoded as WebP (JPEG where WebP encoding is missing). */
 export async function resizeImage(file: File, max = 2400): Promise<File> {
   if (file.type === "image/gif") {
@@ -10,8 +29,8 @@ export async function resizeImage(file: File, max = 2400): Promise<File> {
     return file;
   }
   // Some iPhone photos arrive with no type at all; let the decoder decide.
-  if (file.type && !file.type.startsWith("image/")) throw new Error("That file isn't an image.");
-  const bitmap = await createImageBitmap(file).catch(() => null);
+  if (file.type && !isImageFile(file)) throw new Error("That file isn't an image.");
+  const bitmap = await decode(file);
   if (!bitmap) throw new Error("That image couldn't be read. Try a JPEG or PNG.");
   const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
   if (scale === 1 && file.size < 1.5 * 1024 * 1024 && /image\/(jpeg|webp|png)/.test(file.type)) {

@@ -1,10 +1,11 @@
 "use client";
-// How the editor draws its custom blocks: the same look as the published article (styles/article.css), plus
-// controls that appear when the block is selected or has focus (data-node-controls).
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import { useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
 
 import { EMBED_LABELS, embedSrc, parseEmbed, type EmbedProvider } from "@/lib/embeds";
+// How the editor draws its custom blocks: the same look as the published article (styles/article.css), plus
+// controls that appear when the block is selected or has focus (data-node-controls).
+import { IMAGE_ACCEPT } from "@/lib/resize-image";
 import { Img } from "@/ui/image";
 import { buttonClass, cx } from "@/ui/primitives";
 import { InlineInput, WritingArea } from "@/ui/writing";
@@ -62,7 +63,7 @@ function useFilePicker(multiple: boolean, onFiles: (files: File[]) => void) {
     <input
       ref={ref}
       type="file"
-      accept="image/*"
+      accept={IMAGE_ACCEPT}
       multiple={multiple}
       hidden
       onChange={(e: ChangeEvent<HTMLInputElement>) => {
