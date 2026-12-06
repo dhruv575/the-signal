@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
+import { StickerDesk } from "@/components/StickerDesk";
 import { isExternal } from "@/lib/site";
 import type { Project } from "@/lib/types";
 import { cx } from "@/ui/primitives";
@@ -411,30 +412,32 @@ const STICKERS: CoverSticker[] = [
 export function CoverStickers({ projects }: { projects: Pick<Project, "slug" | "title" | "href">[] }) {
   const bySlug = new Map(projects.map((p) => [p.slug, p]));
   return (
-    <ul className="sticker-pile">
-      {STICKERS.map((s, i) => {
-        const p = s.project ? bySlug.get(s.project) : undefined;
-        const ext = p ? isExternal(p.href) : false;
-        const vars = { "--tilt": `${tiltFor(`sticker:${s.key}`, 14)}deg`, "--top": s.top, "--left": s.left, "--d": `${0.12 + i * 0.09}s` } as CSSProperties;
-        return (
-          <li key={s.key} style={vars} className={cx("sticker-spot", !p && "pointer-events-none")}>
-            {p && p.href ? (
-              <Link
-                href={p.href}
-                {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                aria-label={ext ? `${p.title} (opens in a new tab)` : p.title}
-                className="sticker press block"
-              >
-                {s.art(s.size)}
-              </Link>
-            ) : (
-              <span aria-hidden className="sticker block">
-                {s.art(s.size)}
-              </span>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+    <StickerDesk>
+      <ul className="sticker-pile">
+        {STICKERS.map((s, i) => {
+          const p = s.project ? bySlug.get(s.project) : undefined;
+          const ext = p ? isExternal(p.href) : false;
+          const vars = { "--tilt": `${tiltFor(`sticker:${s.key}`, 14)}deg`, "--top": s.top, "--left": s.left, "--d": `${0.12 + i * 0.09}s` } as CSSProperties;
+          return (
+            <li key={s.key} style={vars} className="sticker-spot">
+              {p && p.href ? (
+                <Link
+                  href={p.href}
+                  {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  aria-label={ext ? `${p.title} (opens in a new tab)` : p.title}
+                  className="sticker press block"
+                >
+                  {s.art(s.size)}
+                </Link>
+              ) : (
+                <span aria-hidden className="sticker block">
+                  {s.art(s.size)}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </StickerDesk>
   );
 }

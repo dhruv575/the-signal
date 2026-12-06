@@ -113,6 +113,20 @@ export interface Confession {
   body: string;
 }
 
+/** A confession sent from the site, waiting for (or past) a co-director's review. */
+export type SubmissionStatus = "pending" | "approved" | "rejected";
+export interface Submission {
+  id: number;
+  body: string;
+  status: SubmissionStatus;
+  /** Why the filters want a closer look, e.g. "profanity". */
+  flags: string[];
+  createdAt: string;
+  reviewedAt: string | null;
+  reviewer: string | null;
+}
+export const CONFESSION_LIMITS = { min: 3, max: 240 } as const;
+
 export interface PostCard {
   slug: string;
   title: string;

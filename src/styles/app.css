@@ -3,6 +3,9 @@
 @import "./article.css";
 @import "./editor.css";
 @import "./admin.css";
+@import "./delight.css";
+@import "./photos.css";
+@import "./transitions.css";
 
 /* Expose tokens to Tailwind utilities: bg-bg, text-muted, border-line, ... */
 @theme inline {
@@ -799,6 +802,10 @@
 }
 @utility sticker-spot {
   position: relative;
+  /* StickerDesk moves stickers with these; until then they sit where the layout puts them. */
+  translate: var(--dx, 0px) var(--dy, 0px);
+  -webkit-touch-callout: none;
+  user-select: none;
   @media (width >= 48rem) {
     position: absolute;
     top: var(--top);
@@ -822,7 +829,32 @@
     rotate: var(--tilt, 0deg);
   }
 }
+/* Picked up (StickerDesk): a little bigger, flat to the hand, a deeper shadow. Once moved, the entrance animation
+   lets go so the new --tilt shows. */
+.sticker-spot {
+  cursor: grab;
+}
+.sticker-spot[data-lifted] {
+  cursor: grabbing;
+}
+.sticker-spot[data-lifted] .sticker {
+  scale: 1.12;
+  filter: drop-shadow(3px 0 0 var(--paper)) drop-shadow(-3px 0 0 var(--paper)) drop-shadow(0 3px 0 var(--paper)) drop-shadow(0 -3px 0 var(--paper))
+    drop-shadow(0 14px 12px rgb(30 20 10 / 0.35));
+}
+.sticker-spot[data-moved] .sticker {
+  animation: none !important;
+}
 @media (prefers-reduced-motion: no-preference) {
+  .sticker-spot .sticker {
+    transition: scale var(--dur-fast) var(--ease);
+  }
+  .sticker-spot[data-tidying],
+  .sticker-spot[data-tidying] .sticker {
+    transition:
+      translate 0.42s var(--ease),
+      rotate 0.42s var(--ease);
+  }
   .sticker-spot .sticker {
     animation: sticker-in 0.24s steps(1, end) both;
     animation-delay: var(--d, 0s);

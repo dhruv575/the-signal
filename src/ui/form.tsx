@@ -156,3 +156,12 @@ export function RemovableTag({ children, onRemove, label }: { children: ReactNod
     </button>
   );
 }
+
+/** A field only bots fill in (they fill every field). Hidden from people and screen readers, skipped by Tab. */
+export function Honeypot({ name = "website", value, onChange }: { name?: string; value: string; onChange: (v: string) => void }) {
+  return (
+    <div aria-hidden className="sr-only">
+      <input type="text" name={name} tabIndex={-1} autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)} />
+    </div>
+  );
+}

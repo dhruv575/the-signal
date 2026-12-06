@@ -17,6 +17,7 @@ function sections(viewer: Viewer) {
     { href: "/admin/posts", label: "Articles" },
     ...(viewer.role === "director"
       ? [
+          { href: "/admin/confessions", label: "Confessions" },
           { href: "/admin/people", label: "People" },
           { href: "/admin/projects", label: "Projects" },
         ]

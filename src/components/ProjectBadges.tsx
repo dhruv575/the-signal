@@ -18,13 +18,13 @@ export function ProjectBadges({ projects, name }: { projects: ProjectBadge[]; na
         const tilt = { "--tilt": `${tiltFor(`badge:${p.slug}`, 8)}deg` } as CSSProperties;
         const body = (
           <>
-            <span className="sticker flex h-11 items-end" style={tilt}>
+            <span className="sticker peel flex h-11 items-end" style={tilt}>
               <BadgeArt badge={p.badge} title={p.title} className="h-11 w-auto max-w-20" />
             </span>
             <span className="hand clamp-2 max-w-24 text-center text-15 leading-115 text-paper-ink">{p.title}</span>
           </>
         );
-        const box = "flex min-h-tap min-w-tap flex-col items-center gap-1 pt-1";
+        const box = "peel-host flex min-h-tap min-w-tap flex-col items-center gap-1 pt-1";
         if (!p.href) {
           return (
             <li key={p.slug} className={box}>

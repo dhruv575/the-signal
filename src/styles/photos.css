@@ -1,0 +1,139 @@
+/* Penn Through My Eyes (components/PhotoRolls.tsx): disposable-camera photos.
+   - .develop: each photo arrives as an orange colour negative and develops the first time it scrolls into view
+     (PhotoRolls sets data-developed). A filter on a wrapper only: the image loads and paints as normal (no CLS,
+     no LCP delay). Only with scripting on, so a photo never stays a negative without JS.
+   - .film-strip: the carousel is a strip of film: sprocket holes run along both edges and move with the swipe.
+   - .photo-turn: tap a frame to turn it over to its back (roll and frame in pen).
+   The develop (about 1s) and the turn are deliberate, one-off reveals, longer than the 250ms UI motion rule;
+   reduced motion gets end states (and a crossfade for the turn). */
+
+@media (scripting: enabled) {
+  .develop {
+    transition: filter 1.1s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .develop:not([data-developed]) {
+    /* A C-41 negative: inverted, under its orange base. */
+    filter: invert(1) sepia(1) saturate(2.6) hue-rotate(-18deg) brightness(0.92) contrast(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .develop {
+    transition: none;
+    filter: none !important;
+  }
+}
+
+/* The strip: dark film base with sprocket holes top and bottom (they scroll with the frames). */
+.film-strip {
+  --hole: 9px;
+  --rail: 30px;
+  background-color: #1b1714;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 8px, rgb(241 236 226 / 0.92) 8px 18px, transparent 18px 26px),
+    repeating-linear-gradient(90deg, transparent 0 8px, rgb(241 236 226 / 0.92) 8px 18px, transparent 18px 26px);
+  background-size:
+    100% var(--hole),
+    100% var(--hole);
+  background-position:
+    0 6px,
+    0 calc(100% - 6px);
+  background-repeat: no-repeat;
+  background-attachment: local;
+  padding-block: var(--rail);
+  border-radius: 4px;
+  box-shadow: var(--shadow-paper);
+}
+.film-frame {
+  padding-inline: 6px;
+}
+/* Edge printing: between the frame and the sprocket holes, like the numbers on a real negative. */
+.film-edge {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 18px;
+  line-height: 1;
+  font-family: var(--font-type-family);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #e9a23b;
+  pointer-events: none;
+}
+
+/* Turning a print over. */
+.photo-turn {
+  perspective: 1400px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.photo-card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: rotate 0.42s cubic-bezier(0.2, 0, 0, 1);
+}
+.photo-turn[aria-pressed="true"] .photo-card {
+  rotate: y 180deg;
+}
+.photo-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.photo-back {
+  rotate: y 180deg;
+  background: var(--paper);
+  color: var(--paper-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  background-image: repeating-linear-gradient(-32deg, transparent 0 22px, rgb(0 0 0 / 0.025) 22px 23px);
+}
+.photo-back-stamp {
+  font-family: var(--font-type-family);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cover);
+  border: 1.5px solid currentColor;
+  padding: 3px 8px;
+  rotate: -4deg;
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-card {
+    transition: none;
+  }
+  /* No 3D turn: the back simply replaces the front. */
+  .photo-turn[aria-pressed="true"] .photo-card {
+    rotate: none;
+  }
+  .photo-face {
+    backface-visibility: visible;
+    transition: opacity 0.2s ease-out;
+  }
+  .photo-back {
+    rotate: none;
+    opacity: 0;
+  }
+  .photo-turn[aria-pressed="true"] .photo-back {
+    opacity: 1;
+  }
+  .photo-turn[aria-pressed="true"] .photo-front {
+    opacity: 0;
+  }
+}
+
+/* The camera flash: one quick white pop over the page when a frame is picked or turned. */
+.camera-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #fffdf6;
+  opacity: 0;
+  pointer-events: none;
+}

@@ -21,7 +21,7 @@ export default async function Home() {
       <section aria-labelledby="hero-title" className="-mt-2">
         <Paper seed="front-cover" stock="cover" tilt={0} torn={["bottom"]} className="overflow-hidden">
           <span aria-hidden className="cover-strap right-6 md:right-16" />
-          <div className="shell page-in relative flex flex-col items-center pt-14 pb-16 text-center md:min-h-144 md:justify-center md:py-20">
+          <div data-desk-bounds className="shell page-in relative flex flex-col items-center pt-14 pb-16 text-center md:min-h-144 md:justify-center md:py-20">
             <Hand size="md" tone="cover">
               a student collective at Penn
             </Hand>

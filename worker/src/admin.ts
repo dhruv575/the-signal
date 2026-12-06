@@ -363,6 +363,27 @@ admin.post("/members/:slug/reset-password", async (c) => {
 
 // ---- Projects ----
 
+// ---- Confession submissions (directors) ----
+
+const STATUSES = ["pending", "approved", "rejected"] as const;
+const isStatus = (v: unknown): v is (typeof STATUSES)[number] => typeof v === "string" && (STATUSES as readonly string[]).includes(v);
+
+admin.get("/confessions", async (c) => {
+  if (!director(c)) return forbidden();
+  const status = c.req.query("status") ?? "pending";
+  if (!isStatus(status)) return fail(400, "invalid", "Unknown status.");
+  const [items, counts] = await Promise.all([db.listSubmissions(c.env.DB, status), db.submissionStatusCounts(c.env.DB)]);
+  return send({ items, counts });
+});
+
+admin.post("/confessions/:id", async (c) => {
+  if (!director(c)) return forbidden();
+  const id = Number(c.req.param("id"));
+  const { status } = await body(c);
+  if (!Number.isInteger(id) || !isStatus(status)) return fail(400, "invalid", "Choose approve or reject.");
+  return (await db.reviewSubmission(c.env.DB, id, status, c.get("viewer").userId)) ? send({ ok: true }) : fail(404, "not_found", "That confession is gone.");
+});
+
 admin.get("/projects", async (c) => send({ items: await db.listAdminProjects(c.env.DB) }));
 
 admin.put("/projects/:slug", async (c) => {

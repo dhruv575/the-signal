@@ -50,6 +50,7 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
     <>
       <ArticleView
         seed={`post:${p.slug}`}
+        slug={p.slug}
         title={p.title}
         subtitle={p.subtitle}
         byline={p.author}

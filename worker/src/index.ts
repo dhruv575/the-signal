@@ -1,13 +1,33 @@
 // signal-api: content API for the Next site (Vercel) plus R2 image serving.
 // GET /api/*    JSON from D1, publicly cacheable (no private data is ever selected).
 // GET /img/*    objects from R2, immutable (keys are content-addressed by path; replace = new key).
+// POST /api/confessions  a confession from the site's form: screened (moderation.ts), rate-limited, queued for review.
 // /admin/*      the signed-in API behind thesign.al/admin (admin.ts): sessions, profiles, projects, posts. Never cached.
 import { Hono } from "hono";
 
 import admin, { type AdminEnv } from "./admin";
-import { getPerson, getPost, listConfessions, listPeople, listPhotos, listPosts, listProjects, listSlugs, listMembers } from "./db";
+import {
+  addSubmission,
+  getPerson,
+  getPost,
+  listConfessions,
+  listPeople,
+  listPhotos,
+  listPosts,
+  listProjects,
+  listSlugs,
+  listMembers,
+  submissionCounts,
+  submissionExists,
+} from "./db";
+import { screenConfession } from "./moderation";
 
-type Env = AdminEnv;
+type Env = { Bindings: AdminEnv["Bindings"] & { SUBMIT_SALT?: string } };
+
+/** The site's own pages may post confessions from the browser; nobody else. */
+const FORM_ORIGINS = new Set(["https://www.thesign.al", "https://thesign.al", "http://localhost:3000", "http://localhost:3100"]);
+const PER_DAY = 3;
+const MAX_PENDING = 500;
 
 const app = new Hono<Env>();
 
@@ -29,6 +49,42 @@ app.get("/api/people/:slug", async (c) => {
 app.get("/api/members", async (c) => json({ items: await listMembers(c.env.DB) }));
 app.get("/api/projects", async (c) => json({ items: await listProjects(c.env.DB) }));
 app.get("/api/confessions", async (c) => json({ items: await listConfessions(c.env.DB) }));
+const formHeaders = (origin: string | undefined): Record<string, string> =>
+  origin && FORM_ORIGINS.has(origin)
+    ? { "access-control-allow-origin": origin, "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type", vary: "origin" }
+    : {};
+const reply = (origin: string | undefined, data: unknown, status = 200) =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...formHeaders(origin) },
+  });
+
+app.options("/api/confessions", (c) => new Response(null, { status: 204, headers: formHeaders(c.req.header("origin")) }));
+app.post("/api/confessions", async (c) => {
+  const origin = c.req.header("origin");
+  if (!origin || !FORM_ORIGINS.has(origin)) return reply(origin, { error: "forbidden", message: "Send confessions from thesign.al." }, 403);
+  if (!c.env.SUBMIT_SALT) return reply(origin, { error: "unavailable", message: "Confessions are closed for a moment. Try again later." }, 503);
+  const body = (await c.req.json().catch(() => null)) as { body?: unknown; website?: unknown } | null;
+  if (!body) return reply(origin, { error: "invalid", message: "Write something first." }, 400);
+  // The hidden "website" field is only ever filled in by bots: thank them and drop it.
+  if (typeof body.website === "string" && body.website.trim()) return reply(origin, { ok: true });
+  const verdict = screenConfession(body.body);
+  if (!verdict.ok) return reply(origin, { error: "invalid", message: verdict.message }, 400);
+
+  // Who sent it, only as far as rate limiting needs: a salted hash of the address that changes every day.
+  const ip = c.req.header("cf-connecting-ip") ?? "unknown";
+  const day = new Date().toISOString().slice(0, 10);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${c.env.SUBMIT_SALT}|${day}|${ip}`));
+  const clientHash = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+  const counts = await submissionCounts(c.env.DB, clientHash);
+  if (counts.mine >= PER_DAY) return reply(origin, { error: "limit", message: "That's a lot of confessing for one day. Come back tomorrow." }, 429);
+  if (counts.pending >= MAX_PENDING)
+    return reply(origin, { error: "busy", message: "The wall is full of notes waiting to be read. Try again in a few days." }, 503);
+  if (!(await submissionExists(c.env.DB, verdict.body))) await addSubmission(c.env.DB, verdict.body, verdict.flags, clientHash);
+  return reply(origin, { ok: true });
+});
+
 app.get("/api/posts", async (c) => json({ items: await listPosts(c.env.DB) }));
 app.get("/api/posts/:slug", async (c) => {
   const p = await getPost(c.env.DB, c.req.param("slug"));

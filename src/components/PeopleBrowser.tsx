@@ -1,8 +1,9 @@
 "use client";
 // The Anti-Resume grid with class-year chips. All ~220 cards arrive with the page, so switching filters
 // is local and instant (web-responsiveness R22); the choice lives in ?class= so it can be shared (D5).
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore, ViewTransition } from "react";
 
+import { PAGE_MOTION } from "@/lib/transitions";
 import type { PersonCard } from "@/lib/types";
 import { FilterChips, type Chip } from "@/ui/chips";
 import { EmptyAction } from "@/ui/feedback";
@@ -64,9 +65,11 @@ export function PeopleBrowser({ people }: { people: PersonCard[] }) {
   };
 
   return (
-    <div className="flex flex-col gap-8">
-      <FilterChips label="Filter by class" chips={chips} value={value} onChange={choose} />
-      {shown.length > 0 ? <PersonGrid people={shown} /> : <EmptyAction title="No one here yet" body="Nobody from this group has shared an Anti-Resume." />}
-    </div>
+    <ViewTransition {...PAGE_MOTION}>
+      <div className="flex flex-col gap-8">
+        <FilterChips label="Filter by class" chips={chips} value={value} onChange={choose} />
+        {shown.length > 0 ? <PersonGrid people={shown} /> : <EmptyAction title="No one here yet" body="Nobody from this group has shared an Anti-Resume." />}
+      </div>
+    </ViewTransition>
   );
 }

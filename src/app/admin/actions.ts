@@ -6,7 +6,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { adminApi, result, SESSION_COOKIE } from "@/lib/admin";
-import type { ActionResult, DirectorMemberInput, PostDraft, ProfileInput, ProjectInput } from "@/lib/types";
+import type { ActionResult, DirectorMemberInput, PostDraft, ProfileInput, ProjectInput, SubmissionStatus } from "@/lib/types";
 
 /** Form state for useActionState forms. */
 export interface FormState {
@@ -173,4 +173,13 @@ export async function deletePost(id: number, slug: string): Promise<ActionResult
   if (!r.ok) return r;
   refreshPosts(slug);
   redirect("/admin/posts");
+}
+
+// ---- Confessions ----
+
+/** Approve (onto the wall), reject, or send back to the queue. Directors only; the Worker checks. */
+export async function reviewConfession(id: number, status: SubmissionStatus): Promise<ActionResult> {
+  const r = result(await adminApi(`/confessions/${id}`, { json: { status } }));
+  if (r.ok) updateTag("confessions");
+  return r.ok ? { ok: true, data: {} } : r;
 }

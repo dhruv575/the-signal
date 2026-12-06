@@ -1,8 +1,10 @@
 // A project as a taped polaroid: the cover, a handwritten title on the white border, and the subtitle typed
 // underneath. Internal projects navigate in-app; external ones open a new tab.
 import Link from "next/link";
+import { ViewTransition } from "react";
 
 import { isExternal } from "@/lib/site";
+import { PAPER_IN, projectSheet } from "@/lib/transitions";
 import type { Project } from "@/lib/types";
 import { Img } from "@/ui/image";
 import { Icon } from "@/ui/primitives";
@@ -28,12 +30,12 @@ export function ProjectCard({ p, lcp, showDescription }: { p: Project; lcp?: boo
       {ext ? <span className="sr-only">(opens in a new tab)</span> : null}
     </>
   );
-  return (
+  const card = (
     <Paper seed={p.slug} stock="white" pad="sm" tape="top" tilt={2.4} className="h-full">
       {p.href ? (
         <Link
           href={p.href}
-          {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : { transitionTypes: PAPER_IN })}
           className="press group flex flex-col gap-3 focus-visible:outline-offset-4"
         >
           {body}
@@ -43,6 +45,14 @@ export function ProjectCard({ p, lcp, showDescription }: { p: Project; lcp?: boo
         <div className="flex flex-col gap-3">{body}</div>
       )}
     </Paper>
+  );
+  // Only projects with a page here travel: the card becomes that page's title (PageHeader).
+  return p.href && !ext ? (
+    <ViewTransition name={projectSheet(p.title)} share="sheet" default="none">
+      {card}
+    </ViewTransition>
+  ) : (
+    card
   );
 }
 

@@ -1,0 +1,75 @@
+/* Navigating like moving paper on the desk (lib/transitions.ts, React <ViewTransition>).
+   - .sheet: a card and the page it opens share a name; the sheet is picked up and laid out, keeping its tilt.
+   - sheet-in / sheet-back / sheet-away: page bodies settle in when opened, drop away when left.
+   Unsupported browsers just navigate. Reduced motion: an instant swap. */
+
+/* The page stays usable while a transition plays. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Everything unnamed (header, footer, desk) crossfades quickly underneath. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+
+/* The travelling sheet: a little longer, eased like a hand setting it down, softened mid-flight so the
+   two snapshots (card and page) blend instead of visibly swapping. */
+::view-transition-group(.sheet) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  z-index: 10;
+}
+::view-transition-image-pair(.sheet) {
+  animation: sheet-lift 420ms cubic-bezier(0.2, 0, 0, 1);
+}
+/* Each snapshot keeps its own proportions (the browser default) and they crossfade: a polaroid turning into a
+   wide cut-out title reads as one sheet changing, not as a stretched picture. */
+::view-transition-old(.sheet),
+::view-transition-new(.sheet) {
+  animation-duration: 260ms;
+}
+@keyframes sheet-lift {
+  40% {
+    filter: blur(1.5px) drop-shadow(0 18px 24px rgb(30 20 10 / 0.28));
+  }
+}
+
+/* Opening: the new page settles onto the desk; the old one drops away fast so they don't compete. */
+::view-transition-new(.sheet-in) {
+  animation: 240ms cubic-bezier(0.2, 0, 0, 1) 90ms both sheet-settle;
+  --from-y: 16px;
+  --from-r: -0.6deg;
+}
+::view-transition-new(.sheet-back) {
+  animation: 240ms cubic-bezier(0.2, 0, 0, 1) 90ms both sheet-settle;
+  --from-y: -12px;
+  --from-r: 0.5deg;
+}
+::view-transition-old(.sheet-away) {
+  animation: 130ms ease-in both sheet-drop;
+}
+@keyframes sheet-settle {
+  from {
+    opacity: 0;
+    translate: 0 var(--from-y);
+    rotate: var(--from-r);
+  }
+}
+@keyframes sheet-drop {
+  to {
+    opacity: 0;
+    scale: 0.985;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

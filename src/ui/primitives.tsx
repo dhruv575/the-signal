@@ -11,11 +11,13 @@ const VARIANTS = {
   secondary: "border border-line-strong bg-bg text-fg hover:bg-surface",
   ghost: "text-fg hover:bg-surface",
   inherit: "text-current hover:opacity-70", // on custom surfaces (a sticky note) that set their own ink
+  scrawl: "hand-bold rounded-sm text-current underline decoration-2 underline-offset-4 hover:opacity-70", // a handwritten action on paper or the cover
 } as const;
 const SIZES = {
   md: "min-h-tap px-4 text-15", // default: 44px touch target
   sm: "min-h-tap px-3 text-14 md:min-h-9", // compact on desktop only
   icon: "size-tap justify-center", // icon-only, square 44px
+  hand: "min-h-tap px-2 text-18", // handwriting reads small: bigger type, tight sides
 } as const;
 export type ButtonVariant = keyof typeof VARIANTS;
 export type ButtonSize = keyof typeof SIZES;

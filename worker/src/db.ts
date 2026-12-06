@@ -6,6 +6,8 @@ import type {
   AdminPostCard,
   AdminProject,
   Confession,
+  Submission,
+  SubmissionStatus,
   DirectorMemberInput,
   DocNode,
   Member,
@@ -158,9 +160,97 @@ function toProject(r: Row): Project {
   };
 }
 
+/** Seeded confessions, then approved submissions (ids offset so the two never collide as React keys). */
 export async function listConfessions(db: D1Database): Promise<Confession[]> {
-  const { results } = await db.prepare("SELECT id, body FROM confession WHERE published = 1 ORDER BY id LIMIT 500").all<Row>();
+  const { results } = await db
+    .prepare(
+      `SELECT id, body FROM (
+         SELECT id, body, 0 AS src FROM confession WHERE published = 1
+         UNION ALL
+         SELECT ${SUBMISSION_ID_OFFSET} + id, body, 1 FROM confession_submission WHERE status = 'approved'
+       ) ORDER BY src, id LIMIT 800`,
+    )
+    .all<Row>();
   return results.map((r) => ({ id: Number(r.id), body: String(r.body) }));
+}
+
+// ---- Confession submissions (the moderation queue) ----
+
+const SUBMISSION_ID_OFFSET = 1_000_000;
+
+/** How many this sender has sent today, and how many are waiting overall. */
+export async function submissionCounts(db: D1Database, clientHash: string): Promise<{ mine: number; pending: number }> {
+  const r = await db
+    .prepare(
+      `SELECT (SELECT count(*) FROM confession_submission WHERE client_hash = ?1 AND created_at >= datetime('now', '-1 day')) AS mine,
+              (SELECT count(*) FROM confession_submission WHERE status = 'pending') AS pending`,
+    )
+    .bind(clientHash)
+    .first<Row>();
+  return { mine: Number(r?.mine ?? 0), pending: Number(r?.pending ?? 0) };
+}
+
+/** Already on the wall or waiting (exact text, any case). */
+export async function submissionExists(db: D1Database, body: string): Promise<boolean> {
+  const r = await db
+    .prepare(
+      `SELECT 1 FROM confession_submission WHERE lower(body) = lower(?1) AND status != 'rejected'
+       UNION ALL SELECT 1 FROM confession WHERE lower(body) = lower(?1) LIMIT 1`,
+    )
+    .bind(body)
+    .first();
+  return r !== null;
+}
+
+export async function addSubmission(db: D1Database, body: string, flags: string[], clientHash: string): Promise<void> {
+  await db.batch([
+    db.prepare("INSERT INTO confession_submission (body, flags, client_hash) VALUES (?, ?, ?)").bind(body, JSON.stringify(flags), clientHash),
+    // Rate-limit hashes are only needed for a day: forget them after a week.
+    db.prepare("UPDATE confession_submission SET client_hash = '' WHERE client_hash != '' AND created_at < datetime('now', '-7 days')"),
+  ]);
+}
+
+export async function listSubmissions(db: D1Database, status: SubmissionStatus): Promise<Submission[]> {
+  const { results } = await db
+    .prepare(
+      `SELECT s.id, s.body, s.status, s.flags, s.created_at, s.reviewed_at, m.name AS reviewer
+       FROM confession_submission s LEFT JOIN users u ON u.id = s.reviewed_by LEFT JOIN member m ON m.id = u.member_id
+       WHERE s.status = ?1
+       ORDER BY CASE WHEN ?1 = 'pending' THEN s.created_at END ASC, s.reviewed_at DESC LIMIT 300`,
+    )
+    .bind(status)
+    .all<Row>();
+  return results.map((r) => ({
+    id: Number(r.id),
+    body: String(r.body),
+    status: r.status as SubmissionStatus,
+    flags: JSON.parse(String(r.flags ?? "[]")) as string[],
+    createdAt: String(r.created_at),
+    reviewedAt: r.reviewed_at ? String(r.reviewed_at) : null,
+    reviewer: r.reviewer ? String(r.reviewer) : null,
+  }));
+}
+
+export async function submissionStatusCounts(db: D1Database): Promise<Record<SubmissionStatus, number>> {
+  // oxlint-disable-next-line app/no-unbounded-count -- director-only review page; an index-only scan of (status) on a small moderation table
+  const { results } = await db.prepare("SELECT status, count(*) AS n FROM confession_submission GROUP BY status").all<Row>();
+  const out: Record<SubmissionStatus, number> = { pending: 0, approved: 0, rejected: 0 };
+  for (const r of results) out[r.status as SubmissionStatus] = Number(r.n);
+  return out;
+}
+
+/** Approve, reject, or send back to the queue. False if there is no such submission. */
+export async function reviewSubmission(db: D1Database, id: number, status: SubmissionStatus, userId: number): Promise<boolean> {
+  const r = await db
+    .prepare(
+      `UPDATE confession_submission SET status = ?1,
+         reviewed_by = CASE WHEN ?1 = 'pending' THEN NULL ELSE ?2 END,
+         reviewed_at = CASE WHEN ?1 = 'pending' THEN NULL ELSE datetime('now') END
+       WHERE id = ?3`,
+    )
+    .bind(status, userId, id)
+    .run();
+  return r.meta.changes > 0;
 }
 
 export async function listPosts(db: D1Database): Promise<PostCard[]> {
