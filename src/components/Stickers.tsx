@@ -398,15 +398,15 @@ interface CoverSticker {
 const badge = (key: string) => BADGES[key]!.art;
 
 const STICKERS: CoverSticker[] = [
-  { key: "logo", art: (c) => <Logo className={c} />, size: "size-20 md:size-24", top: "8%", left: "5%" },
-  { key: "camera", project: "penn-through-my-eyes", art: badge("camera"), size: "w-28 md:w-36", top: "6%", left: "72%" },
-  { key: "love", project: "confessions-on-locust", art: badge("love"), size: "w-24 md:w-28", top: "62%", left: "86%" },
-  { key: "resume", project: "anti-resume", art: badge("resume"), size: "w-20 md:w-24", top: "64%", left: "5%" },
-  { key: "letter", project: "dear-penn-freshmen", art: badge("letter"), size: "w-26 md:w-32", top: "76%", left: "66%" },
-  { key: "acorn", project: "squirrels-without-morality", art: badge("acorn"), size: "w-18 md:w-22", top: "6%", left: "22%" },
-  { key: "bti", project: "pennbti", art: badge("bti"), size: "w-22 md:w-26", top: "74%", left: "21%" },
-  { key: "star", art: (c) => <Star className={c} />, size: "w-22 md:w-26", top: "34%", left: "87%" },
-  { key: "hello", project: "humans-of-penn", art: badge("hello"), size: "w-28 md:w-32", top: "38%", left: "1%" },
+  { key: "logo", art: (c) => <Logo className={c} />, size: "size-16 md:size-20", top: "8%", left: "5%" },
+  { key: "camera", project: "penn-through-my-eyes", art: badge("camera"), size: "w-22 md:w-30", top: "6%", left: "72%" },
+  { key: "love", project: "confessions-on-locust", art: badge("love"), size: "w-20 md:w-24", top: "62%", left: "86%" },
+  { key: "resume", project: "anti-resume", art: badge("resume"), size: "w-16 md:w-20", top: "64%", left: "5%" },
+  { key: "letter", project: "dear-penn-freshmen", art: badge("letter"), size: "w-21 md:w-26", top: "76%", left: "66%" },
+  { key: "acorn", project: "squirrels-without-morality", art: badge("acorn"), size: "w-14 md:w-18", top: "6%", left: "22%" },
+  { key: "bti", project: "pennbti", art: badge("bti"), size: "w-18 md:w-22", top: "74%", left: "21%" },
+  { key: "star", art: (c) => <Star className={c} />, size: "w-18 md:w-22", top: "34%", left: "87%" },
+  { key: "hello", project: "humans-of-penn", art: badge("hello"), size: "w-22 md:w-26", top: "38%", left: "1%" },
 ];
 
 export function CoverStickers({ projects }: { projects: Pick<Project, "slug" | "title" | "href">[] }) {

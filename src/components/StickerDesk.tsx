@@ -1,10 +1,9 @@
 "use client";
-// The front cover's stickers come off: pick one up and move it, throw it, shake the lot. Purely a pointer toy on top
-// of the server-rendered list (each sticker is still a link: a tap without a drag opens its project).
-//   mouse: drag straight away.   touch: press and hold ~0.2s to pick up, so a normal swipe still scrolls the page.
-//   "shake them up", or shaking the phone, scatters them; "put them back" tidies. Android needs no permission; iPhones
-//   ask once, on the first sticker dropped or the button, whichever comes first.
-// Reduced motion: no throwing or bouncing; stickers stay where they're dropped and scatter without animating.
+// The front cover's stickers come off: drag one anywhere on the cover and let go (a quick fling carries on and bounces
+// off the edges). Purely a pointer toy on top of the server-rendered list: each sticker is still a link, so a tap
+// without a drag opens its project. Stickers take touches directly (touch-action: none), so on a phone you drag
+// with your finger; swiping on the cover around them still scrolls. "put them back" tidies up.
+// Reduced motion: no flinging; stickers stay where they're dropped.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Button } from "@/ui/primitives";
@@ -20,8 +19,7 @@ interface Body {
   baseTilt: number;
 }
 
-const HOLD_MS = 200;
-const SLOP = 8;
+const SLOP = 5;
 const FRICTION = 0.9;
 const BOUNCE = 0.45;
 
@@ -32,15 +30,6 @@ function paint(b: Body) {
 }
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** iOS asks once for motion access and only from a tap; after that a real shake scatters the stickers. */
-let askedMotion = false;
-function askForMotion() {
-  if (askedMotion) return;
-  askedMotion = true;
-  const Motion = window.DeviceMotionEvent as unknown as { requestPermission?: () => Promise<string> } | undefined;
-  if (typeof Motion?.requestPermission === "function") void Motion.requestPermission().catch(() => {});
-}
 
 export function StickerDesk({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -105,29 +94,6 @@ export function StickerDesk({ children }: { children: ReactNode }) {
     setMoved(true);
   }, []);
 
-  const scatter = useCallback(() => {
-    const still = reducedMotion();
-    for (const el of root.current?.querySelectorAll<HTMLElement>(".sticker-spot") ?? []) {
-      const b = body(el);
-      b.el.dataset.moved = "";
-      b.el.style.zIndex = String(++z.current);
-      if (still) {
-        const l = limits(b);
-        b.x = l.minX + Math.random() * (l.maxX - l.minX);
-        b.y = l.minY + Math.random() * (l.maxY - l.minY);
-        b.tilt = (Math.random() - 0.5) * 40;
-        paint(b);
-      } else {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 18 + Math.random() * 22;
-        b.vx = Math.cos(angle) * speed;
-        b.vy = Math.sin(angle) * speed;
-      }
-    }
-    setMoved(true);
-    if (!still) run();
-  }, [body, limits, run]);
-
   const tidy = () => {
     cancelAnimationFrame(frame.current);
     for (const b of bodies.current.values()) {
@@ -151,13 +117,11 @@ export function StickerDesk({ children }: { children: ReactNode }) {
     let active: {
       b: Body;
       id: number;
-      touch: boolean;
       sx: number;
       sy: number;
       ox: number;
       oy: number;
       lifted: boolean;
-      hold: number;
       last: { x: number; y: number; t: number }[];
     } | null = null;
     let swallowClick = false;
@@ -166,27 +130,16 @@ export function StickerDesk({ children }: { children: ReactNode }) {
       const el = (e.target as Element).closest<HTMLElement>(".sticker-spot");
       if (!el || !desk.contains(el) || (e.pointerType === "mouse" && e.button !== 0)) return;
       const b = body(el);
-      const touch = e.pointerType !== "mouse";
       active = {
         b,
         id: e.pointerId,
-        touch,
         sx: e.clientX,
         sy: e.clientY,
         ox: b.x,
         oy: b.y,
         lifted: false,
-        hold: 0,
         last: [{ x: e.clientX, y: e.clientY, t: e.timeStamp }],
       };
-      if (touch) {
-        const a = active;
-        a.hold = window.setTimeout(() => {
-          a.lifted = true;
-          lift(a.b);
-          navigator.vibrate?.(8);
-        }, HOLD_MS);
-      }
     };
 
     const onMove = (e: PointerEvent) => {
@@ -194,13 +147,7 @@ export function StickerDesk({ children }: { children: ReactNode }) {
       const dx = e.clientX - active.sx;
       const dy = e.clientY - active.sy;
       if (!active.lifted) {
-        if (Math.hypot(dx, dy) < (active.touch ? SLOP : 4)) return;
-        if (active.touch) {
-          // Moved before the hold finished: it's a scroll, not a pick-up.
-          clearTimeout(active.hold);
-          active = null;
-          return;
-        }
+        if (Math.hypot(dx, dy) < SLOP) return;
         active.lifted = true;
         lift(active.b);
       }
@@ -216,12 +163,9 @@ export function StickerDesk({ children }: { children: ReactNode }) {
 
     const onUp = (e: PointerEvent) => {
       if (!active || e.pointerId !== active.id) return;
-      clearTimeout(active.hold);
       const a = active;
       active = null;
       if (!a.lifted) return;
-      // Dropping the first sticker is the tap iOS needs before it allows shaking.
-      if (a.touch) askForMotion();
       swallowClick = true;
       window.setTimeout(() => (swallowClick = false), 0);
       const b = a.b;
@@ -239,9 +183,9 @@ export function StickerDesk({ children }: { children: ReactNode }) {
       paint(b);
     };
 
-    // While a sticker is held on a phone, the finger moves the sticker, not the page.
+    // A finger on a sticker moves the sticker, never the page (backs up touch-action: none for older Safari).
     const onTouchMove = (e: TouchEvent) => {
-      if (active?.lifted) e.preventDefault();
+      if (active) e.preventDefault();
     };
     const onClick = (e: MouseEvent) => {
       if (!swallowClick) return;
@@ -275,37 +219,18 @@ export function StickerDesk({ children }: { children: ReactNode }) {
     };
   }, [body, limits, run, lift]);
 
-  // A real shake scatters them too (Android straight away; iPhone once motion access is allowed below).
-  useEffect(() => {
-    let lastShake = 0;
-    const onMotion = (e: DeviceMotionEvent) => {
-      const a = e.accelerationIncludingGravity;
-      if (!a) return;
-      const force = Math.hypot(a.x ?? 0, a.y ?? 0, a.z ?? 0);
-      if (force > 28 && e.timeStamp - lastShake > 1200) {
-        lastShake = e.timeStamp;
-        scatter();
-      }
-    };
-    window.addEventListener("devicemotion", onMotion);
-    return () => window.removeEventListener("devicemotion", onMotion);
-  }, [scatter]);
-
-  const shake = () => {
-    askForMotion();
-    scatter();
-  };
-
   return (
     <div ref={root}>
       {children}
-      <div className="relative z-1 mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-cover-ink md:absolute md:right-0 md:bottom-0 md:mt-0">
+      <div className="relative z-1 mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-cover-ink md:absolute md:right-4 md:bottom-2 md:mt-0">
         <Hand size="sm" tone="cover">
-          {moved ? "what a mess" : "psst, the stickers come off"}
+          {moved ? "what a mess" : "psst, the stickers come off. drag them around"}
         </Hand>
-        <Button variant="scrawl" size="hand" onClick={moved ? tidy : shake}>
-          {moved ? "put them back" : "shake them up"}
-        </Button>
+        {moved ? (
+          <Button variant="scrawl" size="hand" onClick={tidy}>
+            put them back
+          </Button>
+        ) : null}
       </div>
     </div>
   );

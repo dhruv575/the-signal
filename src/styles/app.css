@@ -804,6 +804,8 @@
   position: relative;
   /* StickerDesk moves stickers with these; until then they sit where the layout puts them. */
   translate: var(--dx, 0px) var(--dy, 0px);
+  /* A finger on a sticker drags it (StickerDesk); the page still scrolls from the cover around it. */
+  touch-action: none;
   -webkit-touch-callout: none;
   user-select: none;
   @media (width >= 48rem) {
