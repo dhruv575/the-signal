@@ -1,4 +1,4 @@
-// A project as a taped polaroid: the cover, a handwritten title on the white border, and the subtitle typed
+// A project as a taped polaroid: the cover, a handwritten title on the white border, and the subtitle in the body font
 // underneath. Internal projects navigate in-app; external ones open a new tab.
 import Link from "next/link";
 import { ViewTransition } from "react";
@@ -30,7 +30,7 @@ export function ProjectCard({ p, lcp, showDescription }: { p: Project; lcp?: boo
           <Hand as="h3" size="lg" bold tone="ink" hoverLine={Boolean(p.href)}>
             {p.title}
           </Hand>
-          <p className="type text-14 leading-130 text-paper-muted">{p.subtitle}</p>
+          <p className="text-14 leading-130 text-paper-muted">{p.subtitle}</p>
         </div>
         {ext ? <Icon name="arrow-up-right" className="mt-2 size-4 text-paper-muted" /> : null}
       </div>
