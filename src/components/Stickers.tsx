@@ -89,7 +89,7 @@ function Letter({ className }: { className: string }) {
       <rect x="4" y="4" width="122" height="84" fill={PAPER} stroke={INK} strokeWidth="3" />
       <path d="M4 4 L65 52 L126 4" fill="none" stroke={INK} strokeWidth="3" />
       <path d="M65 60c-8-10-22-4-17 6 3 6 17 15 17 15s14-9 17-15c5-10-9-16-17-6z" fill={RED} />
-      <text x="12" y="82" fontFamily="var(--font-hand-family)" fontSize="13" fill={INK}>
+      <text x="12" y="82" fontFamily="var(--font-hand-family)" fontSize="9" fill={INK}>
         dear freshmen,
       </text>
     </Art>
@@ -115,7 +115,7 @@ function Bti({ className }: { className: string }) {
     <Art viewBox="0 0 112 112" className={className}>
       <circle cx="56" cy="56" r="52" fill={NAVY} />
       <circle cx="56" cy="56" r="44" fill="none" stroke={PAPER} strokeWidth="2" strokeDasharray="4 5" />
-      <text x="56" y="46" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="18" fill={PAPER}>
+      <text x="56" y="46" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="12" fill={PAPER}>
         which Penn
       </text>
       <text x="56" y="78" textAnchor="middle" fontFamily="var(--font-cut-heavy-family)" fontSize="28" fill={GOLD}>
@@ -129,7 +129,7 @@ function Hello({ className }: { className: string }) {
   return (
     <Art viewBox="0 0 136 84" className={className}>
       <path d="M8 6h120a4 4 0 0 1 4 4v50a4 4 0 0 1-4 4H48l-22 16 4-16H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill={PAPER} stroke={INK} strokeWidth="3" />
-      <text x="68" y="42" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="22" fill={INK}>
+      <text x="68" y="42" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="15" fill={INK}>
         hi, human :)
       </text>
     </Art>
@@ -162,7 +162,7 @@ function Pin({ className }: { className: string }) {
     <Art viewBox="0 0 92 118" className={className}>
       <path d="M46 6C25 6 10 22 10 41c0 26 36 67 36 67s36-41 36-67C82 22 67 6 46 6z" fill={RED} stroke={INK} strokeWidth="3" />
       <circle cx="46" cy="40" r="15" fill={PAPER} stroke={INK} strokeWidth="3" />
-      <text x="46" y="45" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="14" fill={INK}>
+      <text x="46" y="45" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="10" fill={INK}>
         here
       </text>
     </Art>
@@ -175,10 +175,10 @@ function Signpost({ className }: { className: string }) {
       <rect x="54" y="10" width="12" height="110" fill="var(--kraft-dark)" stroke={INK} strokeWidth="3" />
       <path d="M14 22h86l14 13-14 13H14z" fill={PAPER} stroke={INK} strokeWidth="3" />
       <path d="M106 58H22L8 71l14 13h84z" fill={GOLD} stroke={INK} strokeWidth="3" />
-      <text x="56" y="40" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="16" fill={INK}>
+      <text x="56" y="40" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="11" fill={INK}>
         this way
       </text>
-      <text x="62" y="76" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="16" fill={INK}>
+      <text x="62" y="76" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="11" fill={INK}>
         or that?
       </text>
     </Art>
@@ -262,10 +262,10 @@ function Thanks({ className }: { className: string }) {
     <Art viewBox="0 0 124 88" className={className}>
       <rect x="4" y="4" width="116" height="80" fill="var(--note-2)" stroke={INK} strokeWidth="3" />
       <path d="M30 30c-6-8-18-3-14 5 2 5 14 12 14 12s12-7 14-12c4-8-8-13-14-5z" fill={RED} />
-      <text x="54" y="40" fontFamily="var(--font-hand-family)" fontSize="20" fill={INK}>
+      <text x="54" y="40" fontFamily="var(--font-hand-family)" fontSize="14" fill={INK}>
         thank
       </text>
-      <text x="40" y="68" fontFamily="var(--font-hand-family)" fontSize="22" fill={INK}>
+      <text x="40" y="68" fontFamily="var(--font-hand-family)" fontSize="15" fill={INK}>
         you! ♡
       </text>
     </Art>
@@ -329,7 +329,7 @@ function Star({ className }: { className: string }) {
   return (
     <Art viewBox="0 0 120 120" className={className}>
       <path d="M60 4l11 22 24-8-3 25 24 9-19 17 13 21-25 2-3 25-22-12-22 12-3-25-25-2 13-21L4 52l24-9-3-25 24 8z" fill={GOLD} stroke={INK} strokeWidth="3" />
-      <text x="60" y="58" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="18" fill={INK}>
+      <text x="60" y="58" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="12" fill={INK}>
         est.
       </text>
       <text x="60" y="80" textAnchor="middle" fontFamily="var(--font-cut-heavy-family)" fontSize="22" fill={INK}>
@@ -345,7 +345,7 @@ function Cassette({ className }: { className: string }) {
     <Art viewBox="0 0 140 92" className={className}>
       <rect x="4" y="4" width="132" height="84" rx="8" fill="var(--kraft-dark)" stroke={INK} strokeWidth="3" />
       <rect x="16" y="14" width="108" height="40" rx="3" fill={PAPER} stroke={INK} strokeWidth="2.5" />
-      <text x="70" y="31" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="15" fill={INK}>
+      <text x="70" y="31" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="10" fill={INK}>
         penn in passing
       </text>
       <rect x="40" y="36" width="60" height="14" rx="7" fill={INK} />
@@ -366,7 +366,7 @@ function Dinner({ className }: { className: string }) {
       <path d="M8 14v22M20 14v22" stroke={INK} strokeWidth="3" strokeLinecap="round" />
       <circle cx="66" cy="50" r="40" fill={PAPER} stroke={INK} strokeWidth="3" />
       <circle cx="66" cy="50" r="28" fill="none" stroke={RED} strokeWidth="2.5" strokeDasharray="4 5" />
-      <text x="66" y="56" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="17" fill={INK}>
+      <text x="66" y="56" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="12" fill={INK}>
         hi, stranger
       </text>
       <path d="M118 12c-8 6-10 22-6 34h6v49" fill="var(--kraft-deep)" stroke={INK} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
@@ -400,7 +400,7 @@ function Photobook({ className }: { className: string }) {
       <rect x="38" y="24" width="50" height="34" fill="var(--note-4)" />
       <circle cx="52" cy="36" r="6" fill={GOLD} />
       <path d="M38 58l16-14 10 8 10-10 14 16z" fill="var(--note-3)" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
-      <text x="63" y="94" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="17" fill={PAPER}>
+      <text x="63" y="94" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="12" fill={PAPER}>
         our penn
       </text>
     </Art>

@@ -11,7 +11,7 @@
   color-scheme: light;
   --font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: ui-serif, "Iowan Old Style", "Charter", Georgia, Cambria, serif;
-  --font-hand-family: var(--font-hand), "Segoe Print", "Bradley Hand", cursive;
+  --font-hand-family: var(--font-type-family); /* names, captions and sign-offs are typed, like the labels */
   --font-type-family: var(--font-type), "Courier New", ui-monospace, monospace;
   --font-cut-heavy-family: var(--font-cut-heavy), "Arial Black", sans-serif;
   --font-cut-serif-family: var(--font-cut-serif), Georgia, serif;
