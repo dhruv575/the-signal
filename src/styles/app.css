@@ -390,7 +390,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.17 0 0 0 0 0.12 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
     opacity: 0.35;
   }
   :root[data-theme="dark"] .desk::before {
@@ -413,15 +413,15 @@
     --fg: var(--paper-ink);
     --muted: var(--paper-muted);
     --muted-strong: #45413e;
-    --line: #d9d6d0;
-    --line-strong: #bdb8b0;
-    --surface: #ece9e3;
-    --surface-subtle: #f6f5f2;
+    --line: #dcdcdc;
+    --line-strong: #bdbdbd;
+    --surface: #f0f0f0;
+    --surface-subtle: #fafafa;
     --accent: var(--pen);
     --accent-fg: #ffffff;
     --accent-subtle: #dfe5f7;
     --danger: #b91c1c;
-    --image-fallback: #e4e1db;
+    --image-fallback: #e6e6e6;
     --image-outline: rgb(0 0 0 / 0.08);
   }
   .paper {

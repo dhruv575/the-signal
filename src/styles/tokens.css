@@ -20,18 +20,18 @@
   --type-scale: 1; /* multiplies every text-N size */
 
   /* The desk: what's under the paper. */
-  --bg: #f1f0ec;
+  --bg: #ffffff;
   --fg: #1f1d1c;
   --muted: #625e5a;
   --muted-strong: #45413e;
-  --line: #d9d6d0;
-  --line-strong: #bdb8b0;
-  --surface: #e7e5df;
-  --surface-subtle: #f6f5f2;
-  --raised: #fffefb;
+  --line: #dcdcdc;
+  --line-strong: #bdbdbd;
+  --surface: #f4f4f4;
+  --surface-subtle: #fafafa;
+  --raised: #ffffff;
 
   /* Paper stock: identical in both themes. */
-  --paper: #fffefb;
+  --paper: #ffffff;
   --paper-ink: #1f1d1c;
   --paper-muted: #5c5752;
   --paper-rule: #b8c7d9; /* notebook lines */
@@ -46,7 +46,7 @@
   --band: var(--brand);
   --band-deep: #061640;
   --highlight: #f4e04d; /* highlighter on questions */
-  --tape: rgb(243 235 211 / 0.82);
+  --tape: rgb(236 236 236 / 0.8);
   --pen: #1f3fa8; /* ballpoint blue: links */
 
   --brand: #0a2463; /* Signal navy: the logo and share cards */
@@ -57,7 +57,7 @@
   --danger: #b91c1c;
   --scrim: rgb(20 18 16 / 0.5);
   --image-outline: rgb(0 0 0 / 0.08);
-  --image-fallback: #e4e1db;
+  --image-fallback: #e6e6e6;
   --shadow-dialog: 0 2px 8px rgb(0 0 0 / 8%), 0 24px 64px rgb(0 0 0 / 14%);
   /* Paper lying on paper: the only shadow besides dialogs. A soft contact shadow, not a glow. */
   --shadow-paper: 0 1px 1px rgb(40 30 20 / 12%), 0 6px 14px -6px rgb(40 30 20 / 28%);
