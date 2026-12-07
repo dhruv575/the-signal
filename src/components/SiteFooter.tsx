@@ -1,12 +1,11 @@
 // The back cover of the zine: navy leather, the elastic strap, and the "if lost, please return to" card from
-// Humans of Penn. Site links are label-maker strips stuck to the cover.
+// Humans of Penn. Site links are plain type on the cover.
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 
 import { PRIMARY_NAV, PROJECT_NAV, SITE, SOCIALS } from "@/lib/site";
 import { Icon } from "@/ui/primitives";
-import { Hand, Paper, tiltFor } from "@/ui/zine";
+import { Hand, Paper } from "@/ui/zine";
 
 export function SiteFooter() {
   return (
@@ -65,7 +64,7 @@ export function SiteFooter() {
 
 function FooterColumn({ title, items }: { title: string; items: { label: string; href: string }[] }) {
   return (
-    <div className="flex flex-col items-start gap-2">
+    <div className="flex flex-col items-start gap-1">
       <Hand as="p" size="md" tone="yellow">
         {title}
       </Hand>
@@ -73,8 +72,7 @@ function FooterColumn({ title, items }: { title: string; items: { label: string;
         <Link
           key={i.href}
           href={i.href}
-          style={{ "--tilt": `${tiltFor(`footer${i.href}`, 1.8)}deg` } as CSSProperties}
-          className="press type tilt flex min-h-tap items-center bg-paper-ink px-2.5 text-14 text-paper shadow-paper hover:bg-band-deep md:min-h-9"
+          className="press type flex min-h-tap items-center text-15 text-cover-ink underline-offset-4 hover:underline md:min-h-8"
         >
           {i.label}
         </Link>
