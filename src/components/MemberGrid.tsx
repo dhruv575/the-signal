@@ -73,7 +73,7 @@ export function MemberCard({ m }: { m: Member }) {
         {m.interests.length > 0 ? (
           <p className="clamp-2">
             <Hand size="sm" tone="pen">
-              into {m.interests.slice(0, 4).join(", ")}
+              {m.interests.slice(0, 4).join(", ")}
             </Hand>
           </p>
         ) : null}
