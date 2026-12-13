@@ -95,6 +95,8 @@
   --radius-lg: var(--radius-lg);
   --shadow-dialog: var(--shadow-dialog);
   /* Fixed lanes: tap = the 44px touch target (mobile-web M5). */
+  --spacing-rule: var(--notebook-row);
+  --leading-rule: var(--notebook-row);
   --spacing-tap: 44px;
   --spacing-gutter: var(--gutter);
   --spacing-header: var(--header-h);
@@ -646,14 +648,33 @@
   background-color: var(--paper);
   background-image:
     linear-gradient(90deg, transparent 2.75rem, var(--paper-margin) 2.75rem, var(--paper-margin) calc(2.75rem + 1px), transparent calc(2.75rem + 1px)),
-    repeating-linear-gradient(180deg, transparent 0, transparent 1.75rem, var(--paper-rule) 1.75rem, var(--paper-rule) calc(1.75rem + 1px));
-  background-position: 0 0.4rem;
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent var(--rule-stop, 1.75rem),
+      var(--paper-rule) var(--rule-stop, 1.75rem),
+      var(--paper-rule) calc(var(--rule-stop, 1.75rem) + 1px)
+    );
+  background-position: 0 var(--rule-offset, 0.4rem);
 }
 
 @utility paper-lined-plain {
   background-color: var(--paper);
-  background-image: repeating-linear-gradient(180deg, transparent 0, transparent 1.75rem, var(--paper-rule) 1.75rem, var(--paper-rule) calc(1.75rem + 1px));
-  background-position: 0 0.4rem;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0,
+    transparent var(--rule-stop, 1.75rem),
+    var(--paper-rule) var(--rule-stop, 1.75rem),
+    var(--paper-rule) calc(var(--rule-stop, 1.75rem) + 1px)
+  );
+  background-position: 0 var(--rule-offset, 0.4rem);
+}
+
+/* Ruled writing starts one row down. Place each rule just below the text baseline. */
+@utility notebook-padding {
+  --rule-stop: calc(var(--notebook-row) - 1px);
+  --rule-offset: calc(2px - var(--notebook-row) / 4);
+  padding-block: var(--notebook-row);
 }
 
 @utility paper-grid {

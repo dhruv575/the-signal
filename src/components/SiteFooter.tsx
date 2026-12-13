@@ -12,23 +12,21 @@ export function SiteFooter() {
     <Paper as="footer" seed="back-cover" stock="cover" tilt={0} torn={["top"]} wrapClassName="mt-16 md:mt-20" className="overflow-hidden">
       <span aria-hidden className="cover-strap right-6 md:right-16" />
       <div className="shell relative flex flex-col gap-12 py-16 md:flex-row md:items-start md:justify-between">
-        <Paper seed="lost-card" stock="lined-plain" pad="md" tape="top" tilt={2} className="max-w-md">
-          <p className="type text-15 leading-130">If lost, please return to:</p>
-          <Hand as="p" size="md" tone="ink" className="mt-2">
-            the people who make this place feel a little less lonely and a little more like home ♡
-          </Hand>
-          <div className="mt-6 flex items-center gap-4">
+        <Paper seed="lost-card" stock="lined-plain" pad="notebook" tape="top" tilt={2} className="max-w-md">
+          <p className="type text-15 leading-rule">If lost, please return to:</p>
+          <p className="type text-22 leading-rule text-balance">the people who make this place feel a little less lonely and a little more like home ♡</p>
+          <div className="flex items-end gap-4">
             <Image src="/brand/logo.png" alt="" width={56} height={56} className="size-14 rotate-6 rounded-full shadow-paper" />
             <div className="flex flex-col font-notebook">
               <Link
                 href={SOCIALS[0].href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pen-link flex min-h-tap items-center text-16 font-medium md:min-h-8"
+                className="pen-link block min-h-tap pt-rule text-16 leading-rule font-medium"
               >
                 @signal.penn
               </Link>
-              <span className="text-14 text-paper-muted">{SITE.name}, University of Pennsylvania</span>
+              <span className="text-14 leading-rule text-paper-muted">{SITE.name}, University of Pennsylvania</span>
             </div>
           </div>
         </Paper>

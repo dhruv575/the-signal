@@ -34,6 +34,7 @@
   --paper: #ffffff;
   --paper-ink: #1f1d1c;
   --paper-muted: #5c5752;
+  --notebook-row: calc(2rem * var(--type-scale));
   --paper-rule: #b8c7d9; /* notebook lines */
   --paper-margin: #e7a3a3; /* notebook margin line */
   --kraft: #c9a27a;

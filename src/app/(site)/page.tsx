@@ -37,15 +37,18 @@ export default async function Home() {
       </section>
 
       <section aria-labelledby="mission" className="shell mt-16 md:mt-24">
-        <Paper seed="mission" stock="lined" pad="lined" tape="corners" tilt={1} className="max-w-reading">
-          <Hand as="h2" id="mission" size="xl" tone="ink">
+        <Paper seed="mission" stock="lined" pad="notebook-margin" tape="corners" tilt={0} className="max-w-reading">
+          <h2 id="mission" className="type text-28 leading-rule text-balance">
             We make things that help Penn students live deliberately.
-          </Hand>
-          <p className="mt-5 max-w-reading font-notebook text-18 leading-160 text-paper-ink">
-            The Signal is a collective of creators, designers, writers and everything in between. We interview people about their failures, collect anonymous
-            confessions, hand out disposable cameras and write about what it actually feels like to be here.
-          </p>
-          <Link href="/about" className="pen-link mt-4 flex min-h-tap w-fit items-center font-notebook text-16 font-medium">
+          </h2>
+          <div className="mt-rule max-w-lg font-notebook text-20 leading-rule text-paper-ink">
+            <p>The Signal is a collective of creators, designers, writers and everything in between.</p>
+            <p>
+              We interview people about their failures, collect anonymous confessions, hand out disposable cameras and write about what it actually feels like
+              to be here.
+            </p>
+          </div>
+          <Link href="/about" className="pen-link block min-h-tap w-fit pt-rule font-notebook text-16 leading-rule font-medium">
             About The Signal
           </Link>
         </Paper>
