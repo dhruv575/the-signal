@@ -41,11 +41,11 @@ export default async function Home() {
           <Hand as="h2" id="mission" size="xl" tone="ink">
             We make things that help Penn students live deliberately.
           </Hand>
-          <p className="mt-5 max-w-reading text-17 leading-170 text-paper-ink">
+          <p className="mt-5 max-w-reading font-notebook text-18 leading-160 text-paper-ink">
             The Signal is a collective of creators, designers, writers and everything in between. We interview people about their failures, collect anonymous
             confessions, hand out disposable cameras and write about what it actually feels like to be here.
           </p>
-          <Link href="/about" className="pen-link mt-4 flex min-h-tap w-fit items-center text-16 font-medium">
+          <Link href="/about" className="pen-link mt-4 flex min-h-tap w-fit items-center font-notebook text-16 font-medium">
             About The Signal
           </Link>
         </Paper>

@@ -19,7 +19,7 @@ export function SiteFooter() {
           </Hand>
           <div className="mt-6 flex items-center gap-4">
             <Image src="/brand/logo.png" alt="" width={56} height={56} className="size-14 rotate-6 rounded-full shadow-paper" />
-            <div className="flex flex-col">
+            <div className="flex flex-col font-notebook">
               <Link
                 href={SOCIALS[0].href}
                 target="_blank"

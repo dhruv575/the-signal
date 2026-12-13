@@ -10,6 +10,7 @@
 /* Expose tokens to Tailwind utilities: bg-bg, text-muted, border-line, ... */
 @theme inline {
   --font-sans: var(--font-family);
+  --font-notebook: var(--font-alegreya-sans), var(--font-family);
   --font-serif: var(--font-serif);
   --color-bg: var(--bg);
   --color-link: var(--link, var(--pen));
