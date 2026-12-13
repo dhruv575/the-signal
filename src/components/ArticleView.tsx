@@ -10,7 +10,7 @@ import { formatDate } from "@/components/PostRow";
 import { PAGE_MOTION, PAPER_OUT, postSheet } from "@/lib/transitions";
 import type { DocNode, ImageRef } from "@/lib/types";
 import { Img } from "@/ui/image";
-import { Icon } from "@/ui/primitives";
+import { Icon, paperTabClass } from "@/ui/primitives";
 import { Hand, Paper, Ransom } from "@/ui/zine";
 
 export interface ArticleViewProps {
@@ -35,11 +35,7 @@ export function ArticleView({ seed, title, subtitle, byline, publishedAt, cover,
       <article className="page-in pt-6 md:pt-10">
         <div className="shell-reading">
           {top ?? (
-            <Link
-              href="/articles"
-              transitionTypes={PAPER_OUT}
-              className="press type inline-flex min-h-tap items-center gap-1.5 bg-paper-ink px-3 text-14 text-paper shadow-paper"
-            >
+            <Link href="/articles" transitionTypes={PAPER_OUT} className={paperTabClass()}>
               <Icon name="arrow-left" className="size-4" />
               Articles
             </Link>

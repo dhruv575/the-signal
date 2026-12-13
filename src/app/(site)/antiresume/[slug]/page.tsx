@@ -11,7 +11,7 @@ import { absolute, breadcrumbs, clip, jsonLd, pageMeta } from "@/lib/seo";
 import { PAGE_MOTION, PAPER_OUT, personSheet } from "@/lib/transitions";
 import { SECTIONS } from "@/lib/types";
 import { Img } from "@/ui/image";
-import { Icon } from "@/ui/primitives";
+import { Icon, paperTabClass } from "@/ui/primitives";
 import { Highlight, Label, Paper, Ransom } from "@/ui/zine";
 
 export async function generateStaticParams() {
@@ -46,11 +46,7 @@ export default async function PersonPage({ params }: PageProps<"/antiresume/[slu
   return (
     <ViewTransition {...PAGE_MOTION}>
       <article className="shell page-in pt-6 md:pt-10">
-        <Link
-          href="/antiresume"
-          transitionTypes={PAPER_OUT}
-          className="press type inline-flex min-h-tap items-center gap-1.5 bg-paper-ink px-3 text-14 text-paper shadow-paper"
-        >
+        <Link href="/antiresume" transitionTypes={PAPER_OUT} className={paperTabClass()}>
           <Icon name="arrow-left" className="size-4" />
           Anti-Resume
         </Link>

@@ -6,6 +6,15 @@ export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(" ");
 }
 
+/** Label-maker strips used for section tabs, filters, and links back to a listing. */
+export function paperTabClass(selected = false, extra?: string): string {
+  return cx(
+    "press type inline-flex min-h-tap items-center gap-1.5 px-3 text-14 shadow-paper transition-transform active:shadow-none",
+    selected ? "bg-highlight font-bold text-brand" : "bg-brand text-brand-fg hover:bg-band-deep active:bg-pen",
+    extra,
+  );
+}
+
 const VARIANTS = {
   primary: "bg-accent text-accent-fg hover:opacity-90",
   secondary: "border border-line-strong bg-bg text-fg hover:bg-surface",

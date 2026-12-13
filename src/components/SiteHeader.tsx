@@ -17,7 +17,7 @@ export function SiteHeader() {
       <div className="shell on-paper relative flex h-header items-center justify-between gap-4">
         <SecretLogo className="press -ml-1 flex min-h-tap items-center gap-2.5 rounded-sm px-1">
           <Image src="/brand/logo.png" alt="" width={40} height={40} preload className="size-10 -rotate-6 rounded-full shadow-paper" />
-          <span className="font-display text-20 tracking-n010 text-paper-ink">The Signal</span>
+          <span className="translate-y-0.5 font-display text-20 leading-none tracking-n010 text-paper-ink">The Signal</span>
         </SecretLogo>
         <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
           {PRIMARY_NAV.map((item) => (

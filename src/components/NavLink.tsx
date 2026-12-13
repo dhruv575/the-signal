@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import type { CSSProperties, ReactNode } from "react";
 
-import { cx } from "@/ui/primitives";
+import { cx, paperTabClass } from "@/ui/primitives";
 import { tiltFor } from "@/ui/zine";
 
 interface NavLinkProps {
@@ -68,10 +68,7 @@ function NavLinkView({ href, children, onNavigate, variant = "tab", current }: N
       onClick={onNavigate}
       aria-current={current ? "page" : undefined}
       style={{ "--tilt": `${tiltFor(href, 2.5)}deg` } as CSSProperties}
-      className={cx(
-        "press type tilt flex min-h-tap items-center px-3 text-14 shadow-paper transition-ink md:min-h-9",
-        current ? "bg-highlight font-bold text-brand" : "bg-brand text-brand-fg hover:bg-band-deep",
-      )}
+      className={paperTabClass(current, "tilt md:min-h-9")}
     >
       {children}
     </Link>

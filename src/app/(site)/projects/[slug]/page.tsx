@@ -10,7 +10,7 @@ import { imageUrl } from "@/lib/image";
 import { breadcrumbs, jsonLd, pageMeta } from "@/lib/seo";
 import { PAPER_OUT } from "@/lib/transitions";
 import { type ProjectMedia, projectPath } from "@/lib/types";
-import { Icon } from "@/ui/primitives";
+import { Icon, paperTabClass } from "@/ui/primitives";
 import { Hand, Label, Ransom } from "@/ui/zine";
 
 // A project's own page (any project whose link is /projects/<slug>): what it is, when it ran, its videos, photos
@@ -63,11 +63,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         }}
       />
       <div className="shell pt-6 md:pt-10">
-        <Link
-          href="/projects"
-          transitionTypes={PAPER_OUT}
-          className="press type inline-flex min-h-tap items-center gap-1.5 bg-paper-ink px-3 text-14 text-paper shadow-paper"
-        >
+        <Link href="/projects" transitionTypes={PAPER_OUT} className={paperTabClass()}>
           <Icon name="arrow-left" className="size-4" />
           Projects
         </Link>

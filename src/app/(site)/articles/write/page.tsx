@@ -35,17 +35,20 @@ export default function WritePage() {
   return (
     <>
       <PageHeader title="Write for The Signal" intro="Have a story about Penn worth telling? Here's how to get it published." />
-      <div className="shell-reading">
-        <Paper seed="write-steps" stock="lined" pad="lined" tape="corners" tilt={0.8}>
-          <ol className="flex flex-col gap-8">
+      <div className="shell">
+        <Paper seed="write-steps" stock="lined" pad="notebook-margin" tape="corners" tilt={0} className="max-w-reading">
+          <ol className="flex flex-col gap-rule">
             {STEPS.map((s, i) => (
               <li key={s.title} className="flex gap-4">
-                <span aria-hidden className="hand-bold flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-cover text-22 text-cover">
+                <span
+                  aria-hidden
+                  className="hand-bold flex size-rule shrink-0 items-center justify-center rounded-full border-2 border-cover text-22 text-cover"
+                >
                   {i + 1}
                 </span>
                 <div>
-                  <h2 className="text-18 font-semibold tracking-n010">{s.title}</h2>
-                  <p className="mt-1 text-16 leading-160 text-muted-strong">{s.body}</p>
+                  <h2 className="text-18 leading-rule font-semibold tracking-n010">{s.title}</h2>
+                  <p className="text-16 leading-rule text-muted-strong">{s.body}</p>
                 </div>
               </li>
             ))}
