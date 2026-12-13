@@ -1,4 +1,4 @@
-/* /admin is a plain work surface, not the zine: white (or charcoal), Geist, hairlines, ink-black actions.
+/* /admin is a plain work surface, not the zine: white (or charcoal), hairlines, ink-black actions.
    Modelled on Stacks. Set on :root while an .admin shell is on the page, so the body, scrollbars and the iOS
    overscroll match too. Unlayered like tokens.css, which it overrides. The article preview keeps the zine. */
 :root:has(.admin) {

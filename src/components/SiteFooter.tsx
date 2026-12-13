@@ -17,7 +17,7 @@ export function SiteFooter() {
           <p className="type text-22 leading-rule text-balance">the people who make this place feel a little less lonely and a little more like home ♡</p>
           <div className="flex items-end gap-4">
             <Image src="/brand/logo.png" alt="" width={56} height={56} className="size-14 rotate-6 rounded-full shadow-paper" />
-            <div className="flex flex-col font-notebook">
+            <div className="flex flex-col">
               <Link
                 href={SOCIALS[0].href}
                 target="_blank"

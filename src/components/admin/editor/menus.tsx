@@ -141,7 +141,7 @@ export function FormatToolbar({ editor, linkRequest }: { editor: Editor; linkReq
             <b>B</b>
           </Tool>
           <Tool label="Italic" shortcut="Ctrl+I" active={state.italic} onClick={() => editor.chain().focus().toggleItalic().run()}>
-            <i className="font-serif">I</i>
+            <i>I</i>
           </Tool>
           <Tool label="Underline" shortcut="Ctrl+U" active={state.underline} onClick={() => editor.chain().focus().toggleUnderline().run()}>
             <u>U</u>

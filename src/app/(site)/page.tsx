@@ -19,8 +19,8 @@ export default async function Home() {
     <>
       {/* The front cover: navy leather, the strap, the name cut from magazines, project stickers all over it. */}
       <section aria-labelledby="hero-title" className="-mt-2">
-        <Paper seed="front-cover" stock="cover" tilt={0} torn={["bottom"]} className="overflow-hidden">
-          <span aria-hidden className="cover-strap right-6 md:right-16" />
+        <Paper seed="front-cover" stock="cover" tilt={0} torn={["bottom"]} className="@container overflow-hidden">
+          <span aria-hidden className="cover-strap right-6 md:right-(--cover-strap-inset)" />
           <div data-desk-bounds className="shell page-in relative flex flex-col items-center pt-14 pb-16 text-center md:min-h-144 md:justify-center md:py-20">
             <Hand size="md" tone="yellow">
               a student collective at Penn
@@ -41,14 +41,11 @@ export default async function Home() {
           <h2 id="mission" className="type text-28 leading-rule text-balance">
             We make things that help Penn students live deliberately.
           </h2>
-          <div className="mt-rule max-w-lg font-notebook text-20 leading-rule text-paper-ink">
-            <p>The Signal is a collective of creators, designers, writers and everything in between.</p>
-            <p>
-              We interview people about their failures, collect anonymous confessions, hand out disposable cameras and write about what it actually feels like
-              to be here.
-            </p>
-          </div>
-          <Link href="/about" className="pen-link block min-h-tap w-fit pt-rule font-notebook text-16 leading-rule font-medium">
+          <p className="mt-rule max-w-lg text-20 leading-rule text-paper-ink">
+            The Signal is a collective of creators, designers, writers and everything in between. We interview people about their failures, collect anonymous
+            confessions, hand out disposable cameras and write about what it actually feels like to be here.
+          </p>
+          <Link href="/about" className="pen-link block min-h-tap w-fit pt-rule text-16 leading-rule font-medium">
             About The Signal
           </Link>
         </Paper>

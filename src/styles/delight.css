@@ -11,7 +11,7 @@
   border: 3px double var(--cover);
   border-radius: 4px;
   color: var(--cover);
-  font-family: var(--font-cut-heavy-family);
+  font-family: var(--font-type-family);
   font-size: 15px;
   letter-spacing: 0.08em;
   line-height: 1.2;

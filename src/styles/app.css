@@ -10,8 +10,7 @@
 /* Expose tokens to Tailwind utilities: bg-bg, text-muted, border-line, ... */
 @theme inline {
   --font-sans: var(--font-family);
-  --font-notebook: var(--font-alegreya-sans), var(--font-family);
-  --font-serif: var(--font-serif);
+  --font-mono: var(--font-type-family);
   --color-bg: var(--bg);
   --color-link: var(--link, var(--pen));
   --color-success: var(--success, var(--fg));
@@ -51,7 +50,7 @@
   --color-highlight: var(--highlight);
   --color-pen: var(--pen);
   --font-hand: var(--font-hand-family);
-  --font-display: var(--font-cut-heavy-family);
+  --font-display: var(--font-type-family);
   --font-type: var(--font-type-family);
   --shadow-paper: var(--shadow-paper);
   --ease-out: var(--ease);
@@ -96,6 +95,8 @@
   --shadow-dialog: var(--shadow-dialog);
   /* Fixed lanes: tap = the 44px touch target (mobile-web M5). */
   --spacing-rule: var(--notebook-row);
+  --spacing-rule-3: calc(3 * var(--notebook-row));
+  --spacing-rule-4: calc(4 * var(--notebook-row));
   --leading-rule: var(--notebook-row);
   --spacing-tap: 44px;
   --spacing-gutter: var(--gutter);
@@ -158,6 +159,14 @@
     background: var(--bg);
     /* svh, not dvh: the small viewport never changes as mobile toolbars collapse/expand (mobile-web M20). */
     min-height: 100svh;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-type-family);
   }
   ::selection {
     background: var(--accent-subtle);
@@ -247,7 +256,7 @@
 
 /* Reading typography for article bodies (Markdown rendered on the server). */
 .prose {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: calc(19px * var(--type-scale));
   line-height: 1.7;
   color: var(--fg);
@@ -263,7 +272,7 @@
 }
 .prose h2,
 .prose h3 {
-  font-family: var(--font-sans);
+  font-family: var(--font-type-family);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -535,7 +544,7 @@
     display: inline-block;
     padding: var(--cut-pt, 0.08em) var(--cut-px, 0.12em) var(--cut-pb, 0.1em);
     line-height: 1;
-    font-family: var(--cut-font);
+    font-family: var(--font-type-family);
     font-size: calc(1em * var(--cut-s, 1));
     background: var(--cut-bg);
     color: var(--cut-fg);
@@ -702,11 +711,16 @@
 }
 
 /* The elastic strap on the cover. */
+/* The caption lives in the centered shell. Use the full cover width to end it just before the strap. */
+@utility right-of-desk {
+  right: calc((100% - 100cqw) / 2 + var(--cover-strap-inset) + var(--cover-strap-width) + 0.75rem);
+}
+
 @utility cover-strap {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 22px;
+  width: var(--cover-strap-width);
   background: var(--band-deep);
   box-shadow:
     inset 3px 0 0 rgb(255 255 255 / 0.08),

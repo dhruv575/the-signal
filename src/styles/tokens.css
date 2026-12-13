@@ -9,14 +9,9 @@
 
 :root {
   color-scheme: light;
-  --font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: ui-serif, "Iowan Old Style", "Charter", Georgia, Cambria, serif;
+  --font-family: var(--font-alegreya-sans), ui-sans-serif, system-ui, sans-serif;
   --font-hand-family: var(--font-type-family); /* names, captions and sign-offs are typed, like the labels */
-  --font-type-family: var(--font-type), "Courier New", ui-monospace, monospace;
-  --font-cut-heavy-family: var(--font-cut-heavy), "Arial Black", sans-serif;
-  --font-cut-serif-family: var(--font-cut-serif), Georgia, serif;
-  --font-cut-condensed-family: var(--font-cut-condensed), Impact, sans-serif;
-  --font-cut-italic-family: var(--font-cut-italic), Georgia, serif;
+  --font-type-family: var(--font-special-elite), "Courier New", ui-monospace, monospace;
   --type-scale: 1; /* multiplies every text-N size */
 
   /* The desk: what's under the paper. */
@@ -45,6 +40,8 @@
   --cover-ink: #fff6ef;
   /* The big covers (home, article title pages, footer) are the logo navy; red stays for stamps, quotes and stickers. */
   --band: var(--brand);
+  --cover-strap-width: 22px;
+  --cover-strap-inset: 4rem;
   --band-deep: #061640;
   --highlight: #f4e04d; /* highlighter on questions */
   --tape: rgb(236 236 236 / 0.8);

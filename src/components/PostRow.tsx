@@ -21,11 +21,11 @@ export function formatDate(iso: string): string {
 export function PostRow({ p }: { p: PostCard }) {
   return (
     <ViewTransition name={postSheet(p.slug)} share="sheet" default="none">
-      <Link href={`/articles/${p.slug}`} transitionTypes={PAPER_IN} className="press group flex items-start gap-5 py-6">
+      <Link href={`/articles/${p.slug}`} transitionTypes={PAPER_IN} className="press group flex items-start gap-5">
         <div className="min-w-0 flex-1">
-          <h2 className="text-20 leading-130 font-semibold tracking-n010 group-hover:underline group-hover:underline-offset-4">{p.title}</h2>
-          {p.summary ? <p className="clamp-2 mt-1.5 text-15 leading-150 text-muted-strong">{p.summary}</p> : null}
-          <p className="mt-2 flex min-w-0 text-13 text-muted">
+          <h2 className="text-20 leading-rule font-semibold tracking-n010 group-hover:underline group-hover:underline-offset-4">{p.title}</h2>
+          {p.summary ? <p className="clamp-2 text-15 leading-rule text-muted-strong">{p.summary}</p> : null}
+          <p className="flex min-w-0 text-13 leading-rule text-muted">
             <span className="truncate">{p.author}</span>
             <Sep />
             <time dateTime={p.publishedAt} className="shrink-0">
@@ -33,7 +33,7 @@ export function PostRow({ p }: { p: PostCard }) {
             </time>
           </p>
         </div>
-        <div className="relative aspect-4/3 w-28 shrink-0 overflow-hidden rounded-md outline -outline-offset-1 outline-image-outline sm:w-40">
+        <div className="relative h-rule-3 w-28 shrink-0 overflow-hidden rounded-md outline -outline-offset-1 outline-image-outline sm:h-rule-4 sm:w-40">
           <Img src={p.cover} alt="" fallback={p.title} fill sizes="160px" />
         </div>
       </Link>

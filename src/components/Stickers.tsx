@@ -36,7 +36,7 @@ function Camera({ className }: { className: string }) {
       <circle cx="98" cy="53" r="27" fill={INK} />
       <circle cx="98" cy="53" r="15" fill={NAVY} />
       <circle cx="92" cy="47" r="4" fill={PAPER} />
-      <text x="18" y="78" fontFamily="var(--font-cut-heavy-family)" fontSize="15" fill={INK}>
+      <text x="18" y="78" fontFamily="var(--font-type-family)" fontSize="15" fill={INK}>
         27 EXP
       </text>
     </Art>
@@ -47,7 +47,7 @@ function Love({ className }: { className: string }) {
   return (
     <Art viewBox="0 0 110 110" className={className}>
       <rect x="4" y="4" width="102" height="102" fill="var(--note-2)" />
-      <g fontFamily="var(--font-cut-serif-family)" fontSize="44" fill={RED}>
+      <g fontFamily="var(--font-type-family)" fontSize="44" fill={RED}>
         <text x="16" y="52">
           L
         </text>
@@ -75,7 +75,7 @@ function Resume({ className }: { className: string }) {
       ))}
       <g transform="rotate(-16 52 66)">
         <rect x="10" y="48" width="84" height="34" fill="none" stroke={RED} strokeWidth="4" />
-        <text x="17" y="74" fontFamily="var(--font-cut-heavy-family)" fontSize="22" fill={RED}>
+        <text x="17" y="74" fontFamily="var(--font-type-family)" fontSize="22" fill={RED}>
           FAILED
         </text>
       </g>
@@ -100,7 +100,7 @@ function Acorn({ className }: { className: string }) {
   return (
     <Art viewBox="0 0 92 124" className={className}>
       <rect x="4" y="4" width="84" height="116" rx="8" fill={PAPER} stroke={INK} strokeWidth="3" />
-      <text x="12" y="26" fontFamily="var(--font-cut-serif-family)" fontSize="20" fill={RED}>
+      <text x="12" y="26" fontFamily="var(--font-type-family)" fontSize="20" fill={RED}>
         A
       </text>
       <ellipse cx="46" cy="74" rx="18" ry="22" fill="var(--kraft-dark)" />
@@ -118,7 +118,7 @@ function Bti({ className }: { className: string }) {
       <text x="56" y="46" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="12" fill={PAPER}>
         which Penn
       </text>
-      <text x="56" y="78" textAnchor="middle" fontFamily="var(--font-cut-heavy-family)" fontSize="28" fill={GOLD}>
+      <text x="56" y="78" textAnchor="middle" fontFamily="var(--font-type-family)" fontSize="28" fill={GOLD}>
         BTI?
       </text>
     </Art>
@@ -150,7 +150,7 @@ function Pepper({ className }: { className: string }) {
         strokeLinejoin="round"
       />
       <path d="M30 34c10-2 20 2 28 8" fill="none" stroke={PAPER} strokeWidth="4" strokeLinecap="round" />
-      <text x="40" y="96" textAnchor="middle" fontFamily="var(--font-cut-heavy-family)" fontSize="13" fill={INK}>
+      <text x="40" y="96" textAnchor="middle" fontFamily="var(--font-type-family)" fontSize="13" fill={INK}>
         HOT ONES
       </text>
     </Art>
@@ -219,19 +219,19 @@ function Fap({ className }: { className: string }) {
     <Art viewBox="0 0 132 72" className={className}>
       <g transform="rotate(-6 24 36)">
         <rect x="6" y="10" width="38" height="52" fill="var(--note-1)" />
-        <text x="25" y="52" textAnchor="middle" fontFamily="var(--font-cut-heavy-family)" fontSize="40" fill={INK}>
+        <text x="25" y="52" textAnchor="middle" fontFamily="var(--font-type-family)" fontSize="40" fill={INK}>
           F
         </text>
       </g>
       <g transform="rotate(5 66 36)">
         <rect x="46" y="8" width="42" height="56" fill={INK} />
-        <text x="67" y="50" textAnchor="middle" fontFamily="var(--font-cut-serif-family)" fontSize="38" fill={PAPER}>
+        <text x="67" y="50" textAnchor="middle" fontFamily="var(--font-type-family)" fontSize="38" fill={PAPER}>
           @
         </text>
       </g>
       <g transform="rotate(-3 108 36)">
         <rect x="90" y="12" width="36" height="50" fill="var(--note-4)" />
-        <text x="108" y="52" textAnchor="middle" fontFamily="var(--font-cut-italic-family)" fontStyle="italic" fontWeight="900" fontSize="40" fill={RED}>
+        <text x="108" y="52" textAnchor="middle" fontFamily="var(--font-type-family)" fontStyle="italic" fontWeight="900" fontSize="40" fill={RED}>
           P
         </text>
       </g>
@@ -305,7 +305,7 @@ function Bread({ className }: { className: string }) {
       {[34, 58, 82].map((x) => (
         <path key={x} d={`M${x} 30l12 22`} stroke="var(--kraft-deep)" strokeWidth="4" strokeLinecap="round" />
       ))}
-      <text x="104" y="40" textAnchor="middle" fontFamily="var(--font-cut-serif-family)" fontSize="30" fill={RED}>
+      <text x="104" y="40" textAnchor="middle" fontFamily="var(--font-type-family)" fontSize="30" fill={RED}>
         ?
       </text>
     </Art>
@@ -332,7 +332,7 @@ function Star({ className }: { className: string }) {
       <text x="60" y="58" textAnchor="middle" fontFamily="var(--font-hand-family)" fontSize="12" fill={INK}>
         est.
       </text>
-      <text x="60" y="80" textAnchor="middle" fontFamily="var(--font-cut-heavy-family)" fontSize="22" fill={INK}>
+      <text x="60" y="80" textAnchor="middle" fontFamily="var(--font-type-family)" fontSize="22" fill={INK}>
         2017
       </text>
     </Art>
@@ -381,7 +381,7 @@ function Walk({ className }: { className: string }) {
       <rect x="62" y="40" width="10" height="58" fill="var(--paper-muted)" stroke={INK} strokeWidth="2.5" />
       <rect x="4" y="8" width="128" height="34" rx="4" fill="var(--brand)" stroke={INK} strokeWidth="3" />
       <rect x="9" y="13" width="118" height="24" rx="2" fill="none" stroke={PAPER} strokeWidth="1.5" />
-      <text x="68" y="31" textAnchor="middle" fontFamily="var(--font-cut-heavy-family)" fontSize="15" fill={PAPER}>
+      <text x="68" y="31" textAnchor="middle" fontFamily="var(--font-type-family)" fontSize="15" fill={PAPER}>
         WALK PHILLY
       </text>
       <path d="M86 64l18-4 10 8-4 12-26 2z" fill={GOLD} stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />

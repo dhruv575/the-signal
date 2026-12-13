@@ -1,6 +1,5 @@
 "use client";
-// A section link: a label-maker strip, like the footer links. The current section is highlighted yellow and marked with aria-current
-// and an underline (not color alone, react-design D16).
+// Public navigation highlights the current section and exposes it with aria-current.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
@@ -57,7 +56,7 @@ function NavLinkView({ href, children, onNavigate, variant = "tab", current }: N
         href={href}
         onClick={onNavigate}
         aria-current={current ? "page" : undefined}
-        className={cx("press hand-bold flex min-h-tap items-center text-28 leading-115 text-paper-ink", current && "underline decoration-2 underline-offset-4")}
+        className="press hand-bold flex min-h-tap items-center text-28 leading-115 text-brand"
       >
         <span className={cx(current && "highlight")}>{children}</span>
       </Link>
@@ -71,7 +70,7 @@ function NavLinkView({ href, children, onNavigate, variant = "tab", current }: N
       style={{ "--tilt": `${tiltFor(href, 2.5)}deg` } as CSSProperties}
       className={cx(
         "press type tilt flex min-h-tap items-center px-3 text-14 shadow-paper transition-ink md:min-h-9",
-        current ? "bg-highlight text-paper-ink underline decoration-2 underline-offset-4" : "bg-paper-ink text-paper hover:bg-cover-deep",
+        current ? "bg-highlight font-bold text-brand" : "bg-brand text-brand-fg hover:bg-band-deep",
       )}
     >
       {children}

@@ -31,8 +31,8 @@ export default async function ArticlesPage() {
       </PageHeader>
       <div className="shell-reading">
         {posts.length > 0 ? (
-          <Paper seed="articles" stock="lined-plain" pad="md" tilt={0.6} tape="top">
-            <ul className="divide-y divide-line">
+          <Paper seed="articles" stock="lined-plain" pad="notebook" tilt={0.6} tape="top">
+            <ul className="space-y-rule">
               {posts.map((p) => (
                 <li key={p.slug}>
                   <PostRow p={p} />

@@ -6,14 +6,14 @@ Guidance for coding agents (Claude Code, Codex, Cursor) working on The Signal's 
 
 The Signal is a student collective at Penn. This site shows its projects: the Anti-Resume (people's failures and lessons, one page each), Confessions on Locust, Penn Through My Eyes (disposable-camera photos), articles and the team.
 
-| Piece   | Where                                                                               |
-| ------- | ----------------------------------------------------------------------------------- |
-| Site    | Next.js 16 App Router (`src/`), deployed to **Vercel** from GitHub (www.thesign.al) |
-| Content | Cloudflare **D1** `signal-db`, read through the **signal-api** Worker (`worker/`)   |
-| Images  | Cloudflare **R2** `signal-assets`, served by the same Worker at `/img/<key>`        |
-| Admin   | `/admin` (Next, signed in) -> server actions -> Worker `/admin/*` (sessions, edits) |
-| Styling | Tailwind v4 with design tokens (`src/styles/tokens.css`), Geist                     |
-| Tooling | Bun (installs, scripts, `bun test`), oxlint + oxfmt, Playwright                     |
+| Piece   | Where                                                                                     |
+| ------- | ----------------------------------------------------------------------------------------- |
+| Site    | Next.js 16 App Router (`src/`), deployed to **Vercel** from GitHub (www.thesign.al)       |
+| Content | Cloudflare **D1** `signal-db`, read through the **signal-api** Worker (`worker/`)         |
+| Images  | Cloudflare **R2** `signal-assets`, served by the same Worker at `/img/<key>`              |
+| Admin   | `/admin` (Next, signed in) -> server actions -> Worker `/admin/*` (sessions, edits)       |
+| Styling | Tailwind v4 with design tokens (`src/styles/tokens.css`), Alegreya Sans and Special Elite |
+| Tooling | Bun (installs, scripts, `bun test`), oxlint + oxfmt, Playwright                           |
 
 Pages prerender to static HTML from cached reads (`'use cache'`, hourly). Members sign in at **/admin** to edit their profile and write articles; co-directors also manage people, projects and publishing. Those edits go through server actions to the Worker's `/admin/*` API (`worker/src/admin.ts`), which writes D1, and refresh the affected cache tags.
 

@@ -222,7 +222,7 @@ export function StickerDesk({ children }: { children: ReactNode }) {
   return (
     <div ref={root}>
       {children}
-      <div className="relative z-1 mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-cover-ink md:absolute md:right-4 md:bottom-2 md:mt-0">
+      <div className="relative z-1 mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-cover-ink md:absolute md:right-of-desk md:bottom-2 md:mt-0">
         <Hand size="sm" tone="cover">
           {moved ? "what a mess" : "psst, the stickers come off. drag them around"}
         </Hand>

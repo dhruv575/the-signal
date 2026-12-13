@@ -165,14 +165,6 @@ export function Paper({
 
 /* ---------- Ransom letters ---------- */
 
-// Each face is paired with how it reads best cut out: weight and whether to flip case.
-const FACES = [
-  { font: "var(--font-cut-heavy-family)", upper: true },
-  { font: "var(--font-cut-serif-family)", upper: false },
-  { font: "var(--font-cut-condensed-family)", upper: true },
-  { font: "var(--font-cut-italic-family)", upper: false },
-  { font: "var(--font-type-family)", upper: false },
-] as const;
 // Scrap / ink pairs, all at least 4.5:1.
 const SCRAPS = [
   ["var(--paper)", "var(--paper-ink)"],
@@ -195,9 +187,9 @@ const QUIET = [
 const RANSOM_SIZE = {
   sm: "text-17",
   md: "text-28 md:text-32",
-  lg: "text-32 min-[400px]:text-40 md:text-56",
+  lg: "text-28 min-[360px]:text-32 sm:text-40 md:text-56",
   xl: "text-48 md:text-80",
-  hero: "text-56 sm:text-80 lg:text-128",
+  hero: "text-40 min-[375px]:text-48 sm:text-80 lg:text-128",
 } as const;
 
 interface RansomProps {
@@ -233,13 +225,12 @@ export function Ransom({ text, size = "md", as: As = "span", boil, palette = "lo
         // oxlint-disable-next-line app/no-index-key -- the words of a fixed string never reorder
         <span key={`${w}-${wi}`} aria-hidden className="ransom-word">
           {[...w].map((ch, ci) => {
-            const face = pick(r, FACES);
+            const upper = r() < 0.4 || ci === 0;
             const [bg, fg] = pick(r, scraps);
             // Some letters are cut out on their own, with no scrap behind them.
             const bare = palette === "loud" && ci > 0 && r() < 0.14;
-            const letter = face.upper ? ch.toUpperCase() : ci === 0 ? ch.toUpperCase() : ch.toLowerCase();
+            const letter = upper ? ch.toUpperCase() : ch.toLowerCase();
             const vars = {
-              "--cut-font": face.font,
               "--cut-bg": bare ? "transparent" : bg,
               "--cut-fg": bare ? "var(--paper-ink)" : fg,
               "--cut-r": `${fix(range(r, -9, 9))}deg`,
