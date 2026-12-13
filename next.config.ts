@@ -17,9 +17,14 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    // Every image is served from R2 through the Worker (scripts/upload-assets.ts, scripts/mirror-images.ts).
-    // Plus YouTube posters for project videos: optimized here, so visitors' browsers never call YouTube until they press play.
-    remotePatterns: [new URL(`${API}/img/**`), new URL("http://localhost:8787/img/**"), new URL("https://i.ytimg.com/vi/**")],
+    // Uploaded images are served from R2 through the Worker.
+    // Optimize public Instagram thumbnails and YouTube posters on our origin too.
+    remotePatterns: [
+      new URL(`${API}/img/**`),
+      new URL("http://localhost:8787/img/**"),
+      new URL("https://i.ytimg.com/vi/**"),
+      new URL("https://www.instagram.com/p/*/media/?size=l"),
+    ],
     minimumCacheTTL: 2678400,
     // Local previews read images from `bun run dev:api` on localhost; production never points here.
     dangerouslyAllowLocalIP: API.startsWith("http://localhost"),

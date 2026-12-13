@@ -5,7 +5,7 @@ import { PhotoRolls } from "@/components/PhotoRolls";
 import { getPhotos } from "@/lib/api";
 import { imageUrl } from "@/lib/image";
 import { pageMeta } from "@/lib/seo";
-import { Hand, Paper } from "@/ui/zine";
+import { Paper } from "@/ui/zine";
 
 export async function generateMetadata(): Promise<Metadata> {
   const first = (await getPhotos())[0];
@@ -31,11 +31,11 @@ export default async function ThroughMyEyesPage() {
         <PhotoRolls photos={photos} />
       </div>
       <div className="shell-reading mt-24">
-        <Paper as="section" seed="about-ptme" stock="lined" pad="lined" tape="top" tilt={1.2} aria-labelledby="about-ptme">
-          <div className="flex flex-col gap-4 text-17 leading-170">
-            <Hand as="h2" id="about-ptme" size="xl" tone="ink">
+        <Paper as="section" seed="about-ptme" stock="lined" pad="notebook-margin" tape="top" tilt={0} aria-labelledby="about-ptme">
+          <div className="flex flex-col gap-rule text-18 leading-rule">
+            <h2 id="about-ptme" className="type text-28 leading-rule">
               About the project
-            </Hand>
+            </h2>
             <p>
               Penn Through My Eyes captures the daily lives and stories of Penn students through disposable cameras. Across three cameras we collected a series
               of authentic, unfiltered moments that show the diversity and spontaneity of life at Penn.

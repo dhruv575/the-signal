@@ -2,6 +2,7 @@
 // Instagram posts as cards that open instagram.com (no Instagram script on this site).
 import Link from "next/link";
 
+import { parseEmbed } from "@/lib/embeds";
 import { imageUrl } from "@/lib/image";
 import type { ProjectMedia as Media } from "@/lib/types";
 import { Img } from "@/ui/image";
@@ -61,28 +62,37 @@ export function ProjectPhotos({ items, seed }: { items: Of<"photo">[]; seed: str
   );
 }
 
+function instagramPreview(post: Of<"instagram">) {
+  if (post.image) return post.image;
+  const embed = parseEmbed(post.url);
+  return embed?.provider === "instagram" ? `https://www.instagram.com/p/${embed.id.split("/")[1]}/media/?size=l` : null;
+}
+
 export function ProjectInstagram({ items, seed }: { items: Of<"instagram">[]; seed: string }) {
   return (
-    <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((g, i) => (
-        <li key={g.url}>
-          <Paper seed={`${seed}:ig:${i}`} stock="white" pad="sm" tape="top" tilt={2} className="h-full">
-            <Link href={g.url} target="_blank" rel="noopener noreferrer" className="press group flex h-full flex-col gap-3">
-              {g.image ? (
-                <span className="relative block aspect-square overflow-hidden">
-                  <Img src={g.image} alt="" fill sizes="(min-width: 1024px) 340px, (min-width: 640px) 46vw, 92vw" />
+    <ul className="grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((g, i) => {
+        const preview = instagramPreview(g);
+        return (
+          <li key={g.url}>
+            <Paper seed={`${seed}:ig:${i}`} stock="white" pad="sm" tape="top" tilt={2} className="h-full">
+              <Link href={g.url} target="_blank" rel="noopener noreferrer" className="press group flex h-full flex-col gap-3">
+                {preview ? (
+                  <span className="relative block aspect-square overflow-hidden">
+                    <Img src={preview} alt="" fill sizes="(min-width: 1024px) 340px, (min-width: 640px) 46vw, 92vw" />
+                  </span>
+                ) : null}
+                {g.caption ? <p className="clamp-3 px-1 text-15 leading-150 text-paper-ink">{g.caption}</p> : null}
+                <span className="mt-auto flex items-center gap-1.5 px-1 pb-1 text-14 font-medium text-paper-ink group-hover:underline">
+                  <Icon name="instagram" className="size-4" />
+                  See it on Instagram
+                  <span className="sr-only">(opens in a new tab)</span>
                 </span>
-              ) : null}
-              {g.caption ? <p className="clamp-3 px-1 text-15 leading-150 text-paper-ink">{g.caption}</p> : null}
-              <span className="mt-auto flex items-center gap-1.5 px-1 pb-1 text-14 font-medium text-paper-ink group-hover:underline">
-                <Icon name="instagram" className="size-4" />
-                See it on Instagram
-                <span className="sr-only">(opens in a new tab)</span>
-              </span>
-            </Link>
-          </Paper>
-        </li>
-      ))}
+              </Link>
+            </Paper>
+          </li>
+        );
+      })}
     </ul>
   );
 }

@@ -321,7 +321,7 @@ export function Hand({
 export function Label({ children, className, seed }: { children: ReactNode; className?: string; seed: string }) {
   return (
     <span
-      className={cx("type paper paper-ink tilt inline-block px-1.5 py-0.5 text-12 leading-130", className)}
+      className={cx("type paper tilt inline-block bg-brand px-1.5 py-0.5 text-12 leading-130 text-brand-fg", className)}
       style={{ "--tilt": `${tiltFor(seed, 1.5)}deg` } as CSSProperties}
     >
       {children}

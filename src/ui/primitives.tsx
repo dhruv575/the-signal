@@ -10,7 +10,7 @@ export function cx(...parts: (string | false | null | undefined)[]): string {
 export function paperTabClass(selected = false, extra?: string): string {
   return cx(
     "press type inline-flex min-h-tap items-center gap-1.5 px-3 text-14 shadow-paper transition-transform active:shadow-none",
-    selected ? "bg-highlight font-bold text-brand" : "bg-brand text-brand-fg hover:bg-band-deep active:bg-pen",
+    selected ? "bg-highlight font-bold text-brand" : "bg-brand text-brand-fg hover:bg-pen active:bg-pen",
     extra,
   );
 }
