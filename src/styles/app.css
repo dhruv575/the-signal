@@ -686,6 +686,13 @@
   padding-block: var(--notebook-row);
 }
 
+/* Each mobile menu link fills a tappable row on the ruled sheet. */
+@utility menu-notebook {
+  @apply notebook-padding;
+  --notebook-row: var(--spacing-tap);
+  padding-block-start: 0;
+}
+
 @utility paper-grid {
   background-color: var(--paper);
   background-image: linear-gradient(var(--paper-rule) 1px, transparent 1px), linear-gradient(90deg, var(--paper-rule) 1px, transparent 1px);
@@ -850,6 +857,43 @@
     position: absolute;
     top: var(--top);
     left: var(--left);
+  }
+}
+/* The caption sits on top of its sticker so it stays on the cover near an edge. */
+.sticker-caption {
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  max-width: max(100%, 5rem);
+  padding: 0.2rem 0.4rem;
+  background: var(--highlight);
+  color: var(--paper-ink);
+  font-size: var(--text-14);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  visibility: hidden;
+}
+.sticker-spot:not([data-lifted]) a:focus-visible .sticker-caption {
+  visibility: visible;
+}
+@media (hover: hover) {
+  .sticker-spot:not([data-lifted]) a:hover .sticker-caption {
+    visibility: visible;
+  }
+}
+@media (hover: none) and (width < 48rem) {
+  .sticker-spot a {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .sticker-caption {
+    position: static;
+    width: 0;
+    min-width: 100%;
+    visibility: visible;
+    background: transparent;
+    color: var(--cover-ink);
   }
 }
 @keyframes sticker-in {

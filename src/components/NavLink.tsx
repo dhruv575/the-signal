@@ -56,7 +56,7 @@ function NavLinkView({ href, children, onNavigate, variant = "tab", current }: N
         href={href}
         onClick={onNavigate}
         aria-current={current ? "page" : undefined}
-        className="press hand-bold flex min-h-tap items-center text-28 leading-115 text-brand"
+        className="press hand-bold block min-h-tap text-28 leading-rule text-brand"
       >
         <span className={cx(current && "highlight")}>{children}</span>
       </Link>

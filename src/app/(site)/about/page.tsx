@@ -54,14 +54,14 @@ export default async function AboutPage() {
         </ul>
       </section>
       <section aria-labelledby="team" className="shell mt-24">
-        <Paper seed="about-team" stock="lined" pad="lined" tape="top" tilt={1.2} className="max-w-reading">
-          <Hand as="h2" id="team" size="xl" tone="ink">
+        <Paper seed="about-team" stock="lined" pad="notebook-margin" tape="top" tilt={0} className="max-w-reading">
+          <h2 id="team" className="type text-28 leading-rule">
             Who makes it
-          </Hand>
-          <p className="mt-4 text-17 leading-170 text-paper-ink">
+          </h2>
+          <p className="mt-rule text-17 leading-rule text-paper-ink">
             <span className="num">{members.length}</span> students, past and present, across the College, Wharton, Engineering and Nursing.
           </p>
-          <Link href="/team" className="pen-link mt-3 flex min-h-tap w-fit items-center text-16 font-medium">
+          <Link href="/team" className="pen-link block min-h-tap w-fit pt-rule text-16 leading-rule font-medium">
             Meet the team
           </Link>
         </Paper>

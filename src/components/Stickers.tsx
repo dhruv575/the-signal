@@ -489,21 +489,25 @@ export function CoverStickers({ projects }: { projects: Pick<Project, "slug" | "
   const bySlug = new Map(projects.map((p) => [p.slug, p]));
   return (
     <StickerDesk>
-      <ul className="sticker-pile">
+      <ul aria-label="Project stickers" className="sticker-pile">
         {STICKERS.map((s, i) => {
           const p = s.project ? bySlug.get(s.project) : undefined;
           const ext = p ? isExternal(p.href) : false;
           const vars = { "--tilt": `${tiltFor(`sticker:${s.key}`, 14)}deg`, "--top": s.top, "--left": s.left, "--d": `${0.12 + i * 0.09}s` } as CSSProperties;
           return (
-            <li key={s.key} style={vars} className="sticker-spot">
+            <li key={s.key} data-sticker={s.key} style={vars} className="sticker-spot">
               {p && p.href ? (
                 <Link
                   href={p.href}
                   {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   aria-label={ext ? `${p.title} (opens in a new tab)` : p.title}
-                  className="sticker press block"
+                  className="group relative flex min-h-tap items-center justify-center"
                 >
-                  {s.art(s.size)}
+                  <span className="sticker press block">{s.art(s.size)}</span>
+                  <span aria-hidden className="sticker-caption">
+                    {p.title}
+                    {ext ? " ↗" : ""}
+                  </span>
                 </Link>
               ) : (
                 <span aria-hidden className="sticker block">

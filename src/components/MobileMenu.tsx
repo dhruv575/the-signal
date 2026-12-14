@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 
 import { PRIMARY_NAV, PROJECT_NAV, SOCIALS } from "@/lib/site";
 import { Button, Icon, cx } from "@/ui/primitives";
-import { Hand } from "@/ui/zine";
 
 import { NavLink } from "./NavLink";
 
@@ -52,20 +51,16 @@ export function MobileMenu() {
         inert={!open}
         className={cx("fixed inset-x-3 top-header z-40 mt-2 max-h-menu overflow-y-auto pb-safe-16", open ? "menu-drop" : "pointer-events-none invisible")}
       >
-        <div className="paper paper-lined -rotate-1 px-6 pt-5 pb-6 pl-14">
-          <Hand size="sm" tone="muted">
-            Where to?
-          </Hand>
-          <div className="mt-1 flex flex-col">
+        <div className="paper paper-lined menu-notebook pr-6 pl-14">
+          <p className="hand text-18 leading-rule text-paper-muted">Where to?</p>
+          <div className="flex flex-col">
             {PRIMARY_NAV.map((item) => (
               <NavLink key={item.href} href={item.href} onNavigate={close} variant="line">
                 {item.label}
               </NavLink>
             ))}
           </div>
-          <Hand as="p" size="sm" tone="muted" className="mt-4">
-            Projects on this site
-          </Hand>
+          <p className="hand text-18 leading-rule text-paper-muted">Projects on this site</p>
           <div className="flex flex-col">
             {PROJECT_NAV.map((item) => (
               <NavLink key={item.href} href={item.href} onNavigate={close} variant="line">
@@ -73,7 +68,7 @@ export function MobileMenu() {
               </NavLink>
             ))}
           </div>
-          <div className="mt-3 -ml-3 flex gap-1">
+          <div className="-ml-3 flex gap-1">
             {SOCIALS.map((s) => (
               <Link
                 key={s.href}
