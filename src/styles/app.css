@@ -878,11 +878,6 @@
 .sticker-spot:not([data-lifted]) a:focus-visible .sticker-caption {
   visibility: visible;
 }
-@media (hover: hover) {
-  .sticker-spot:not([data-lifted]) a:hover .sticker-caption {
-    visibility: visible;
-  }
-}
 @media (hover: none) and (width < 48rem) {
   .sticker-spot a {
     flex-direction: column;
