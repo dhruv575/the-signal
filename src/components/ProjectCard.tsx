@@ -39,7 +39,7 @@ export function ProjectCard({ p, lcp, showDescription }: { p: Project; lcp?: boo
     </>
   );
   const card = (
-    <Paper seed={p.slug} stock="white" pad="sm" tape="top" tilt={2.4} className="h-full">
+    <Paper seed={p.slug} stock="print" pad="sm" tape="top" tilt={2.4} className="h-full">
       {p.href ? (
         <Link
           href={p.href}

@@ -62,10 +62,11 @@ export function tornClip(seed: string, edges: readonly Edge[] = ["bottom"], dept
 /** A wrapper class that already positions the paper (so it must not also get `relative`). */
 const POSITIONED = /(^|\s)(absolute|fixed|sticky)(\s|$)/;
 
-export type Stock = "white" | "lined" | "lined-plain" | "grid" | "kraft" | "cover" | "highlight" | "ink" | "note-1" | "note-2" | "note-3" | "note-4";
+export type Stock = "white" | "print" | "lined" | "lined-plain" | "grid" | "kraft" | "cover" | "highlight" | "ink" | "note-1" | "note-2" | "note-3" | "note-4";
 
 const STOCK: Record<Stock, string> = {
   white: "paper paper-white",
+  print: "paper paper-white shadow-print",
   lined: "paper paper-lined",
   "lined-plain": "paper paper-lined-plain",
   grid: "paper paper-grid",

@@ -53,6 +53,7 @@
   --font-display: var(--font-type-family);
   --font-type: var(--font-type-family);
   --shadow-paper: var(--shadow-paper);
+  --shadow-print: 0.5px 1px 0.75px rgb(40 30 20 / 13%), 1px 3px 3px -2px rgb(40 30 20 / 19%);
   --ease-out: var(--ease);
 
   /* Type scale in px: text-13, text-15 ... (text-16 is the phone input minimum, mobile-web M3). */
@@ -807,7 +808,7 @@
   column-gap: 0.03em;
   margin-right: 0.3em;
   /* clip-path eats box shadows, so the word casts one shadow for all its scraps. */
-  filter: drop-shadow(0 1px 1px rgb(30 20 10 / 0.35)) drop-shadow(0 4px 5px rgb(30 20 10 / 0.18));
+  filter: drop-shadow(0.5px 1px 0.6px rgb(40 30 20 / 22%));
 }
 
 @utility cut-plain {
